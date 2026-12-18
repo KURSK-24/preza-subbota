@@ -140,15 +140,25 @@ h3{font-size:18px;font-weight:600;line-height:1.15;margin-bottom:6px}
 .flow-step:nth-child(2){animation-delay:.07s}.flow-step:nth-child(3){animation-delay:.14s}.flow-step:nth-child(4){animation-delay:.21s}
 .flow-num{font:700 13px var(--head);color:var(--or);margin-bottom:4px}
 @keyframes popIn{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
-@keyframes spinSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-.gear{display:inline-block;animation:spinSlow 9s linear infinite;color:var(--or)}
-.floor{border:1px solid var(--dline);background:rgba(31,28,26,.9);border-radius:12px;padding:8px 12px;margin-bottom:7px;position:relative}
-.floor-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font:700 11px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--or2)}
-.ceh-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.ceh-chip{background:#141211;border:1px solid var(--dline);border-radius:9px;padding:7px 10px;color:#F3EFE9;font-size:12.5px;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
-.ceh-chip:hover,.ceh-chip.active{border-color:var(--or);background:rgba(201,138,58,.14)}
-.ceh-chip b{display:block;font:600 13px var(--head);text-transform:uppercase;color:#fff}
-.ceh-chip span{font-size:11.5px;color:var(--dmuted)}
+@keyframes pulseStart{0%,100%{box-shadow:0 0 0 0 rgba(232,96,79,.7),0 0 18px rgba(201,138,58,.45);border-color:#E8604F}50%{box-shadow:0 0 0 7px rgba(232,96,79,0),0 0 26px rgba(242,214,162,.85);border-color:#F2D6A2}}
+@keyframes arrowFlow{0%,100%{opacity:.45;transform:translateX(0)}50%{opacity:1;transform:translateX(3px)}}
+.zavod-wrap{display:flex;flex-direction:column;gap:5px;position:relative}
+.z-level{border:1px solid var(--dline);background:rgba(28,24,22,.92);border-radius:12px;padding:7px 10px;position:relative}
+.z-level.base{border:1.5px solid var(--or);background:linear-gradient(90deg,rgba(232,96,79,.16),rgba(201,138,58,.14));box-shadow:0 6px 24px rgba(201,138,58,.12)}
+.z-level-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;font:700 10.5px var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--or2)}
+.z-row{display:flex;align-items:center;gap:6px}
+.z-row.rtl{flex-direction:row-reverse}
+.z-node{flex:1;background:#141211;border:1px solid var(--dline);border-radius:9px;padding:7px 8px;color:#F3EFE9;text-align:left;cursor:pointer;transition:all .22s var(--ease);position:relative;min-width:0}
+.z-node:hover,.z-node.lit{border-color:var(--or2);background:rgba(201,138,58,.18);transform:translateY(-1px);box-shadow:0 0 16px rgba(201,138,58,.28)}
+.z-node.start-node{border:1.5px solid #E8604F;animation:pulseStart 1.7s infinite}
+.z-node b{display:block;font:700 12.5px/1.15 var(--head);text-transform:uppercase;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.z-node span{display:block;font-size:11px;color:var(--dmuted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.z-badge{display:inline-block;font:700 9.5px var(--body);letter-spacing:.07em;text-transform:uppercase;padding:1px 6px;border-radius:4px;background:rgba(232,96,79,.22);color:#FFB4A9;margin-bottom:3px}
+.z-arr{color:var(--or2);font:700 15px var(--head);flex:0 0 auto;user-select:none;transition:color .2s}
+.z-arr.lit{color:#fff;text-shadow:0 0 10px var(--or)}
+.z-turn{display:flex;justify-content:flex-end;padding:0 18px;height:14px;align-items:center}
+.z-turn.left{justify-content:flex-start}
+.z-turn span{display:inline-flex;align-items:center;gap:5px;font:700 12px var(--head);color:var(--or2);background:#1A1715;border:1px solid var(--or);border-radius:999px;padding:0 10px;line-height:1.3}
 
 .shot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:10px}
 .shot{background:var(--dark2);border:1px solid var(--dline);border-radius:12px;overflow:hidden;margin:0;display:flex;flex-direction:column}
@@ -423,64 +433,90 @@ h3{font-size:18px;font-weight:600;line-height:1.15;margin-bottom:6px}
       </template>
     </section>
 
-    <!-- 15: ИНТЕРАКТИВНЫЙ СЛАЙД — 3-этажный Завод-механизм -->
-    <section class="slide" data-title="Интерактив: Завод по этажам и цехам">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+    <!-- 15: ИНТЕРАКТИВНЫЙ СЛАЙД — Змейка по этажам от Фундамента -->
+    <section class="slide" data-title="Интерактив: Контент-завод по этажам (змейка)">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px">
         <div>
-          <div class="eb" style="margin-bottom:4px">Интерактивный механизм · Нажимай на любой цех</div>
-          <h2 style="margin:0;font-size:clamp(22px,2.5vw,32px)">Контент-завод <span class="grd">по этажам и цехам</span></h2>
+          <div class="eb" style="margin-bottom:2px">Интерактивная схема · Снизу вверх змейкой от Старта</div>
+          <h2 style="margin:0;font-size:clamp(21px,2.4vw,30px)">Контент-завод <span class="grd">по этажам и цехам</span></h2>
         </div>
-        <div class="muted" style="font-size:12px">Управляет архитектор + команда · Всё в одном поле</div>
-      </div>
-
-      <!-- 3 ЭТАЖ -->
-      <div class="floor" style="border-color:rgba(52,211,153,.35)">
-        <div class="floor-hd"><span><span class="gear">⚙</span> Этаж 3 · Аналитика, Продажи и Сопровождение</span><span style="color:var(--ok)">Выход в деньги и LTV</span></div>
-        <div class="ceh-row">
-          <button type="button" class="ceh-chip ceh-btn" data-info="Этаж 3 · Цех Аналитики: собирает в реальном времени охваты, кодовые слова, Метрику и оплаты, возвращая инсайты обратно в Фундамент"><b>Аналитика и цифры</b><span>Метрика · Дашборд 24/7</span></button>
-          <button type="button" class="ceh-chip ceh-btn" data-info="Этаж 3 · Цех Продаж: доводит тёплых лидов через вебинары, нейропродавцов и переписку до оплаты флагмана"><b>Продажи</b><span>Вебинары · Нейропродавцы</span></button>
-          <button type="button" class="ceh-chip ceh-btn" data-info="Этаж 3 · Цех Кураторства: нейрокуратор 24/7 отвечает на вопросы 200-300 учеников за ~3 000 ₽/мес и ведёт до результата"><b>Куратор</b><span>Нейрокуратор 24/7 · LTV</span></button>
+        <div style="display:flex;align-items:center;gap:8px">
+          <button type="button" class="btn primary" id="zavodPlay" style="padding:6px 12px;font-size:12px">▶ Запустить движение</button>
         </div>
       </div>
 
-      <!-- 2 ЭТАЖ -->
-      <div class="floor" style="border-color:rgba(201,138,58,.4)">
-        <div class="floor-hd"><span><span class="gear" style="animation-direction:reverse">⚙</span> Этаж 2 · Лидорубы, Воронки и Автоматизация</span><span>Перехват и прогрев</span></div>
-        <div class="ceh-row">
-          <button type="button" class="ceh-chip ceh-btn" data-info="Этаж 2 · Цех Лид-магнитов: за 1-2 дня собирает квизы, тесты и калькуляторы (0 ₽ за расчёт), куда падает весь трафик с 1 этажа"><b>Лид-магниты</b><span>Квизы · Калькуляторы · PDF</span></button>
-          <button type="button" class="ceh-chip ceh-btn" data-info="Этаж 2 · Цех Мини-продуктов: переводит холодного зрителя в первого покупателя (450-3 990 ₽), окупая трафик сразу"><b>Мини-продукты</b><span>Трипваеры · Первый платёж</span></button>
-          <button type="button" class="ceh-chip ceh-btn" data-info="Этаж 2 · Цех Автоматизации и Догрева: боты, работа с базой, отбивки о неоплате через 15 минут и дожим"><b>Автоматизация и Догрев</b><span>Боты · Работа с базой</span></button>
+      <div class="zavod-wrap">
+        <!-- ЭТАЖ 3 (справа -> налево) -->
+        <div class="z-level" style="border-color:rgba(52,211,153,.45)">
+          <div class="z-level-hd"><span>Этаж 3 · Деньги, Продажи и Контроль</span><span style="color:var(--ok)">← Справа налево · Выход в прибыль</span></div>
+          <div class="z-row rtl">
+            <button type="button" class="z-node ceh-btn" data-step="12" data-info="Этаж 3 · Шаг 12 · Продажи: вебинары, нейропродавцы и переписка доводят тёплого лида до оплаты флагмана"><b>12. Продажи</b><span>Вебинары · Флагман</span></button>
+            <span class="z-arr">←</span>
+            <button type="button" class="z-node ceh-btn" data-step="13" data-info="Этаж 3 · Шаг 13 · Куратор 24/7: нейрокуратор ведёт 200-300 учеников за ~3 000 ₽/мес и поднимает LTV"><b>13. Куратор 24/7</b><span>Поддержка · LTV</span></button>
+            <span class="z-arr">←</span>
+            <button type="button" class="z-node ceh-btn" data-step="14" data-info="Этаж 3 · Шаг 14 · Аналитика и Дашборд: считает охваты, кодовые слова и деньги в реальном времени, возвращая данные в Ресёрч"><b>14. Аналитика и Метрика</b><span>Дашборд 24/7 ↻ в Старт</span></button>
+          </div>
+        </div>
+
+        <!-- Подъём справа с 2 на 3 этаж -->
+        <div class="z-turn"><span>↑ Подъём на Этаж 3</span></div>
+
+        <!-- ЭТАЖ 2 (слева -> направо) -->
+        <div class="z-level" style="border-color:rgba(201,138,58,.45)">
+          <div class="z-level-hd"><span>Этаж 2 · Лидорубы, Воронки и Автоматизация</span><span>Слева направо → Захват и догрев</span></div>
+          <div class="z-row">
+            <button type="button" class="z-node ceh-btn" data-step="9" data-info="Этаж 2 · Шаг 9 · Лид-магниты: квизы, тесты и калькуляторы (0 ₽ за расчёт), куда падает весь трафик с 1 этажа"><b>9. Лид-магниты</b><span>Квизы · Калькуляторы</span></button>
+            <span class="z-arr">→</span>
+            <button type="button" class="z-node ceh-btn" data-step="10" data-info="Этаж 2 · Шаг 10 · Мини-продукты: трипваер за 450-3 990 ₽ превращает зрителя в первого покупателя"><b>10. Мини-продукты</b><span>Первый платёж</span></button>
+            <span class="z-arr">→</span>
+            <button type="button" class="z-node ceh-btn" data-step="11" data-info="Этаж 2 · Шаг 11 · Автоматизация и Догрев: боты, работа с базой и напоминания о неоплате через 15 минут"><b>11. Автоматизация</b><span>Боты · Работа с базой</span></button>
+          </div>
+        </div>
+
+        <!-- Подъём слева с 1 на 2 этаж -->
+        <div class="z-turn left"><span>↑ Подъём на Этаж 2</span></div>
+
+        <!-- ЭТАЖ 1 (справа -> налево) -->
+        <div class="z-level">
+          <div class="z-level-hd"><span>Этаж 1 · Производство контента</span><span>← Справа налево · Цеха по стандартам</span></div>
+          <div class="z-row rtl">
+            <button type="button" class="z-node ceh-btn" data-step="6" data-info="Этаж 1 · Шаг 6 · Посты и Сценарии: на основе Фундамента рождаются смыслы, посты, сценарии и SEO/GEO-статьи"><b>6. Посты и Сценарии</b><span>Смыслы · Тексты · SEO</span></button>
+            <span class="z-arr">←</span>
+            <button type="button" class="z-node ceh-btn" data-step="7" data-info="Этаж 1 · Шаг 7 · Карусели и Визуал: выпуск 10 каруселей за 1 час в стиле бренда с кодовыми словами"><b>7. Карусели и Визуал</b><span>10 каруселей / 1 час</span></button>
+            <span class="z-arr">←</span>
+            <button type="button" class="z-node ceh-btn" data-step="8" data-info="Этаж 1 · Шаг 8 · Ролики и Монтажная: рилс, нарезки и 100 пробников за 30 минут отправляются в поток на 2 этаж"><b>8. Ролики и Монтажная</b><span>Рилс · 100 пробников</span></button>
+          </div>
+        </div>
+
+        <!-- Подъём справа с Фундамента на 1 этаж -->
+        <div class="z-turn"><span>↑ Подъём с Фундамента на Этаж 1</span></div>
+
+        <!-- ФУНДАМЕНТ (слева -> направо, СТАРТ мигает) -->
+        <div class="z-level base">
+          <div class="z-level-hd"><span style="color:#fff">Фундамент завода · Единое поле для всех цехов</span><span style="color:#F2D6A2">Слева направо → Старт отсюда</span></div>
+          <div class="z-row">
+            <button type="button" class="z-node ceh-btn start-node lit" data-step="1" data-info="Фундамент · Шаг 1 (СТАРТ) · Ресёрч рынка: система анализирует 250+ постов конкурентов за 30 секунд и находит рабочие связки">
+              <span class="z-badge">▶ Старт</span>
+              <b>1. Ресёрч рынка</b><span>250+ постов / 30 сек</span>
+            </button>
+            <span class="z-arr">→</span>
+            <button type="button" class="z-node ceh-btn" data-step="2" data-info="Фундамент · Шаг 2 · Ниша и Анализ ЦА: реальные боли, сегменты и язык клиентов без выдумок"><b>2. Ниша и ЦА</b><span>Боли и сегменты</span></button>
+            <span class="z-arr">→</span>
+            <button type="button" class="z-node ceh-btn" data-step="3" data-info="Фундамент · Шаг 3 · Экспертность и голос: распаковка метода и тон речи автора в едином стандарте"><b>3. Экспертность</b><span>Метод и голос</span></button>
+            <span class="z-arr">→</span>
+            <button type="button" class="z-node ceh-btn" data-step="4" data-info="Фундамент · Шаг 4 · Флагман и Мини-продукты: продуктовая линейка, цены и офферы проекта"><b>4. Продукты</b><span>Флагман и линейка</span></button>
+            <span class="z-arr">→</span>
+            <button type="button" class="z-node ceh-btn" data-step="5" data-info="Фундамент · Шаг 5 · Соцсети: правила площадок (IG, TG, YouTube, SEO/GEO), куда пойдёт контент с 1 этажа"><b>5. Соцсети</b><span>IG · TG · YT · GEO</span></button>
+          </div>
         </div>
       </div>
 
-      <!-- 1 ЭТАЖ -->
-      <div class="floor">
-        <div class="floor-hd"><span><span class="gear">⚙</span> Этаж 1 · Производство контента и трафика</span><span>Огромный объём по стандартам</span></div>
-        <div class="ceh-row">
-          <button type="button" class="ceh-chip ceh-btn active" data-info="Этаж 1 · Цех Текстов: по стандартам Фундамента пишет посты, сценарии и SEO/GEO-статьи, передавая их в Лид-магниты и Видео"><b>Посты и Сценарии</b><span>Тексты · Смыслы · SEO</span></button>
-          <button type="button" class="ceh-chip ceh-btn" data-info="Этаж 1 · Цех Каруселей: выпускает 10 каруселей за 1 час в едином визуале и голосе бренда с кодовыми словами"><b>Карусели и Визуал</b><span>10 каруселей / 1 час</span></button>
-          <button type="button" class="ceh-chip ceh-btn" data-info="Этаж 1 · Цех Видео и Монтажная: собирает ролики, рилс, нарезки и 100 пробников за 30 мин, направляя поток на 2 этаж"><b>Ролики и Монтажная</b><span>Рилс · Нарезки · 100 пробников</span></button>
-        </div>
-      </div>
-
-      <!-- ФУНДАМЕНТ -->
-      <div class="card hl" style="padding:8px 12px;margin-bottom:8px">
-        <div style="font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--or2);margin-bottom:4px">Фундамент (единое поле для всех этажей и команды)</div>
-        <div class="chainx" style="margin:0;gap:5px">
-          <span style="font-size:12px;padding:4px 8px">Ресёрч рынка (250+ постов / 30 сек)</span><i>→</i>
-          <span style="font-size:12px;padding:4px 8px">Ниша и Анализ ЦА</span><i>→</i>
-          <span style="font-size:12px;padding:4px 8px">Экспертность</span><i>→</i>
-          <span style="font-size:12px;padding:4px 8px">Флагман и Мини-продукты</span><i>→</i>
-          <span class="hl" style="font-size:12px;padding:4px 8px">Соцсети</span>
-        </div>
-      </div>
-
-      <div class="card" id="cehDetail" style="padding:8px 12px;font-size:13px;border-color:var(--or)">
-        <strong class="or">Механизм цеха:</strong> Этаж 1 · Цех Текстов: по стандартам Фундамента пишет посты, сценарии и SEO/GEO-статьи, передавая их в Лид-магниты и Видео
+      <div class="card" id="cehDetail" style="padding:7px 12px;font-size:12.5px;border-color:var(--or);margin-top:6px">
+        <strong class="or">Точка маршрута:</strong> Фундамент · Шаг 1 (СТАРТ) · Ресёрч рынка: система анализирует 250+ постов конкурентов за 30 секунд и находит рабочие связки
       </div>
 
       <template class="sp-tpl">
-        <p>Вот как выглядит весь контент-завод как единый работающий механизм. Внизу лежит Фундамент: ресёрч рынка (250+ постов за 30 секунд), ниша, целевая аудитория, экспертность, флагманский и мини-продукты, соцсети. На нём стоят три этажа цехов. Первый этаж производит контент (посты, сценарии, карусели, ролики и монтажная). Второй этаж — лидорубы, лид-магниты, мини-продукты, автоматизация и догрев базы. Третий этаж — аналитика и цифры в реальном времени, продажи и куратор. Всё связано в одном поле и работает по стандартам под управлением архитектора и команды.</p>
+        <p>Смотрите на схему снизу вверх — как в игре-змейке. Всё начинается с мигающей точки СТАРТ на Фундаменте: Ресёрч рынка (250+ постов за 30 секунд) → Ниша и ЦА → Экспертность и голос → Продукты и флагман → Соцсети. Это единое поле для всей команды. Дальше мы поднимаемся на 1 этаж и идём справа налево по цехам производства: Посты и Сценарии → Карусели и Визуал → Ролики и Монтажная. Затем поднимаемся на 2 этаж слева направо: Лид-магниты → Мини-продукты → Автоматизация и Догрев. И наверху, на 3 этаже, справа налево: Продажи → Куратор 24/7 → Аналитика и Метрика, которая возвращает цифры обратно в Ресёрч.</p>
       </template>
     </section>
 
@@ -913,15 +949,41 @@ modeBtn.addEventListener('click', () => {
   modeBtn.textContent = ethir ? 'Показать текст спикера' : 'Скрыть текст (Режим эфира)';
 });
 
-const cehBtns = document.querySelectorAll('.ceh-btn');
+const cehBtns = Array.from(document.querySelectorAll('.ceh-btn')).sort((a, b) => Number(a.dataset.step) - Number(b.dataset.step));
 const cehDetail = document.getElementById('cehDetail');
+const zavodPlay = document.getElementById('zavodPlay');
+let zavodTimer = null;
+
+function highlightStep(btn) {
+  cehBtns.forEach(b => b.classList.remove('lit'));
+  btn.classList.add('lit');
+  if (cehDetail) cehDetail.innerHTML = '<strong class="or">Точка маршрута:</strong> ' + btn.dataset.info;
+}
+
 cehBtns.forEach(btn => {
   btn.addEventListener('click', () => {
-    cehBtns.forEach(b => b.style.borderColor = 'var(--dline)');
-    btn.style.borderColor = 'var(--or)';
-    if (cehDetail) cehDetail.innerHTML = '<strong class="or">Как работает цех:</strong> ' + btn.dataset.info;
+    if (zavodTimer) { clearInterval(zavodTimer); zavodTimer = null; if (zavodPlay) zavodPlay.textContent = '▶ Запустить движение'; }
+    highlightStep(btn);
   });
 });
+
+if (zavodPlay && cehBtns.length) {
+  zavodPlay.addEventListener('click', () => {
+    if (zavodTimer) {
+      clearInterval(zavodTimer);
+      zavodTimer = null;
+      zavodPlay.textContent = '▶ Запустить движение';
+      return;
+    }
+    let idx = 0;
+    highlightStep(cehBtns[idx]);
+    zavodPlay.textContent = '⏸ Пауза (идёт по змейке...)';
+    zavodTimer = setInterval(() => {
+      idx = (idx + 1) % cehBtns.length;
+      highlightStep(cehBtns[idx]);
+    }, 1100);
+  });
+}
 
 go(0);
 </script>
