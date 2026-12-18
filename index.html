@@ -7,159 +7,173 @@
 <title>Система контента на нейронках — Круглый стол</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{
-  --bg:#0B0E14;
-  --card:rgba(255,255,255,.04);
-  --card-solid:#121722;
-  --border:rgba(255,255,255,.1);
-  --indigo:#818CF8;
-  --indigo-bg:rgba(99,102,241,.16);
-  --indigo-bd:rgba(129,140,248,.45);
-  --cyan:#22D3EE;
-  --cyan-bg:rgba(34,211,238,.11);
-  --cyan-bd:rgba(34,211,238,.35);
+  --dark:#141211;
+  --dark2:#1F1C1A;
+  --dline:#2F2B28;
+  --text:#F3EFE9;
+  --dmuted:#A8A29A;
+  --or:#C98A3A;
+  --or2:#F2D6A2;
+  --grd:linear-gradient(95deg,#F2D6A2,#D9AE6B 45%,#E8604F);
   --ok:#34D399;
-  --ok-bg:rgba(52,211,153,.11);
+  --ok-bg:rgba(52,211,153,.1);
   --ok-bd:rgba(52,211,153,.35);
-  --warn:#F87171;
-  --warn-bg:rgba(248,113,113,.11);
-  --warn-bd:rgba(248,113,113,.35);
-  --text:#F8FAFC;
-  --muted:#94A3B8;
-  --head:"Montserrat","Manrope",sans-serif;
-  --body:"Manrope",-apple-system,BlinkMacSystemFont,sans-serif;
-  --ease:cubic-bezier(.22,1,.36,1);
+  --warn:#E8604F;
+  --warn-bg:rgba(232,96,79,.1);
+  --warn-bd:rgba(232,96,79,.38);
+  --head:"Oswald",Impact,sans-serif;
+  --body:"Inter",-apple-system,BlinkMacSystemFont,sans-serif;
+  --ease:cubic-bezier(.23,1,.32,1);
 }
 *{box-sizing:border-box;min-width:0}
 html,body{
-  height:100%;margin:0;background:var(--bg);color:var(--text);
-  font:400 15.5px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow:hidden;
+  height:100%;margin:0;background:var(--dark);color:var(--text);
+  font:400 15.5px/1.5 var(--body);-webkit-font-smoothing:antialiased;overflow:hidden;
 }
 body::before{
   content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:
-    radial-gradient(760px 440px at 88% 8%,rgba(99,102,241,.18),transparent 65%),
-    radial-gradient(680px 420px at 10% 90%,rgba(34,211,238,.11),transparent 65%);
+  background:radial-gradient(60% 55% at 50% 25%,rgba(160,30,50,.22),transparent 70%);
 }
 
+/* Topbar */
 .topbar{
-  position:fixed;top:0;left:0;right:0;height:56px;z-index:50;
-  background:rgba(11,14,20,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);
+  position:fixed;top:0;left:0;right:0;height:54px;z-index:50;
+  background:rgba(20,18,17,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--dline);
   display:flex;align-items:center;justify-content:space-between;padding:0 22px;gap:12px;
 }
-.brand{font-family:var(--head);font-weight:700;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:9px;white-space:nowrap}
-.brand i{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--indigo));box-shadow:0 0 12px rgba(34,211,238,.6)}
+.brand{font:700 12px var(--body);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:9px;color:#E9E3DC;white-space:nowrap}
+.brand i{width:7px;height:7px;border-radius:50%;background:var(--or)}
 .controls{display:flex;align-items:center;gap:10px}
 .mode-btn{
-  border:1px solid var(--cyan-bd);background:var(--cyan-bg);color:var(--cyan);
-  font:700 12px var(--body);padding:6px 13px;border-radius:999px;cursor:pointer;transition:all .2s;white-space:nowrap;
+  border:1px solid var(--or);background:rgba(201,138,58,.14);color:var(--or2);
+  font:600 12px var(--body);padding:6px 14px;border-radius:999px;cursor:pointer;transition:all .2s;white-space:nowrap;
 }
-.mode-btn:hover{background:var(--cyan);color:#0B0E14}
-.mode-btn.clean{border-color:var(--border);background:var(--card);color:var(--muted)}
-.slide-counter{font-family:var(--head);font-weight:700;font-size:12.5px;color:var(--muted);min-width:52px;text-align:center}
+.mode-btn:hover{background:var(--or);color:#fff}
+.mode-btn.clean{border-color:var(--dline);background:var(--dark2);color:var(--dmuted)}
+.slide-counter{font:700 14px var(--head);letter-spacing:.05em;color:var(--or2);min-width:52px;text-align:center}
 
+/* Workspace */
 .workspace{
-  position:fixed;top:56px;bottom:60px;left:0;right:0;z-index:10;
+  position:fixed;top:54px;bottom:58px;left:0;right:0;z-index:10;
   display:grid;grid-template-columns:1fr 340px;
 }
 body.ethir-mode .workspace{grid-template-columns:1fr}
 body.ethir-mode .speaker-pane{display:none}
 @media(max-width:1024px){
   .workspace{grid-template-columns:1fr;grid-template-rows:1fr auto}
-  .speaker-pane{border-left:0!important;border-top:1px solid var(--border);max-height:34vh}
+  .speaker-pane{border-left:0!important;border-top:1px solid var(--dline);max-height:32vh}
 }
 
-.stage{overflow-y:auto;overflow-x:hidden;padding:14px clamp(16px,3.5vw,44px);display:flex;justify-content:center;align-items:center}
-.slide{display:none;width:100%;max-width:1020px;margin:0 auto;animation:slideIn .32s var(--ease) both}
+.stage{overflow-y:auto;overflow-x:hidden;padding:16px clamp(16px,3.5vw,44px);display:flex;justify-content:center;align-items:center}
+.slide{display:none;width:100%;max-width:1020px;margin:0 auto;animation:slideIn .35s var(--ease) both}
 .slide.active{display:block}
 @keyframes slideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
+/* Speaker Pane */
 .speaker-pane{
-  background:rgba(15,19,28,.94);backdrop-filter:blur(14px);
-  border-left:1px solid var(--border);padding:20px;overflow-y:auto;
-  display:flex;flex-direction:column;gap:12px;
+  background:#191614;border-left:1px solid var(--dline);padding:18px 20px;overflow-y:auto;
+  display:flex;flex-direction:column;gap:10px;
 }
-.sp-head{padding-bottom:10px;border-bottom:1px solid var(--border)}
-.sp-label{font-family:var(--head);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}
-.sp-title{font-family:var(--head);font-size:14.5px;font-weight:700;margin-top:3px}
-.sp-text{font-size:14px;line-height:1.65;color:#CBD5E1}
-.sp-text p{margin:0 0 11px}.sp-text p:last-child{margin-bottom:0}
+.sp-head{padding-bottom:10px;border-bottom:1px solid var(--dline)}
+.sp-label{font:700 10.5px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+.sp-title{font:600 18px/1.15 var(--head);text-transform:uppercase;margin-top:4px;color:#fff}
+.sp-text{font-size:14px;line-height:1.62;color:#D6D0C8}
+.sp-text p{margin:0 0 10px}.sp-text p:last-child{margin-bottom:0}
 
-.kicker{
-  display:inline-flex;align-items:center;border:1px solid var(--cyan-bd);background:var(--cyan-bg);color:var(--cyan);
-  font-family:var(--head);font-weight:700;font-size:11px;letter-spacing:.07em;text-transform:uppercase;
-  padding:5px 12px;border-radius:999px;margin-bottom:14px;
-}
-.kicker.ind{border-color:var(--indigo-bd);background:var(--indigo-bg);color:var(--indigo)}
-.kicker.red{border-color:var(--warn-bd);background:var(--warn-bg);color:var(--warn)}
-.kicker.green{border-color:var(--ok-bd);background:var(--ok-bg);color:var(--ok)}
+/* Typography (Oswald + Inter from site/index.html) */
+.eb{display:inline-flex;gap:8px;align-items:center;font:700 11px var(--body);letter-spacing:.15em;text-transform:uppercase;border:1px solid var(--dline);border-radius:999px;padding:6px 13px;color:var(--or2);margin-bottom:12px}
+.eb:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--or)}
+h1,h2,h3{font-family:var(--head);text-transform:uppercase;font-weight:700;line-height:1.04;margin:0 0 12px;letter-spacing:.005em;text-wrap:balance}
+h1.mega{font-size:clamp(42px,6vw,74px)}
+h1{font-size:clamp(28px,3.2vw,42px)}
+h2{font-size:clamp(24px,3vw,38px)}
+h3{font-size:18px;font-weight:600;line-height:1.15;margin-bottom:6px}
+.grd{background:var(--grd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.or{color:var(--or2)}
+.lead{font-size:clamp(15px,1.4vw,17.5px);color:var(--dmuted);max-width:60ch;margin:0 0 14px}
+.muted{color:var(--dmuted);font-size:14px;line-height:1.5}
 
-h1,h2,h3{font-family:var(--head);margin:0;line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
-h1.mega{font-size:clamp(38px,5vw,62px);font-weight:800;margin-bottom:14px}
-h1{font-size:clamp(28px,3.4vw,44px);font-weight:800;margin-bottom:12px}
-h2{font-size:clamp(22px,2.5vw,32px);font-weight:800;margin-bottom:12px}
-h3{font-size:15.5px;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
-.grad{background:linear-gradient(120deg,var(--cyan),var(--indigo));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.lead{font-size:clamp(14.5px,1.3vw,17px);color:var(--muted);max-width:58ch;margin-bottom:14px}
-.muted{color:var(--muted);font-size:14px;line-height:1.55}
-
-.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+/* Signature Components */
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 @media(max-width:820px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}}
 
-.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px}
-.card.hi{background:linear-gradient(135deg,rgba(99,102,241,.24),rgba(34,211,238,.12));border-color:var(--indigo-bd)}
-.card.warn{background:var(--warn-bg);border-color:var(--warn-bd)}
-.card.ok{background:var(--ok-bg);border-color:var(--ok-bd)}
-.big-num{font-family:var(--head);font-weight:700;font-size:clamp(26px,3vw,40px);line-height:1.05;margin-bottom:6px}
-.badge{display:inline-block;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:rgba(255,255,255,.07);color:var(--muted);margin-bottom:9px}
-.badge.cyan{background:var(--cyan-bg);color:var(--cyan)}
-.badge.ind{background:var(--indigo-bg);color:var(--indigo)}
+.card{background:var(--dark2);border:1px solid var(--dline);border-radius:16px;padding:16px 18px}
+.card.hl{border-color:var(--or);background:linear-gradient(180deg,rgba(201,138,58,.1),var(--dark2))}
+.card.warn{border-color:var(--warn-bd);background:linear-gradient(180deg,var(--warn-bg),var(--dark2))}
+.card.ok{border-color:var(--ok-bd);background:linear-gradient(180deg,var(--ok-bg),var(--dark2))}
+
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--dline);border:1px solid var(--dline);border-radius:16px;overflow:hidden;margin:12px 0}
+.strip>div{background:var(--dark);padding:16px 14px;text-align:center}
+.strip b{display:block;font:700 clamp(26px,3.2vw,42px)/1 var(--head);color:#fff;white-space:nowrap}
+.strip .hl b{background:var(--grd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.strip span{display:block;font-size:13px;color:var(--dmuted);margin-top:6px;line-height:1.3}
+
+.pains{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;margin-top:10px}
+@media(max-width:760px){.pains{grid-template-columns:1fr}}
+.pains>div{display:grid;grid-template-columns:54px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--dline);align-items:start}
+.pains em{font:700 38px/1 var(--head);color:var(--or);font-style:normal}
+.pains b{display:block;font-size:15.5px;margin-bottom:3px;color:#fff}
+.pains p{margin:0;color:var(--dmuted);font-size:13.5px}
+
+.chainx{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.chainx span{font:600 17px var(--head);text-transform:uppercase;border:1px solid var(--dline);background:var(--dark2);border-radius:10px;padding:8px 14px}
+.chainx span.hl{border-color:var(--or);color:var(--or2)}
+.chainx i{color:var(--or);font-style:normal;font-weight:700}
+
+.steps{counter-reset:s;display:grid;gap:8px;margin-top:8px}
+.steps div{counter-increment:s;display:flex;gap:12px;align-items:center;background:var(--dark2);border:1px solid var(--dline);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.steps div:before{content:counter(s);flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid var(--or);color:var(--or2);display:grid;place-items:center;font:700 13px var(--head)}
+
+.badge{display:inline-block;padding:3px 9px;border-radius:6px;font:700 10.5px var(--body);letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.07);color:var(--dmuted);margin-bottom:8px}
+.badge.or{background:rgba(201,138,58,.18);color:var(--or2)}
 .badge.red{background:var(--warn-bg);color:var(--warn)}
 .badge.green{background:var(--ok-bg);color:var(--ok)}
 
-.flow{display:flex;align-items:stretch;gap:12px;flex-wrap:wrap;margin:14px 0}
-.flow-step{flex:1 1 170px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:15px;animation:popIn .42s var(--ease) both}
+.big-num{font:700 clamp(26px,3vw,40px)/1 var(--head);margin-bottom:6px}
+.flow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin:12px 0}
+.flow-step{flex:1 1 170px;background:var(--dark2);border:1px solid var(--dline);border-radius:14px;padding:14px;animation:popIn .42s var(--ease) both}
 .flow-step:nth-child(2){animation-delay:.07s}.flow-step:nth-child(3){animation-delay:.14s}.flow-step:nth-child(4){animation-delay:.21s}
-.flow-num{font-family:var(--head);font-size:11px;font-weight:700;color:var(--cyan);margin-bottom:6px}
+.flow-num{font:700 13px var(--head);color:var(--or);margin-bottom:4px}
 @keyframes popIn{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
 
-.shot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:12px}
-.shot{background:var(--card-solid);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:0;display:flex;flex-direction:column}
-.shot img{width:100%;height:175px;object-fit:cover;object-position:top;display:block;background:#080B10}
-.shot.tall img{height:225px}
-.shot figcaption{padding:9px 12px;font-size:12.5px;font-weight:600;border-top:1px solid var(--border)}
+.shot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:10px}
+.shot{background:var(--dark2);border:1px solid var(--dline);border-radius:12px;overflow:hidden;margin:0;display:flex;flex-direction:column}
+.shot img{width:100%;height:170px;object-fit:cover;object-position:top;display:block;background:#0D0B0A}
+.shot.tall img{height:215px}
+.shot figcaption{padding:8px 10px;font-size:12.5px;font-weight:600;border-top:1px solid var(--dline)}
 
 .slot{
-  border:1.5px dashed var(--indigo-bd);background:rgba(99,102,241,.07);border-radius:14px;
-  padding:18px;text-align:center;color:var(--indigo);font-size:13.5px;font-weight:600;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:110px;
+  border:1.5px dashed var(--or);background:rgba(201,138,58,.06);border-radius:14px;
+  padding:16px;text-align:center;color:var(--or2);font-size:13.5px;font-weight:600;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:98px;
 }
-.slot small{font-weight:400;color:var(--muted);font-size:12px}
+.slot small{font-weight:400;color:var(--dmuted);font-size:12px}
 
 .hero-pair{display:flex;gap:14px}
-.avatar-card{flex:1;background:var(--card-solid);border:1px solid var(--border);border-radius:16px;overflow:hidden;text-align:center}
+.avatar-card{flex:1;background:var(--dark2);border:1px solid var(--dline);border-radius:16px;overflow:hidden;text-align:center}
 .avatar-card img{width:100%;height:245px;object-fit:cover;object-position:top}
-.avatar-card .cap{padding:10px 10px 2px;font-weight:700;font-size:14.5px}
-.avatar-card .sub{font-size:12px;color:var(--muted);padding-bottom:12px}
+.avatar-card .cap{padding:10px 10px 2px;font:700 17px var(--head);text-transform:uppercase}
+.avatar-card .sub{font-size:12.5px;color:var(--dmuted);padding-bottom:12px}
 
 .bottombar{
-  position:fixed;bottom:0;left:0;right:0;height:60px;z-index:50;
-  background:rgba(11,14,20,.92);backdrop-filter:blur(14px);border-top:1px solid var(--border);
+  position:fixed;bottom:0;left:0;right:0;height:58px;z-index:50;
+  background:rgba(20,18,17,.94);backdrop-filter:blur(12px);border-top:1px solid var(--dline);
   display:flex;align-items:center;justify-content:space-between;padding:0 22px;gap:10px;
 }
 .nav-btn{
-  border:1px solid var(--border);background:var(--card);color:var(--text);
-  font:700 12.5px var(--head);padding:8px 16px;border-radius:10px;cursor:pointer;transition:all .2s;
+  border:1px solid var(--dline);background:var(--dark2);color:var(--text);
+  font:600 13px var(--head);text-transform:uppercase;letter-spacing:.05em;padding:8px 16px;border-radius:10px;cursor:pointer;transition:all .2s;
 }
-.nav-btn:hover:not(:disabled){border-color:var(--cyan);color:var(--cyan)}
+.nav-btn:hover:not(:disabled){border-color:var(--or);color:var(--or2)}
 .nav-btn:disabled{opacity:.3;cursor:default}
 .dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
-.dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.2);cursor:pointer;border:0;padding:0;transition:all .2s}
-.dot.active{background:var(--cyan);width:20px;border-radius:999px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--dline);cursor:pointer;border:0;padding:0;transition:all .2s}
+.dot.active{background:var(--or);width:20px;border-radius:999px}
 </style>
 </head>
 <body>
@@ -179,18 +193,18 @@ h3{font-size:15.5px;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
     <section class="slide active" data-title="Обложка">
       <div class="grid-2" style="align-items:center;gap:28px">
         <div>
-          <div class="kicker">Закрытый круглый стол · Продюсеры</div>
-          <h1 style="font-size:clamp(26px,2.9vw,38px);line-height:1.12">Система контента<br><span class="grad">на нейронках:</span></h1>
-          <p class="lead" style="font-size:17px;color:#CBD5E1;font-weight:500">где заканчивается «контент-завод» и начинается маркетинг, который продаёт</p>
-          <p class="muted" style="margin-bottom:16px">Обмен опытом, живые цифры проектов конца 2026 года и разбор того, как усиливать команды без спам-ферм</p>
-          <div class="card hi" style="display:inline-flex;gap:10px;align-items:center;padding:9px 15px">
-            <span class="badge cyan" style="margin:0">Без жёстких продаж</span>
+          <div class="eb">Закрытый круглый стол · Продюсеры</div>
+          <h1 style="font-size:clamp(34px,4vw,52px);line-height:1.04">Система контента<br><span class="grd">на нейронках:</span></h1>
+          <p class="lead" style="font-size:17px;color:#E9E3DC;font-weight:500">где заканчивается «контент-завод» и начинается маркетинг, который продаёт</p>
+          <p class="muted" style="margin-bottom:14px">Честная внутрянка, живые цифры конца 2026 года и ответ, как усилить команду без спам-ферм и переплат</p>
+          <div class="card hl" style="display:inline-flex;gap:10px;align-items:center;padding:8px 14px">
+            <span class="badge or" style="margin:0">Без жёстких продаж</span>
             <span class="muted" style="font-size:13px">15 мин внутрянки + разбор</span>
           </div>
         </div>
         <div class="hero-pair">
-          <div class="avatar-card"><img src="img/elena.jpg" alt="Елена Курскова" style="height:245px"><div class="cap">Елена Курскова</div><div class="sub">Трафик, воронки, AI-система</div></div>
-          <div class="avatar-card"><img src="img/roma.jpg" alt="Роман Смирнов" style="height:245px"><div class="cap">Роман Смирнов</div><div class="sub">Смыслы, вебинары, стратегии</div></div>
+          <div class="avatar-card"><img src="img/elena.jpg" alt="Елена Курскова"><div class="cap">Елена Курскова</div><div class="sub">Трафик, воронки, AI-система</div></div>
+          <div class="avatar-card"><img src="img/roma.jpg" alt="Роман Смирнов"><div class="cap">Роман Смирнов</div><div class="sub">Смыслы, вебинары, стратегии</div></div>
         </div>
       </div>
       <template class="sp-tpl">
@@ -198,15 +212,15 @@ h3{font-size:15.5px;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
       </template>
     </section>
 
-    <!-- 1a -->
+    <!-- 2 -->
     <section class="slide" data-title="ИИ УЖЕ ЗДЕСЬ">
-      <div class="kicker">Смысл №1 · Вход</div>
-      <h1 class="mega grad" style="margin-bottom:24px">ИИ УЖЕ ЗДЕСЬ</h1>
-      <div class="card hi" style="max-width:720px;padding:24px 28px">
-        <h2 style="font-size:24px;margin-bottom:14px">Проиграют те:</h2>
-        <div style="font-size:20px;font-weight:700;line-height:1.7">
-          <div><span style="color:var(--cyan)">1.</span> кто это игнорирует</div>
-          <div><span style="color:var(--cyan)">2.</span> кто внедрит его последним</div>
+      <div class="eb">Смысл №1 · Вход</div>
+      <h1 class="mega grd" style="margin-bottom:20px">ИИ УЖЕ ЗДЕСЬ</h1>
+      <div class="card hl" style="max-width:700px;padding:22px 26px">
+        <h2 style="font-size:26px;margin-bottom:12px">Проиграют те:</h2>
+        <div style="font-size:19px;font-weight:700;line-height:1.7">
+          <div><span class="or">1.</span> кто это игнорирует</div>
+          <div><span class="or">2.</span> кто внедрит его последним</div>
         </div>
       </div>
       <template class="sp-tpl">
@@ -214,71 +228,71 @@ h3{font-size:15.5px;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
       </template>
     </section>
 
-    <!-- 2 -->
+    <!-- 3 -->
     <section class="slide" data-title="Аналогия: 2019">
-      <div class="kicker ind">Аналогия</div>
-      <h2>Это как <span class="grad">автоворонки в 2019-м</span></h2>
-      <div class="grid-3">
-        <div class="card warn"><span class="badge red">2019</span><h3>«Это всё блажь»</h3><p class="muted">Кто-то не верил, игнорировал и говорил, что автовебинары не работают</p></div>
-        <div class="card"><span class="badge">Через 2 года</span><h3>Переехали все</h3><p class="muted">Рынок перестроился: без автоворонок и автовебинаров не осталось ни одной крупной школы</p></div>
-        <div class="card hi"><span class="badge cyan">2026</span><h3>То же самое с ИИ</h3><p class="muted">Окно, пока это даёт кратное преимущество, схлопывается прямо сейчас</p></div>
+      <div class="eb">Аналогия</div>
+      <h2>Это как <span class="grd">автоворонки в 2019-м</span></h2>
+      <div class="strip">
+        <div><b>2019</b><span>«Это всё блажь, автовебинары не работают»</span></div>
+        <div><b>2021</b><span>Без автоворонок не осталось ни одной школы</span></div>
+        <div class="hl"><b>2026</b><span>То же самое с нейросетями - переедут все</span></div>
       </div>
       <template class="sp-tpl">
         <p>Сегодня происходит ровно то же самое, что с автоворонками в 2019 году. Кто-то в них не верил, кто-то игнорировал, кто-то говорил: «это всё блажь, автовебинар не работает». В конце концов все на них переехали.</p>
       </template>
     </section>
 
-    <!-- 3 -->
-    <section class="slide" data-title="Запрет рекламы 1 января">
-      <div class="kicker red">Инфоповод</div>
-      <h2>Запрет рекламы с 1 января <span class="muted" style="font-size:.65em">в Telegram и YouTube</span></h2>
-      <div class="grid-3" style="margin-bottom:14px">
-        <div class="card"><span class="badge">Остаётся №1</span><div class="big-num">РСЯ</div><p class="muted">Рекламная сеть Яндекса - платный трафик, где аукцион продолжает расти</p></div>
-        <div class="card"><span class="badge">Остаётся №2</span><div class="big-num">SEO + GEO</div><p class="muted">Поисковый трафик в Яндексе/Google и попадание в ответы нейросетей</p></div>
-        <div class="card hi"><span class="badge cyan">Главное</span><div class="big-num grad" style="font-size:clamp(22px,2.2vw,30px);white-space:nowrap">ОРГАНИКА</div><p class="muted">А для органики нужно выдавать <strong>ОГРОМНОЕ КОЛИЧЕСТВО КОНТЕНТА</strong></p></div>
-      </div>
-      <div class="slot" style="min-height:90px"><span>[ Сюда можно добавить 1-2 новостных скрина про ограничения рекламы с 1 января ]</span></div>
-      <template class="sp-tpl">
-        <p>А ещё - запрет рекламы с 1 января в Telegram и YouTube. Соответственно, остаётся РСЯ (Рекламная сеть Яндекса), SEO, GEO (ответы нейросетей) и, самое главное - ОРГАНИКА. А для органики нужно сдавать очень много контента - руками этот объём уже не вытянуть.</p>
-      </template>
-    </section>
-
     <!-- 4 -->
-    <section class="slide" data-title="Доказательства на входе">
-      <div class="kicker">Доказательства на входе</div>
-      <h2>Что уже происходит <span class="grad">на рынке прямо сейчас</span></h2>
-      <div class="grid-2">
-        <div class="slot" style="min-height:145px"><span>[ Скрин 1: Вакансии hh.ru ]</span><small>23% вакансий в маркетинге уже требуют нейросети / контент-заводы</small></div>
-        <div class="slot" style="min-height:145px"><span>[ Скрин 2: VC.ru / Sostav / Aibot ]</span><small>Статьи: 25-40 единиц на запуск, 300+ материалов на 1 чел. с Claude Code</small></div>
-        <div class="slot" style="min-height:145px"><span>[ Скрин 3: Посты Reddit (r/marketing) ]</span><small>Как зарубежные команды автоматизируют контент и аналитику</small></div>
-        <div class="slot" style="min-height:145px"><span>[ Скрин 4: Пример ближе к инфобизу ]</span><small>Как ИИ уже делает ролики, лид-магниты и воронки в онлайн-школах</small></div>
+    <section class="slide" data-title="Запрет рекламы 1 января">
+      <div class="eb">Инфоповод</div>
+      <h2>Запрет рекламы с 1 января <span class="or">в Telegram и YouTube</span></h2>
+      <div class="strip" style="margin-bottom:14px">
+        <div><b>РСЯ</b><span>Рекламная сеть Яндекса (аукцион растёт)</span></div>
+        <div><b>SEO + GEO</b><span>Поиск и ответы нейросетей</span></div>
+        <div class="hl"><b style="font-size:clamp(24px,2.5vw,32px)">ОРГАНИКА</b><span>Для неё нужно огромное количество контента</span></div>
       </div>
+      <div class="slot"><span>[ Место под 1-2 новостных скрина про ограничения рекламы с 1 января ]</span></div>
       <template class="sp-tpl">
-        <p>Вот живые доказательства на входе: вакансии на hh.ru, где уже требуют навыки работы с нейросетями и контент-заводами, посты на VC.ru и Reddit, реальные примеры в инфобизе. Это уже работает и меняет рынок.</p>
+        <p>А ещё - запрет рекламы с 1 января в Telegram и YouTube. Соответственно, остаётся РСЯ, SEO, GEO и, самое главное - ОРГАНИКА. А для органики нужно сдавать очень много контента - руками этот объём уже не вытянуть.</p>
       </template>
     </section>
 
     <!-- 5 -->
-    <section class="slide" data-title="Вопросы в зал">
-      <div class="kicker ind">Кастдев зала</div>
-      <h2>А сейчас <span class="grad">про ваши проекты:</span></h2>
+    <section class="slide" data-title="Доказательства на входе">
+      <div class="eb">Доказательства на входе</div>
+      <h2>Рынок уже <span class="grd">перестроился</span></h2>
       <div class="grid-2">
-        <div class="card"><span class="badge cyan">01</span><h3>Почему конкретно в вашем проекте ИИ ещё нет?</h3><p class="muted">Или если уже есть - то на каком именно уровне?</p></div>
-        <div class="card"><span class="badge cyan">02</span><h3>Кто уже использует ИИ и как?</h3><p class="muted">Только тексты в чате или уже ролики, воронки, боты?</p></div>
-        <div class="card"><span class="badge cyan">03</span><h3>У кого есть скепсис по поводу ИИ?</h3><p class="muted">В чём именно он заключается, что не сработало?</p></div>
-        <div class="card hi"><span class="badge ind">04</span><h3>Что вам самим интересно по этой теме?</h3><p class="muted">Что разобрать глубже прямо сегодня на встрече?</p></div>
+        <div class="slot" style="min-height:140px"><span>[ Скрин 1: Вакансии hh.ru ]</span><small>23% вакансий в маркетинге уже требуют нейросети / контент-заводы</small></div>
+        <div class="slot" style="min-height:140px"><span>[ Скрин 2: VC.ru / Sostav / Aibot ]</span><small>25-40 единиц на запуск, 300+ материалов на 1 чел. с Claude Code</small></div>
+        <div class="slot" style="min-height:140px"><span>[ Скрин 3: Посты Reddit (r/marketing) ]</span><small>Как зарубежные команды автоматизируют контент и аналитику</small></div>
+        <div class="slot" style="min-height:140px"><span>[ Скрин 4: Пример ближе к инфобизу ]</span><small>Как ИИ уже делает ролики, лид-магниты и воронки в онлайн-школах</small></div>
       </div>
       <template class="sp-tpl">
-        <p>Но сначала давайте про вас: почему конкретно в вашем проекте ИИ ещё нет, или на каком уровне он сейчас? У кого есть скепсис - в чём он заключается? И что вам самим интересно разобрать по этой теме?</p>
+        <p>Вот живые доказательства на входе: вакансии на hh.ru, где уже требуют навыки работы с нейросетями и контент-заводами, посты на VC.ru и Reddit, реальные примеры в инфобизе.</p>
       </template>
     </section>
 
     <!-- 6 -->
+    <section class="slide" data-title="Вопросы в зал">
+      <div class="eb">Кастдев зала</div>
+      <h2>А сейчас <span class="grd">про ваши проекты:</span></h2>
+      <div class="pains">
+        <div><em>01</em><div><b>Почему ИИ ещё нет у вас?</b><p>Или если уже есть - то на каком именно уровне?</p></div></div>
+        <div><em>02</em><div><b>Кто уже использует и как?</b><p>Только тексты в чате или ролики, воронки, боты?</p></div></div>
+        <div><em>03</em><div><b>В чём главный скепсис?</b><p>Что именно не сработало или вызывает недоверие?</p></div></div>
+        <div><em>04</em><div><b>Что вам интересно сегодня?</b><p>Что разобрать глубже прямо сейчас на встрече?</p></div></div>
+      </div>
+      <template class="sp-tpl">
+        <p>Давайте сначала про вас: почему конкретно в вашем проекте ИИ ещё нет, или на каком уровне он сейчас? У кого есть скепсис - в чём он заключается? И что вам самим интересно по этой теме?</p>
+      </template>
+    </section>
+
+    <!-- 7 -->
     <section class="slide" data-title="Мемы: ушедший поезд">
-      <div class="kicker">Реакция на сомнения</div>
-      <h2>Кто-то всё ещё ждёт, <span class="grad">пока само пройдёт</span></h2>
+      <div class="eb">Реакция на сомнения</div>
+      <h2>Кто-то всё ещё ждёт, <span class="grd">пока само пройдёт</span></h2>
       <div class="grid-2">
-        <div class="slot" style="min-height:220px"><span>[ Место под мем 1: «Ушедший поезд / опоздавшие» ]</span><small>Запросы и сомнения тех, кто откладывает внедрение</small></div>
+        <div class="slot" style="min-height:220px"><span>[ Место под мем 1: «Ушедший поезд / опоздавшие» ]</span><small>Типичные отговорки тех, кто откладывает внедрение</small></div>
         <div class="slot" style="min-height:220px"><span>[ Место под мем 2: «Не научились пользоваться Гуглом» ]</span><small>Люди, которые до сих пор спрашивают базовые вещи</small></div>
       </div>
       <template class="sp-tpl">
@@ -286,108 +300,128 @@ h3{font-size:15.5px;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
       </template>
     </section>
 
-    <!-- 7 -->
-    <section class="slide" data-title="Метафора Google/Яндекс Карт">
-      <div class="kicker ind">Метафора</div>
-      <h2>«Я не понимаю, <span class="grad">как этим пользоваться»</span></h2>
+    <!-- 8 -->
+    <section class="slide" data-title="Метафора Карты">
+      <div class="eb">Метафора</div>
+      <h2>«Я не понимаю, <span class="grd">как этим пользоваться»</span></h2>
       <div class="grid-2" style="align-items:stretch">
-        <div class="slot" style="min-height:240px"><span>[ Место под мем: «Человек с телефоном и Картами» ]</span><small>Показывает свой же телефон с открытыми Google / Яндекс Картами прохожему</small></div>
+        <div class="slot" style="min-height:230px"><span>[ Место под мем: «Человек с телефоном и Картами» ]</span><small>Показывает свой же телефон с открытыми Google / Яндекс Картами прохожему</small></div>
         <div class="card" style="display:flex;flex-direction:column;justify-content:center">
-          <p style="font-size:19px;font-weight:700;line-height:1.45;margin:0">Прошли десятилетия с появления Google и Яндекс Карт — но до сих пор на улице подходят люди, тычут в свой же телефон и спрашивают, куда идти</p>
+          <p style="font-size:18px;font-weight:600;line-height:1.5;margin:0">Прошли десятилетия с появления Google и Яндекс Карт — но до сих пор на улице подходят люди, тычут в свой же телефон и спрашивают, куда идти</p>
         </div>
       </div>
       <template class="sp-tpl">
-        <p>Прикольная метафора: до сих пор встречаются люди, которые показывают тебе свой же телефон с открытыми Google или Яндекс Картами и говорят: «Я не понимаю, как этим пользоваться».</p>
-      </template>
-    </section>
-
-    <!-- 8 -->
-    <section class="slide" data-title="Жёсткий вывод">
-      <div class="kicker red">Вывод</div>
-      <h1 class="mega" style="line-height:1.12">Нейросети придут в каждый проект.<br><span class="grad">Но научатся ими пользоваться не все из вас.</span></h1>
-      <p class="lead">Оплатить подписку за $20 или $100 - это ещё не система. Там нужны архитектура и мозги</p>
-      <template class="sp-tpl">
-        <p>ИИ всё равно придёт, и пользоваться им придётся. Но, как и с Картами, научатся не все из вас. А теперь давайте разберёмся, что вообще такое контент-завод и почему у всех в голове разная картина.</p>
+        <p>До сих пор встречаются люди, которые показывают тебе свой же телефон с открытыми Google или Яндекс Картами и говорят: «Я не понимаю, как этим пользоваться».</p>
       </template>
     </section>
 
     <!-- 9 -->
-    <section class="slide" data-title="Что такое контент-завод?">
-      <div class="kicker">Слом понятия</div>
-      <h2>Что вообще такое <span class="grad">«контент-завод»?</span></h2>
-      <div class="grid-3">
-        <div class="card"><span class="badge">Миф 1</span><h3>Нейронки в чатике</h3><p class="muted">«Открою ChatGPT/Claude, накидаю промпт и скопирую текст руками» - это просто текстовый редактор</p></div>
-        <div class="card warn"><span class="badge red">Миф 2</span><h3>Автопостинг и спам-ферма</h3><p class="muted">«Нажал кнопку -> 50 роликов в сутки». Итог на Хабре: <strong>2,1 млн охватов = 0 клиентов</strong> и баны</p></div>
-        <div class="card hi"><span class="badge cyan">Реальность 2026</span><h3>Лоскутное одеяло</h3><p class="muted">Опрос CMI (11.2026): <strong>88%</strong> используют ИИ, но качеством довольны всего <strong>17%</strong></p></div>
-      </div>
+    <section class="slide" data-title="Жёсткий вывод">
+      <div class="eb">Вывод</div>
+      <h1 class="mega" style="font-size:clamp(34px,4.5vw,56px);line-height:1.08">Нейросети придут в каждый проект.<br><span class="grd">Но научатся ими пользоваться не все из вас.</span></h1>
+      <p class="lead">Оплатить подписку за $20 или $100 - это ещё не система. Там нужны архитектура и мозги</p>
       <template class="sp-tpl">
-        <p>Давайте сначала разберёмся, что вообще такое контент-завод, потому что у многих в головах очень разрозненные понятия. Раньше говорили «нейронки», потом «автопостинг и спам-фермы», которые дают пластиковый мусор и баны. По свежему опросу CMI, 88% маркетологов уже используют ИИ, но качество отмечают только 17% - потому что у всех разрозненные инструменты, а не система.</p>
+        <p>ИИ всё равно придёт, и пользоваться им придётся. Но, как и с Картами, научатся не все из вас. А теперь давайте разберёмся, что вообще такое контент-завод и где здесь истина.</p>
       </template>
     </section>
 
-    <!-- 10 -->
+    <!-- 10: Проблематика от Алекса + Слом понятия -->
+    <section class="slide" data-title="Замкнутый круг (почему нужен трафик)">
+      <div class="eb">Проблематика · Откуда берётся запрос</div>
+      <h2>«Продавать пилу людям, <span class="grd">у которых нет дерева»</span></h2>
+      <div class="chainx">
+        <span>Исследовали рынок</span><i>→</i>
+        <span>Сделали упаковку и продукт</span><i>→</i>
+        <span class="hl">Упёрлись в трафик</span><i>→</i>
+        <span>Хромает контент</span><i>→</i>
+        <span class="hl">Опять нет трафика</span>
+      </div>
+      <div class="grid-2" style="margin-top:12px">
+        <div class="card"><span class="badge or">Проблема воронок</span><h3>Воронка без трафика мертва</h3><p class="muted">Собирать воронку руками долго, но главная боль даже не в ней: без ежедневного потока контента в воронку некому заходить</p></div>
+        <div class="card hl"><span class="badge or">Скорость вместо перфекционизма</span><h3>Цикл в днях, а не месяцах</h3><p class="muted">Нейронки собирают за дни то, что занимало недели. Больше попыток -> быстрее находится связка</p></div>
+      </div>
+      <template class="sp-tpl">
+        <p>Почему мы вообще пришли к этой теме? Мы много лет строили воронки, и каждый раз упирались в один замкнутый круг: исследовали рынок вручную, упаковали продукт, собрали воронку — и упёрлись в трафик. Воронка без трафика не работает: это как продавать пилу людям, у которых нет дерева. А когда контента не хватает, трафик опять падает.</p>
+      </template>
+    </section>
+
+    <!-- 11: Слом понятия контент-завод (3 мифа) -->
+    <section class="slide" data-title="Что такое контент-завод?">
+      <div class="eb">Разберёмся в терминах</div>
+      <h2>Что вообще такое <span class="grd">«контент-завод»?</span></h2>
+      <div class="grid-3">
+        <div class="card"><span class="badge">Понятие 1</span><h3>«Это просто автоматизация»</h3><p class="muted">Кто-то думает, что это автопостинг или чатик с промптом, куда закинул тему и получил пост</p></div>
+        <div class="card warn"><span class="badge red">Понятие 2</span><h3>«Замена всех людей роботом»</h3><p class="muted">«Нажал кнопку -> 50 роликов в сутки». Итог на Хабре: <strong>2,1 млн охватов = 0 клиентов</strong> и баны</p></div>
+        <div class="card hl"><span class="badge or">Реальность 2026</span><h3>88% на ИИ, 17% с качеством</h3><p class="muted">Опрос CMI (11.2026): нейронки используют почти все, но без единой системы качество падает</p></div>
+      </div>
+      <template class="sp-tpl">
+        <p>У многих в головах очень разрозненные понятия о том, что такое контент-завод. Кто-то понимает это как голую автоматизацию (автопостинг), кто-то — как полную замену команды нейронкой. И то и другое на практике даёт либо пластиковый мусор (2,1 млн охватов и 0 клиентов на Хабре), либо лоскутное одеяло (88% используют ИИ, но качество видят только 17%).</p>
+      </template>
+    </section>
+
+    <!-- 12: Живые примеры последних дней -->
     <section class="slide" data-title="Примеры последних дней">
-      <div class="kicker red">Живые примеры последних дней (без имён)</div>
-      <h2>Что происходит <span class="grad">в реальных школах прямо сейчас</span></h2>
+      <div class="eb">Живые примеры последних дней (без имён)</div>
+      <h2>Что мы увидели в школах <span class="grd">прямо сейчас</span></h2>
       <div class="grid-2">
         <div class="card warn">
           <span class="badge red">Пример 1 · Корпоративный тариф</span>
           <h3>«Технари ставят — никто не понимает»</h3>
           <div class="big-num" style="color:var(--warn)">$2 000/мес + $100/день</div>
-          <p class="muted">2 из 3 аккаунтов отключены, ~1 единица в день ($33-$67 за штуку). Внутри «чёрный ящик», а к качеству контента всё равно остались вопросы</p>
+          <p class="muted">2 из 3 аккаунтов отключены, ~1 единица в день ($33-$67 за штуку). Внутри «чёрный ящик», а вопросы к контенту остались</p>
         </div>
         <div class="card">
-          <span class="badge cyan">Пример 2 · Команда 9 человек</span>
+          <span class="badge or">Пример 2 · Команда 9 человек</span>
           <h3>Отлаженный отдел, но нет единой системы</h3>
           <div class="big-num">5-10 человек</div>
           <p class="muted">Каждый локально использует нейронки (и даже аватары), но нет единых стандартов и связки с воронкой. ФОТ 270-500+ тыс. ₽/мес, потолок масштаба</p>
         </div>
       </div>
       <template class="sp-tpl">
-        <p>Вот два живых примера из последних дней без имён. Первый: школа на корпоративном тарифе - технари что-то ставят, никто не понимает что для чего, расход $2 000 в месяц и овердрафт по $100 в день. Второй: сильная команда из 9 человек, где каждый вроде использует нейронки, но это разрозненные руки без единой системы и стандартов.</p>
+        <p>Вот два живых примера из последних дней без имён. Первый: школа на корпоративном тарифе - технари что-то ставят, никто не понимает что для чего, расход $2 000 в месяц и овердрафт по $100 в день. Второй: сильная команда из 9 человек, где каждый использует нейронки локально, но нет единой связанной системы и стандартов.</p>
       </template>
     </section>
 
-    <!-- 11 -->
-    <section class="slide" data-title="Выводы из разборов">
-      <div class="kicker ind">Выводы</div>
-      <h2>Две крайности <span class="grad">и правда посередине</span></h2>
+    <!-- 13: Истина где-то рядом -->
+    <section class="slide" data-title="Истина посередине">
+      <div class="eb">Главный вывод</div>
+      <h2>Не замена команде, <span class="grd">а усиление и стандарты</span></h2>
       <div class="grid-3">
-        <div class="card warn"><span class="badge red">Крайность 1</span><h3>Отдал команде без системы</h3><p class="muted">Сам заниматься не хочешь -> отдаёшь команде -> нет единых стандартов, глаз замыливается, всё упирается в ФОТ</p></div>
-        <div class="card warn"><span class="badge red">Крайность 2</span><h3>Отдал всё нейронке кнопкой</h3><p class="muted">Технари продают шаблон, а не стратегию -> получается обезличенная чушь («Эдисон сделал 1000 попыток...»)</p></div>
-        <div class="card ok"><span class="badge green">Правда посередине</span><h3>Система усиливает команду</h3><p class="muted">Регулярный парсинг + стандарты + смыслы под проект в единой системе. Технология обслуживает ваши форматы</p></div>
+        <div class="card warn"><span class="badge red">Отдал команде без системы</span><h3>Разрозненная ерунда</h3><p class="muted">Сам заниматься не хочешь -> отдаёшь команде -> нет стандартов и парсинга, глаз замыливается</p></div>
+        <div class="card warn"><span class="badge red">Отдал всё нейронке кнопкой</span><h3>Шаблонная чушь</h3><p class="muted">Технари продают шаблон, а не стратегию -> получается обезличенная «AI-помойка»</p></div>
+        <div class="card ok"><span class="badge green">Истина посередине</span><h3>Операционная система</h3><p class="muted">На каждый шаг свой отлаженный модуль + стандарты. Система усиливает команду и обслуживает ваши форматы</p></div>
       </div>
       <template class="sp-tpl">
-        <p>И вот главный вывод из разборов рынка и нашего опыта: если сам не хочешь заниматься и отдаёшь команде без стандартов - команда делает разрозненную ерунду. Если отдаёшь всё нейронке одной кнопкой - получается чушь. Правда посередине: нужна связанная система смыслов, парсинга и форматов, которая усиливает людей, а не заменяет мозги.</p>
+        <p>Если вы ещё не на нейронках - вы проигрываете в скорости. Но если сам не хочешь заниматься и отдаёшь команде без стандартов - команда делает разрозненно. Если отдаёшь всё нейронке одной кнопкой - получается чушь. Истина посередине: это не замена команде, а усиление. Операционная система, где на каждый шаг свой модуль, а человек управляет смыслами.</p>
       </template>
     </section>
 
-    <!-- 12 -->
-    <section class="slide" data-title="Что входит в нашу систему">
-      <div class="kicker">Наша система (АСП)</div>
-      <h2>Операционная система проекта: <span class="grad">4 составляющих + Дашборд</span></h2>
+    <!-- 14: Что входит в нашу систему -->
+    <section class="slide" data-title="Что входит в систему">
+      <div class="eb">Наша система (АСП)</div>
+      <h2>Операционная система: <span class="grd">4 составляющих + Дашборд</span></h2>
       <div class="flow">
-        <div class="flow-step"><div class="flow-num">01</div><h3>Производство контента</h3><p class="muted">Посты, карусели, рилс в разных форматах на основе парсинга</p></div>
-        <div class="flow-step"><div class="flow-num">02</div><h3>Лид-магниты</h3><p class="muted">Интерактивные тесты, калькуляторы и PDF под контент</p></div>
-        <div class="flow-step"><div class="flow-num">03</div><h3>Воронки и боты</h3><p class="muted">BotHelp и самописные боты на сервере с дожимом</p></div>
-        <div class="flow-step"><div class="flow-num">04</div><h3>SEO и статьи</h3><p class="muted">Органический трафик из поиска без рекламного бюджета</p></div>
+        <div class="flow-step"><div class="flow-num">01 · КОНТЕНТ</div><h3>Все форматы</h3><p class="muted">Посты, карусели, рилс на основе парсинга и ваших стандартов</p></div>
+        <div class="flow-step"><div class="flow-num">02 · МАГНИТЫ</div><h3>Лид-магниты</h3><p class="muted">Интерактивные тесты, калькуляторы и PDF под контент</p></div>
+        <div class="flow-step"><div class="flow-num">03 · ВОРОНКИ</div><h3>Боты под ключ</h3><p class="muted">BotHelp и самописные боты на сервере с дожимом</p></div>
+        <div class="flow-step"><div class="flow-num">04 · ПОИСК</div><h3>SEO + GEO статьи</h3><p class="muted">Органический трафик из Яндекса, Google и нейросетей</p></div>
       </div>
-      <div class="card hi" style="margin-top:12px">
-        <span class="badge cyan">Магнит для продюсеров</span>
+      <div class="card hl" style="margin-top:8px">
+        <span class="badge or">Магнит для продюсеров</span>
         <h3>Система отчётности и Дашборд на одном экране</h3>
         <p class="muted">Как Ferrari после отчётов Маричевой: заходите каждый день в личный кабинет и видите все цифры и конверсии на автомате</p>
       </div>
       <template class="sp-tpl">
-        <p>Что входит в нашу систему? Это операционная система как набор программ, скиллов и движков на вашем сервере: 1) производство контента, 2) лид-магниты, 3) воронки на ботах (включая самописных на сервере), 4) SEO и статьи. И сверху - дашборд отчётности на одном экране, на который продюсеры смотрят как на Ferrari.</p>
+        <p>Что входит в нашу систему? Это операционная система на вашем сервере: 1) производство контента в разных форматах, 2) лид-магниты, 3) воронки на ботах (включая самописных), 4) SEO-статьи. И сверху - дашборд отчётности на одном экране, на который продюсеры смотрят как на Ferrari.</p>
       </template>
     </section>
 
-    <!-- 13 -->
+    <!-- 15: Внутрянка 1 -->
     <section class="slide" data-title="Внутрянка 1: Документы и чаты">
-      <div class="kicker">Внутрянка №1</div>
-      <h2>Наши документы, стандарты <span class="grad">и чаты с промптами</span></h2>
-      <div class="card" style="margin-bottom:12px;padding:12px 18px">
-        <strong>Ядро и паспорт проекта на сервере:</strong> <span class="muted">голос эксперта · продуктовая линейка · сегменты ЦА · табу · стандарты форматов (каждый пост, карусель, рилс опирается на базу, а не на выдумку)</span>
+      <div class="eb">Внутрянка №1</div>
+      <h2>Наши документы, стандарты <span class="grd">и чаты с промптами</span></h2>
+      <div class="card" style="margin-bottom:10px;padding:10px 16px">
+        <strong class="or">Ядро и паспорт проекта на сервере:</strong> <span class="muted">голос эксперта · продукты и цены · сегменты ЦА · табу · стандарты форматов</span>
       </div>
       <div class="shot-grid" style="grid-template-columns:repeat(4,1fr)">
         <figure class="shot tall"><img src="img/t1-temy.jpg" alt="Темы"><figcaption>1. Ветки и темы в TG</figcaption></figure>
@@ -400,19 +434,16 @@ h3{font-size:15.5px;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
       </template>
     </section>
 
-    <!-- 14 -->
+    <!-- 16: Внутрянка 2 -->
     <section class="slide" data-title="Внутрянка 2: Кодекс и Парсинг">
-      <div class="kicker">Внутрянка №2</div>
-      <h2>Работа в кодексе <span class="grad">и парсинг без конских цен на API</span></h2>
+      <div class="eb">Внутрянка №2</div>
+      <h2>Работа в кодексе <span class="grd">и парсинг без конского API</span></h2>
       <div class="grid-2" style="align-items:center">
-        <figure class="shot tall"><img src="img/claude-code.jpg" alt="Claude Code"><figcaption>Реальный экран работы в кодексе (производство лид-магнитов и роликов)</figcaption></figure>
-        <div class="card">
-          <span class="badge green">Что под капотом за эти 0,5-1,5 часа</span>
-          <ul style="padding-left:18px;margin:8px 0 0;color:var(--muted);line-height:1.75">
-            <li><strong style="color:var(--text)">Парсинг рынка:</strong> Apify ($5 бесплатно / $20 пакет) или через Chrome без конских прайсов за прямые API</li>
-            <li><strong style="color:var(--text)">Локальный рендер за $0:</strong> ролики и карусели собираются скриптами, без облачного налога</li>
-            <li><strong style="color:var(--text)">Управление голосом:</strong> можно надиктовывать задачи системе на сервере с телефона</li>
-          </ul>
+        <figure class="shot tall"><img src="img/claude-code.jpg" alt="Claude Code"><figcaption>Реальный экран сборки лид-магнитов и роликов</figcaption></figure>
+        <div class="steps">
+          <div><span><b>Парсинг рынка:</b> Apify ($5 бесплатно / $20 пакет) или через Chrome вместо конских цен за API</span></div>
+          <div><span><b>Локальный рендер за $0:</b> ролики и карусели собираются скриптами без облачного налога</span></div>
+          <div><span><b>Управление голосом:</b> можно надиктовывать задачи системе на сервере прямо с телефона</span></div>
         </div>
       </div>
       <template class="sp-tpl">
@@ -420,23 +451,23 @@ h3{font-size:15.5px;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
       </template>
     </section>
 
-    <!-- 15 -->
+    <!-- 17: Внутрянка 3 -->
     <section class="slide" data-title="Внутрянка 3: Дашборд">
-      <div class="kicker">Внутрянка №3</div>
-      <h2>Дашборд продюсера: <span class="grad">все цифры на одном экране</span></h2>
+      <div class="eb">Внутрянка №3</div>
+      <h2>Дашборд продюсера: <span class="grd">все цифры на одном экране</span></h2>
       <div class="grid-2">
         <figure class="shot tall"><img src="img/a-panel-7d.jpg" alt="Панель 7 дней"><figcaption>Сводка по воронке и охватам за 7 дней</figcaption></figure>
-        <figure class="shot tall"><img src="img/a-otchet.jpg" alt="Отчёт"><figcaption>Ежедневная аналитика (на автомате в личном кабинете)</figcaption></figure>
+        <figure class="shot tall"><img src="img/a-otchet.jpg" alt="Отчёт"><figcaption>Ежедневная аналитика на автомате в личном кабинете</figcaption></figure>
       </div>
       <template class="sp-tpl">
         <p>Вот та самая система отчётности: каждый день на одном экране видны читаемые цифры по охватам, переходам и воронке - не нужно собирать руками из пяти таблиц.</p>
       </template>
     </section>
 
-    <!-- 16 -->
+    <!-- 18: Внутрянка 4 (Фронтенд) -->
     <section class="slide" data-title="Внутрянка 4: Фронтенд">
-      <div class="kicker">На экранах пользователей</div>
-      <h2>Как это выглядит в аккаунтах: <span class="grad">от коммента до продукта</span></h2>
+      <div class="eb">На экранах пользователей</div>
+      <h2>Как это выглядит в аккаунтах: <span class="grd">от коммента до продукта</span></h2>
       <div class="shot-grid" style="grid-template-columns:repeat(6,1fr)">
         <figure class="shot tall"><img src="img/v1-komment.jpg" alt="Комментарий"><figcaption>1. Слово</figcaption></figure>
         <figure class="shot tall"><img src="img/v2-direct.jpg" alt="Директ"><figcaption>2. Директ</figcaption></figure>
@@ -450,10 +481,10 @@ h3{font-size:15.5px;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
       </template>
     </section>
 
-    <!-- 17 -->
+    <!-- 19: Лид-магниты -->
     <section class="slide" data-title="Лид-магниты под ниши">
-      <div class="kicker ind">Интерактивы</div>
-      <h2>Лид-магниты под любую нишу: <span class="grad">0 ₽ за расчёт</span></h2>
+      <div class="eb">Интерактивы</div>
+      <h2>Лид-магниты под любую нишу: <span class="grd">0 ₽ за расчёт</span></h2>
       <div class="shot-grid" style="grid-template-columns:repeat(5,1fr)">
         <figure class="shot"><img src="img/lm-karma.jpg" alt="Астрология"><figcaption>Астрология</figcaption></figure>
         <figure class="shot"><img src="img/lm-zhelezo.jpg" alt="Здоровье"><figcaption>Здоровье</figcaption></figure>
@@ -461,55 +492,59 @@ h3{font-size:15.5px;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
         <figure class="shot"><img src="img/lm-krug.jpg" alt="Маркетинг"><figcaption>Маркетинг</figcaption></figure>
         <figure class="shot"><img src="img/lm-menu.jpg" alt="Общепит"><figcaption>Общепит</figcaption></figure>
       </div>
-      <div class="card ok" style="margin-top:14px;padding:12px 18px">Калькулятор написан кодом под вашу методологию и не гоняет платную нейросеть на каждого клиента — расчёт стоит <strong>0 ₽</strong> при любом потоке</div>
+      <div class="card ok" style="margin-top:12px;padding:10px 16px">Калькулятор написан кодом под вашу методологию и не гоняет платную нейросеть на каждого клиента — расчёт стоит <strong>0 ₽</strong> при любом потоке</div>
       <template class="sp-tpl">
         <p>Примеры наших интерактивных лид-магнитов в разных нишах. Так как расчёт зашит кодом, при потоке в 30 000 человек вы платите ровно ноль рублей за генерацию каждого результата.</p>
       </template>
     </section>
 
-    <!-- 18 -->
+    <!-- 20: Юз-кейс в вакууме -->
     <section class="slide" data-title="Юз-кейс в вакууме">
-      <div class="kicker green">Как это работает · Юз-кейс в вакууме</div>
-      <h2>Недельный цикл системы <span class="grad">на $40-60/мес</span></h2>
-      <div class="grid-4" style="margin-bottom:14px">
-        <div class="card"><div class="big-num">10+</div><div class="muted">каруселей по 10 слайдов</div></div>
-        <div class="card"><div class="big-num">~40</div><div class="muted">видео и пробников</div></div>
-        <div class="card"><div class="big-num">~20</div><div class="muted">постов, статей и PDF</div></div>
-        <div class="card hi"><div class="big-num grad">6 + 3</div><div class="muted">веб-тестов и ботов</div></div>
+      <div class="eb">Как это работает · Юз-кейс в вакууме</div>
+      <h2>Недельный цикл системы <span class="grd">на $40-60/мес</span></h2>
+      <div class="strip">
+        <div><b>10+</b><span>каруселей по 10 слайдов</span></div>
+        <div><b>~40</b><span>видео и пробников</span></div>
+        <div><b>~20</b><span>постов, статей и PDF</span></div>
+        <div class="hl"><b>6 + 3</b><span>веб-тестов и ботов</span></div>
       </div>
-      <div class="card ok"><div class="grid-3"><div><div class="big-num" style="color:var(--ok)">80+ / нед</div><div class="muted">готовых единиц контента и воронок</div></div><div><div class="big-num" style="color:var(--ok)">&lt; $0,50</div><div class="muted">ИИ-часть на 1 единицу</div></div><div><div class="big-num" style="color:var(--ok)">$0</div><div class="muted">локальный рендер</div></div></div></div>
+      <div class="strip">
+        <div class="hl"><b>80+ / нед</b><span>готовых единиц в неделю</span></div>
+        <div><b>&lt; $0,50</b><span>ИИ-часть на 1 единицу</span></div>
+        <div><b>$0</b><span>локальный рендер</span></div>
+      </div>
       <template class="sp-tpl">
         <p>Максимальный юз-кейс в вакууме по нашим реальным замерам: за одну неделю на подписках $40-60 в месяц система выдаёт 80+ единиц - карусели, ролики, посты, статьи, веб-тесты и боты. Меньше полудоллара на единицу.</p>
       </template>
     </section>
 
-    <!-- 19 -->
+    <!-- 21: Кейс 1 (Прядко) -->
     <section class="slide" data-title="Кейс 1: Ольга Прядко">
-      <div class="kicker green">Реальный кейс №1</div>
-      <h2>Ольга Прядко: <span class="grad">140 -> 3 477 подписчиков без бюджета</span></h2>
-      <div class="grid-3" style="margin-bottom:14px">
-        <div class="card"><div class="big-num">1,88 млн</div><div class="muted">просмотров за 30 дней без рекламы</div></div>
-        <div class="card"><div class="big-num">323 тыс.</div><div class="muted">максимальный ролик в закрепе</div></div>
-        <div class="card ok"><div class="big-num" style="color:var(--ok)">290-860</div><div class="muted">кодовых слов с 1 ролика</div></div>
+      <div class="eb">Реальный кейс №1 · Органика без бюджета</div>
+      <h2>Ольга Прядко: <span class="grd">140 → 3 477 подписчиков с нуля</span></h2>
+      <div class="strip" style="margin-bottom:12px">
+        <div><b>1,88 млн</b><span>просмотров за 30 дней без рекламы</span></div>
+        <div><b>323 тыс.</b><span>максимальный ролик в закрепе</span></div>
+        <div class="hl"><b>290-860</b><span>кодовых слов с 1 ролика</span></div>
       </div>
       <div class="shot-grid" style="grid-template-columns:repeat(3,1fr)">
-        <figure class="shot"><img src="img/p-profil.jpg" alt="Профиль"><figcaption>Профиль 140 -> 3 477</figcaption></figure>
+        <figure class="shot"><img src="img/p-profil.jpg" alt="Профиль"><figcaption>Профиль 140 → 3 477</figcaption></figure>
         <figure class="shot"><img src="img/p-rak.jpg" alt="323к"><figcaption>Ролик 323 тыс. просм.</figcaption></figure>
         <figure class="shot"><img src="img/p-deva.jpg" alt="863 комм"><figcaption>863 комментария</figcaption></figure>
       </div>
       <template class="sp-tpl">
-        <p>Переходим к реальным кейсам. Ольга Прядко: рост со 140 до 3 477 подписчиков без рекламного бюджета, до 1,88 млн просмотров за 30 дней, от 290 до 860 комментариев с кодовым словом на ролик.</p>
+        <p>Реальные кейсы. Ольга Прядко: рост со 140 до 3 477 подписчиков без рекламного бюджета, до 1,88 млн просмотров за 30 дней, от 290 до 860 комментариев с кодовым словом на ролик.</p>
       </template>
     </section>
 
-    <!-- 20 -->
+    <!-- 22: Кейс 2 (Оксана Смирнова) -->
     <section class="slide" data-title="Кейс 2: Оксана Смирнова">
-      <div class="kicker green">Реальный кейс №2</div>
-      <h2>Оксана Смирнова: <span class="grad">30 290 расчётов и до 37,4% до тарифов</span></h2>
-      <div class="grid-3" style="margin-bottom:14px">
-        <div class="card"><div class="big-num">30 290</div><div class="muted">расчётов в калькуляторе</div></div>
-        <div class="card ok"><div class="big-num" style="color:var(--ok)">82,8% -> 37,4%</div><div class="muted">доходимость до результата и тарифов</div></div>
-        <div class="card"><div class="big-num">+38% / +78%</div><div class="muted">рост просмотров и реакций в TG</div></div>
+      <div class="eb">Реальный кейс №2 · Воронки и база</div>
+      <h2>Оксана Смирнова: <span class="grd">30 290 расчётов и до 37,4% до тарифов</span></h2>
+      <div class="strip" style="margin-bottom:12px">
+        <div><b>30 290</b><span>расчётов в калькуляторе</span></div>
+        <div class="hl"><b>82,8% → 37,4%</b><span>доходимость до результата и тарифов</span></div>
+        <div><b>+38% / +78%</b><span>рост просмотров и реакций в TG</span></div>
       </div>
       <div class="shot-grid" style="grid-template-columns:repeat(3,1fr)">
         <figure class="shot"><img src="img/o-14d-prosm.jpg" alt="Просмотры"><figcaption>Просмотры +38%</figcaption></figure>
@@ -521,13 +556,13 @@ h3{font-size:15.5px;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
       </template>
     </section>
 
-    <!-- 21 -->
+    <!-- 23: Кейс 3 (Роман + Стратегии) -->
     <section class="slide" data-title="Кейс 3: Роман и Стратегии">
-      <div class="kicker ind">Реальный кейс №3 + Стратегии</div>
-      <h2>Роман Смирнов <span class="grad">+ сборка стратегий за 1-2 дня</span></h2>
-      <div class="grid-3" style="margin-bottom:14px">
-        <div class="card hi"><div class="big-num grad">100+</div><div class="muted">вебинаров · 45% живой · 16-20% авто</div></div>
-        <div class="slot" style="grid-column:span 2;min-height:95px"><span>[ Место под подтверждённый список имён топов от Романа ]</span></div>
+      <div class="eb">Реальный кейс №3 + Стратегии</div>
+      <h2>Роман Смирнов <span class="grd">+ стратегии за 1-2 дня</span></h2>
+      <div class="grid-3" style="margin-bottom:12px">
+        <div class="card hl"><div class="big-num grd">100+</div><div class="muted">вебинаров · 45% живой · 16-20% авто</div></div>
+        <div class="slot" style="grid-column:span 2;min-height:85px"><span>[ Место под подтверждённый список имён топов от Романа ]</span></div>
       </div>
       <div class="shot-grid" style="grid-template-columns:repeat(3,1fr)">
         <figure class="shot"><img src="img/strat-hutorok.jpg" alt="Хуторок"><figcaption>Стратегия: Общепит</figcaption></figure>
@@ -539,59 +574,53 @@ h3{font-size:15.5px;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
       </template>
     </section>
 
-    <!-- 22 -->
-    <section class="slide" data-title="Очевидное-невероятное">
-      <div class="kicker">Что ещё можем и хотим попробовать</div>
-      <h2>Очевидное-невероятное: <span class="grad">ближайшее настоящее</span></h2>
-      <div class="grid-2">
-        <div class="card"><span class="badge cyan">01 · Вебинары</span><h3>Презы к вебинарам и ИИ-вебинары</h3><p class="muted">Сборка смысловых презентаций к интенсивам без недель работы с дизайнером</p></div>
-        <div class="card"><span class="badge cyan">02 · Аватары</span><h3>Нейроаватарные вебинары и курсы</h3><p class="muted">Пример рынка: Маша Сухоруких уже записала целый курс «Аватар»</p></div>
-        <div class="card"><span class="badge cyan">03 · 24/7</span><h3>Нейрокураторы и нейропродавцы</h3><p class="muted">Кейс Вани: нейрокуратор 24/7 отвечает 200-300 ученикам за <strong style="color:var(--text)">~3 000 ₽/мес</strong></p></div>
-        <div class="card"><span class="badge cyan">04 · LMS</span><h3>Своя LMS на сервере</h3><p class="muted">Уход от болей платных LMS и GetCourse (примеры: ЛМС Алекса и платформа Миллера)</p></div>
+    <!-- 24: Очевидное-невероятное + А мне-то что? -->
+    <section class="slide" data-title="Очевидное-невероятное и Выбор">
+      <div class="eb">Горизонт + Выбор продюсера</div>
+      <h2>Что тестируем сейчас <span class="grd">и «А мне-то что?»</span></h2>
+      <div class="grid-2" style="margin-bottom:12px">
+        <div class="card"><span class="badge or">Очевидное-невероятное</span>
+          <ul style="padding-left:18px;margin:4px 0 0;color:var(--dmuted);font-size:13.5px;line-height:1.55">
+            <li><strong style="color:#fff">ИИ-вебинары и презы</strong> к интенсивам на лету</li>
+            <li><strong style="color:#fff">Нейроаватарные курсы</strong> (пример: курс «Аватар» Маши Сухоруких)</li>
+            <li><strong style="color:#fff">Нейрокураторы 24/7</strong> (200-300 учеников за ~3 000 ₽/мес)</li>
+            <li><strong style="color:#fff">Своя LMS на сервере</strong> вместо GetCourse (Алекс, Миллер)</li>
+          </ul>
+        </div>
+        <div class="card warn"><span class="badge red">3 сценария (мем: Экзорцист «Да ну нахер!»)</span>
+          <ul style="padding-left:18px;margin:4px 0 0;color:var(--dmuted);font-size:13.5px;line-height:1.55">
+            <li><strong style="color:#fff">1. Учиться самому:</strong> плюс — быть проф. заказчиком; минус — долго</li>
+            <li><strong style="color:#fff">2. Обучить сотрудника:</strong> уйдёт в Яндекс/Google на 1,5 млн зарплаты</li>
+            <li><strong style="color:#fff">3. Аутсорс вслепую:</strong> платить за чёрный ящик</li>
+          </ul>
+        </div>
       </div>
+      <div class="card ok" style="padding:12px 18px"><span class="badge green" style="margin-bottom:4px">Правда посередине</span> <strong>Учитесь у нас в процессе и забираете инфраструктуру:</strong> опыт Ромы — заходим, ставим систему, передаём вам (или остаётесь на абонентке)</div>
       <template class="sp-tpl">
-        <p>Без оверпромисов: это то, что мы ещё не ставим всем на поток, но уже можем и хотим тестировать в проектах. ИИ-вебинары, нейроаватарные курсы, нейрокураторы за 3 000 ₽/мес на 200-300 человек и свои LMS на сервере вместо платных платформ.</p>
+        <p>Без оверпромисов: вот что уже можно тестировать (ИИ-вебинары, нейроаватары, нейрокураторы за 3 000 ₽/мес, своя LMS). А по «А мне-то что?» варианта три: учиться самому (хорошо, чтобы быть проф. заказчиком, но долго), обучить сотрудника (уйдёт в Яндекс на зарплату выше вашей выручки) или аутсорс вслепую. Правда посередине: заходите в работу, учитесь у нас, и забираете инфраструктуру.</p>
       </template>
     </section>
 
-    <!-- 23 -->
-    <section class="slide" data-title="А мне-то что? + Правда посередине">
-      <div class="kicker red">А мне-то что?</div>
-      <h2>3 сценария продюсера <span class="grad">и правда посередине</span></h2>
-      <div class="grid-3" style="margin-bottom:12px">
-        <div class="card"><span class="badge">1. Учиться самому</span><p class="muted">Плюс: стать <strong>профессиональным заказчиком</strong>. Минус: долго, сил нет</p></div>
-        <div class="card warn"><span class="badge red">2. Обучить сотрудника</span><p class="muted">Делаешь 1,5 млн выручки -> обученный спец уходит в Яндекс/Google на 1,5 млн зарплаты, оставляя дыру</p></div>
-        <div class="card"><span class="badge">3. Аутсорс вслепую</span><p class="muted">Платить деньги непонятно за что</p></div>
-      </div>
-      <div class="grid-2">
-        <div class="slot" style="min-height:90px"><span>[ Место под мем: «Отец с экзорцистом: Да ну нахер!» ]</span></div>
-        <div class="card ok"><span class="badge green">Правда посередине</span><h3>Учитесь у нас и забираете инфраструктуру</h3><p class="muted">Опыт Ромы: заходим в проект -> вы перенимаете технологию -> отдаём систему вам (или остаётесь на абонентке)</p></div>
-      </div>
-      <template class="sp-tpl">
-        <p>Вы спросите: «Ну вы красавчики, а нам-то что с этого?». Варианта три: учиться самому (хорошо, чтобы быть профессиональным заказчиком, но долго), обучить сотрудника (и рискнуть, что он уйдёт в Яндекс на зарплату выше вашей выручки) или аутсорс вслепую. Правда посередине: мы в открытую говорим - заходите в работу, учитесь у нас, и мы отдадим вам всю инфраструктуру (или останетесь на абонентке).</p>
-      </template>
-    </section>
-
-    <!-- 24 -->
+    <!-- 25: Финал -->
     <section class="slide" data-title="Финал и одно окно">
-      <div class="kicker ind">Финал</div>
-      <h2>А у вас тоже... <span class="grad">в маркетинге?</span></h2>
+      <div class="eb">Финал</div>
+      <h2>А у вас тоже... <span class="grd">в маркетинге?</span></h2>
       <div class="grid-2" style="align-items:stretch">
         <div class="card">
-          <span class="badge cyan">Чем можем быть полезны сейчас</span>
+          <span class="badge or">Чем можем быть полезны сейчас</span>
           <h3>Стратегия по внешним ссылкам за 2 дня</h3>
-          <ol style="padding-left:18px;margin:10px 0 0;font-size:14.5px;line-height:1.7;color:var(--muted)">
-            <li>Заполняете анкету на 5 вопросов (проект, ниша, ссылки, команда, объёмы/цифры)</li>
-            <li>За 2 дня разбираем проект и отдаём документ-стратегию с инфографикой</li>
-            <li>Дальше решаете сами: отдать команде как допмотивацию или идти с нами</li>
-          </ol>
+          <div class="steps">
+            <div><span>Заполняете анкету на 5 вопросов (проект, ниша, ссылки, команда, объёмы)</span></div>
+            <div><span>За 2 дня разбираем проект и отдаём стратегию с инфографикой</span></div>
+            <div><span>Решаете сами: отдать команде как мотивацию или идти с нами</span></div>
+          </div>
         </div>
         <div style="display:flex;flex-direction:column;gap:12px">
-          <div class="slot" style="min-height:95px"><span>[ Место под видео: «У вас тоже жопа на работе?» ]</span><small>Полную ссылку скинет Роман</small></div>
-          <div class="card hi" style="flex:1;display:flex;flex-direction:column;justify-content:center">
-            <span class="badge cyan" style="width:fit-content">Одно окно</span>
-            <h3 style="margin:4px 0 8px">Пишите в личку Елене</h3>
-            <div class="slot" style="min-height:55px"><span>[ Место под ник Telegram / ссылку на анкету 5 вопросов ]</span></div>
+          <div class="slot" style="min-height:92px"><span>[ Место под видео: «У вас тоже жопа на работе?» ]</span><small>Полную ссылку скинет Роман</small></div>
+          <div class="card hl" style="flex:1;display:flex;flex-direction:column;justify-content:center">
+            <span class="badge or" style="width:fit-content">Одно окно</span>
+            <h3 style="margin:2px 0 8px">Пишите в личку Елене</h3>
+            <div class="slot" style="min-height:54px"><span>[ Место под ник Telegram / ссылку на анкету 5 вопросов ]</span></div>
           </div>
         </div>
       </div>
@@ -605,7 +634,7 @@ h3{font-size:15.5px;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
   <aside class="speaker-pane" id="speakerPane">
     <div class="sp-head">
       <div class="sp-label">Текст спикера · Вычитка</div>
-      <div class="sp-title" id="spTitle">1. ИИ УЖЕ ЗДЕСЬ</div>
+      <div class="sp-title" id="spTitle">1. Обложка</div>
     </div>
     <div class="sp-text" id="spText"></div>
   </aside>
