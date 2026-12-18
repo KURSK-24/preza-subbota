@@ -182,7 +182,7 @@ h3{font-size:18px;font-weight:600;line-height:1.15;margin-bottom:6px}
   <div class="brand"><i></i> Система контента на нейронках · Круглый стол</div>
   <div class="controls">
     <button class="mode-btn" id="modeBtn">Скрыть текст (Режим эфира)</button>
-    <div class="slide-counter" id="counter">1 / 25</div>
+    <div class="slide-counter" id="counter">1 / 26</div>
   </div>
 </header>
 
@@ -416,51 +416,83 @@ h3{font-size:18px;font-weight:600;line-height:1.15;margin-bottom:6px}
       </template>
     </section>
 
-    <!-- 15: Внутрянка 1 -->
-    <section class="slide" data-title="Внутрянка 1: Документы и чаты">
-      <div class="eb">Внутрянка №1</div>
-      <h2>Наши документы, стандарты <span class="grd">и чаты с промптами</span></h2>
-      <div class="card" style="margin-bottom:10px;padding:10px 16px">
-        <strong class="or">Ядро и паспорт проекта на сервере:</strong> <span class="muted">голос эксперта · продукты и цены · сегменты ЦА · табу · стандарты форматов</span>
-      </div>
-      <div class="shot-grid" style="grid-template-columns:repeat(4,1fr)">
-        <figure class="shot tall"><img src="img/t1-temy.jpg" alt="Темы"><figcaption>1. Ветки и темы в TG</figcaption></figure>
-        <figure class="shot tall"><img src="img/t2-plan.jpg" alt="План дня"><figcaption>2. План дня с галочками</figcaption></figure>
-        <figure class="shot tall"><img src="img/t3-karuseli-oksana.jpg" alt="Карусели"><figcaption>3. Сборка каруселей</figcaption></figure>
-        <figure class="shot tall"><img src="img/t5-lenivye.jpg" alt="Ролики"><figcaption>4. Ролики и описания</figcaption></figure>
-      </div>
-      <template class="sp-tpl">
-        <p>Показываем то, что обычно не показывают: наши внутренние документы (паспорт проекта, стандарты, табу) и реальные рабочие чаты в Telegram с промптами, темами, планом дня, сборкой каруселей и роликов.</p>
-      </template>
-    </section>
-
-    <!-- 16: Внутрянка 2 -->
-    <section class="slide" data-title="Внутрянка 2: Кодекс и Парсинг">
-      <div class="eb">Внутрянка №2</div>
-      <h2>Работа в кодексе <span class="grd">и парсинг без конского API</span></h2>
-      <div class="grid-2" style="align-items:center">
-        <figure class="shot tall"><img src="img/claude-code.jpg" alt="Claude Code"><figcaption>Реальный экран сборки лид-магнитов и роликов</figcaption></figure>
-        <div class="steps">
-          <div><span><b>Парсинг рынка:</b> Apify ($5 бесплатно / $20 пакет) или через Chrome вместо конских цен за API</span></div>
-          <div><span><b>Локальный рендер за $0:</b> ролики и карусели собираются скриптами без облачного налога</span></div>
-          <div><span><b>Управление голосом:</b> можно надиктовывать задачи системе на сервере прямо с телефона</span></div>
+    <!-- 15: Внутрянка 1 — Паспорт проекта и ОС -->
+    <section class="slide" data-title="Внутрянка 1: Паспорт проекта и ОС">
+      <div class="eb">Внутрянка №1 · То, что никто не показывает</div>
+      <h2>Где всё хранится: <span class="grd">Паспорт проекта и ОС на диске</span></h2>
+      <div class="grid-2" style="align-items:stretch">
+        <div class="card" style="font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:1.65;color:#E9E3DC">
+          <div class="badge or" style="font-family:var(--body)">Файлы проекта (единый источник истины)</div>
+          <div><span class="or">📁 .business/</span></div>
+          <div>&nbsp;&nbsp;├── 📄 <strong>Профиль ЦА.md</strong> <span class="muted">(сегменты, боли, язык)</span></div>
+          <div>&nbsp;&nbsp;├── 📄 <strong>Распаковка экспертности.md</strong> <span class="muted">(метод и табу)</span></div>
+          <div>&nbsp;&nbsp;├── 📄 <strong>Сетка продуктов и оффера.md</strong> <span class="muted">(цены, воронки)</span></div>
+          <div>&nbsp;&nbsp;├── 📁 <strong>voice-corpus/</strong> <span class="muted">(реальный голос, анти-клише)</span></div>
+          <div>&nbsp;&nbsp;├── 📁 <strong>clients/&lt;проект&gt;/</strong> <span class="muted">(стратегии, контент, аналитика)</span></div>
+          <div><span class="or">📁 memory/</span> → <strong>MEMORY.md</strong> <span class="muted">(все уроки и правки)</span></div>
+        </div>
+        <div class="slot" style="min-height:200px">
+          <span>[ Скрин: Открытый Паспорт проекта / дерево папок в VS Code или Obsidian ]</span>
+          <small>Покажем вживую, откуда нейронка берёт 100% контекста</small>
         </div>
       </div>
       <template class="sp-tpl">
-        <p>Вот так выглядит работа в кодексе при производстве лид-магнита или ролика. Выглядит просто, когда система настроена, но за этим стоит правильный стек: парсинг без переплат за API, локальный рендер и голосовое управление на сервере.</p>
+        <p>Вот то, что вообще никто не показывает. Обычный пользователь каждый раз открывает пустой чат и заново объясняет нейронке, кто он и что продаёт. У нас вся система хранится прямо в файлах на диске и сервере: паспорт проекта, профиль ЦА, голос, продукты, табу и память со всеми правками. Любой процесс в любой момент опирается на эту базу.</p>
       </template>
     </section>
 
-    <!-- 17: Внутрянка 3 -->
-    <section class="slide" data-title="Внутрянка 3: Дашборд">
-      <div class="eb">Внутрянка №3</div>
-      <h2>Дашборд продюсера: <span class="grd">все цифры на одном экране</span></h2>
-      <div class="grid-2">
-        <figure class="shot tall"><img src="img/a-panel-7d.jpg" alt="Панель 7 дней"><figcaption>Сводка по воронке и охватам за 7 дней</figcaption></figure>
-        <figure class="shot tall"><img src="img/a-otchet.jpg" alt="Отчёт"><figcaption>Ежедневная аналитика на автомате в личном кабинете</figcaption></figure>
+    <!-- 16: Внутрянка 2 — Бесшовность: Claude -> Antigravity + Свой сервер -->
+    <section class="slide" data-title="Внутрянка 2: Бесшовность и Свой сервер">
+      <div class="eb">Внутрянка №2 · Живой кейс последних дней</div>
+      <h2>Агент на сервере <span class="grd">и бесшовная смена нейронок</span></h2>
+      <div class="grid-2" style="margin-bottom:12px">
+        <div class="card warn">
+          <span class="badge red">Проблема у всех</span>
+          <h3>Упал сервис или кончился лимит = всё встало</h3>
+          <p class="muted">Если всё завязано на историю одного чата в Claude или ChatGPT - при сбое, блокировке или лимитах вы теряете весь контекст и начинаете с нуля</p>
+        </div>
+        <div class="card ok">
+          <span class="badge green">Живой кейс этой недели</span>
+          <h3>Проблемы с Claude → перешли на Antigravity за 1 минуту</h3>
+          <p class="muted">Так как все паспорта, правила и память лежат в системе на диске, мы бесшовно переключили работу с Claude на Antigravity и Codex — новый агент сразу подхватил все проекты без потери ни одной детали</p>
+        </div>
+      </div>
+      <div class="card hl" style="padding:12px 18px">
+        <span class="badge or" style="margin-bottom:4px">Агент на своём сервере</span>
+        <strong>Единый диспетчер над всеми нейронками:</strong> управляет задачами, скиллами и расписанием на вашем сервере (и принимает поручения даже голосом с телефона)
       </div>
       <template class="sp-tpl">
-        <p>Вот та самая система отчётности: каждый день на одном экране видны читаемые цифры по охватам, переходам и воронке - не нужно собирать руками из пяти таблиц.</p>
+        <p>И вот живой пример с этой недели. Когда у Claude начались проблемы с оплатой и лимитами, обычный бизнес встал бы колом. У нас же вся база и память лежат в операционной системе на диске, поэтому мы за минуту перешли на Antigravity — и новая нейронка продолжила вести всех клиентов ровно с того же места. Плюс агент на своём сервере может управлять всеми этими нейронками как единым оркестром.</p>
+      </template>
+    </section>
+
+    <!-- 17: Внутрянка 3 — Telegram-отдел и Кодекс -->
+    <section class="slide" data-title="Внутрянка 3: Чаты и Кодекс">
+      <div class="eb">Внутрянка №3</div>
+      <h2>Отдел маркетинга в Telegram <span class="grd">и работа в кодексе</span></h2>
+      <div class="shot-grid" style="grid-template-columns:repeat(5,1fr)">
+        <figure class="shot tall"><img src="img/t1-temy.jpg" alt="Темы"><figcaption>1. Ветки и темы</figcaption></figure>
+        <figure class="shot tall"><img src="img/t2-plan.jpg" alt="План дня"><figcaption>2. План дня</figcaption></figure>
+        <figure class="shot tall"><img src="img/t3-karuseli-oksana.jpg" alt="Карусели"><figcaption>3. Карусели</figcaption></figure>
+        <figure class="shot tall"><img src="img/t5-lenivye.jpg" alt="Ролики"><figcaption>4. Ролики</figcaption></figure>
+        <figure class="shot tall"><img src="img/claude-code.jpg" alt="Код"><figcaption>5. Сборка в коде</figcaption></figure>
+      </div>
+      <template class="sp-tpl">
+        <p>А вот как это выглядит на выходе каждый день: в Telegram развёрнуты ветки по проектам и форматам (темы, план дня, карусели, ролики с описаниями), а под капотом скрипты собирают визуал и калькуляторы локально за ноль долларов.</p>
+      </template>
+    </section>
+
+    <!-- 18: Внутрянка 4 — Дашборды -->
+    <section class="slide" data-title="Внутрянка 4: Дашборды">
+      <div class="eb">Внутрянка №4 · Аналитика</div>
+      <h2>Дашборд продюсера: <span class="grd">все цифры на одном экране</span></h2>
+      <div class="grid-2" style="margin-bottom:12px">
+        <div class="slot" style="min-height:190px"><span>[ Скрин 1: Актуальный дашборд / таблица отчётности ]</span><small>Вставим твой реальный скрин вместо старого</small></div>
+        <div class="slot" style="min-height:190px"><span>[ Скрин 2: Сквозная воронка / Метрика / BotHelp ]</span><small>Переходы, доходимость до тарифов, оплаты</small></div>
+      </div>
+      <div class="card hl" style="padding:11px 16px"><span class="muted">Как Ferrari после отчётов Маричевой: заходите каждый день в свой кабинет и видите охваты, кодовые слова, переходы и выручку на одном экране</span></div>
+      <template class="sp-tpl">
+        <p>И отдельная тема, на которую продюсеры смотрят как на Ferrari после отчётов Маричевой - единый дашборд. Чтобы каждый день на одном экране были видны охваты, переходы в бота, доходимость и продажи, а не пять разрозненных таблиц.</p>
       </template>
     </section>
 
