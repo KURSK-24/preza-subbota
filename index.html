@@ -71,8 +71,8 @@ body.ethir-mode .speaker-pane{display:none}
   .speaker-pane{border-left:0!important;border-top:1px solid var(--border);max-height:34vh}
 }
 
-.stage{overflow-y:auto;overflow-x:hidden;padding:24px clamp(16px,4vw,48px);display:flex;justify-content:center;align-items:flex-start}
-.slide{display:none;width:100%;max-width:1040px;margin:auto 0;animation:slideIn .32s var(--ease) both}
+.stage{overflow-y:auto;overflow-x:hidden;padding:14px clamp(16px,3.5vw,44px);display:flex;justify-content:center;align-items:center}
+.slide{display:none;width:100%;max-width:1020px;margin:0 auto;animation:slideIn .32s var(--ease) both}
 .slide.active{display:block}
 @keyframes slideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
@@ -97,12 +97,12 @@ body.ethir-mode .speaker-pane{display:none}
 .kicker.green{border-color:var(--ok-bd);background:var(--ok-bg);color:var(--ok)}
 
 h1,h2,h3{font-family:var(--head);margin:0;line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
-h1.mega{font-size:clamp(40px,5.6vw,68px);font-weight:700;margin-bottom:16px}
-h1{font-size:clamp(28px,3.6vw,44px);font-weight:700;margin-bottom:14px}
-h2{font-size:clamp(22px,2.8vw,34px);font-weight:700;margin-bottom:14px}
-h3{font-size:16px;font-weight:700;letter-spacing:-.01em;margin-bottom:7px}
+h1.mega{font-size:clamp(38px,5vw,62px);font-weight:800;margin-bottom:14px}
+h1{font-size:clamp(28px,3.4vw,44px);font-weight:800;margin-bottom:12px}
+h2{font-size:clamp(22px,2.5vw,32px);font-weight:800;margin-bottom:12px}
+h3{font-size:15.5px;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
 .grad{background:linear-gradient(120deg,var(--cyan),var(--indigo));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.lead{font-size:clamp(15px,1.5vw,18px);color:var(--muted);max-width:64ch;margin-bottom:18px}
+.lead{font-size:clamp(14.5px,1.3vw,17px);color:var(--muted);max-width:58ch;margin-bottom:14px}
 .muted{color:var(--muted);font-size:14px;line-height:1.55}
 
 .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
@@ -129,8 +129,8 @@ h3{font-size:16px;font-weight:700;letter-spacing:-.01em;margin-bottom:7px}
 
 .shot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:12px}
 .shot{background:var(--card-solid);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:0;display:flex;flex-direction:column}
-.shot img{width:100%;height:220px;object-fit:cover;object-position:top;display:block;background:#080B10}
-.shot.tall img{height:280px}
+.shot img{width:100%;height:175px;object-fit:cover;object-position:top;display:block;background:#080B10}
+.shot.tall img{height:225px}
 .shot figcaption{padding:9px 12px;font-size:12.5px;font-weight:600;border-top:1px solid var(--border)}
 
 .slot{
@@ -177,19 +177,20 @@ h3{font-size:16px;font-weight:700;letter-spacing:-.01em;margin-bottom:7px}
 
     <!-- 1 -->
     <section class="slide active" data-title="Обложка">
-      <div class="grid-2" style="align-items:center;gap:30px">
+      <div class="grid-2" style="align-items:center;gap:28px">
         <div>
           <div class="kicker">Закрытый круглый стол · Продюсеры</div>
-          <h1>Система контента на нейронках: <span class="grad">где заканчивается «контент-завод»</span> и начинается маркетинг, который продаёт</h1>
-          <p class="lead">Обмен опытом, живые цифры проектов конца 2026 года и разбор того, как усиливать команды без спам-ферм и слива бюджета</p>
-          <div class="card hi" style="display:inline-flex;gap:12px;align-items:center;padding:10px 16px">
+          <h1>Система контента <span class="grad">на нейронках</span></h1>
+          <p class="lead" style="font-size:17px;color:#CBD5E1;font-weight:500">Где заканчивается «контент-завод» и начинается маркетинг, который продаёт</p>
+          <p class="muted" style="margin-bottom:16px">Обмен опытом, живые цифры проектов конца 2026 года и разбор того, как усиливать команды без спам-ферм</p>
+          <div class="card hi" style="display:inline-flex;gap:10px;align-items:center;padding:9px 15px">
             <span class="badge cyan" style="margin:0">Без жёстких продаж</span>
-            <span class="muted">15 мин внутрянки + живой разбор</span>
+            <span class="muted" style="font-size:13px">15 мин внутрянки + разбор</span>
           </div>
         </div>
         <div class="hero-pair">
-          <div class="avatar-card"><img src="img/elena.jpg" alt="Елена Курскова" style="height:290px"><div class="cap">Елена Курскова</div><div class="sub">Трафик, воронки, AI-система</div></div>
-          <div class="avatar-card"><img src="img/roma.jpg" alt="Роман Смирнов" style="height:290px"><div class="cap">Роман Смирнов</div><div class="sub">Смыслы, вебинары, стратегии</div></div>
+          <div class="avatar-card"><img src="img/elena.jpg" alt="Елена Курскова" style="height:245px"><div class="cap">Елена Курскова</div><div class="sub">Трафик, воронки, AI-система</div></div>
+          <div class="avatar-card"><img src="img/roma.jpg" alt="Роман Смирнов" style="height:245px"><div class="cap">Роман Смирнов</div><div class="sub">Смыслы, вебинары, стратегии</div></div>
         </div>
       </div>
       <template class="sp-tpl">
