@@ -140,25 +140,28 @@ h3{font-size:18px;font-weight:600;line-height:1.15;margin-bottom:6px}
 .flow-step:nth-child(2){animation-delay:.07s}.flow-step:nth-child(3){animation-delay:.14s}.flow-step:nth-child(4){animation-delay:.21s}
 .flow-num{font:700 13px var(--head);color:var(--or);margin-bottom:4px}
 @keyframes popIn{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
-@keyframes pulseStart{0%,100%{box-shadow:0 0 0 0 rgba(232,96,79,.7),0 0 18px rgba(201,138,58,.45);border-color:#E8604F}50%{box-shadow:0 0 0 7px rgba(232,96,79,0),0 0 26px rgba(242,214,162,.85);border-color:#F2D6A2}}
-@keyframes arrowFlow{0%,100%{opacity:.45;transform:translateX(0)}50%{opacity:1;transform:translateX(3px)}}
+@keyframes pulseStart{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.75),0 0 18px rgba(16,185,129,.45);border-color:#10B981}50%{box-shadow:0 0 0 7px rgba(52,211,153,0),0 0 26px rgba(52,211,153,.9);border-color:#34D399}}
 .zavod-wrap{display:flex;flex-direction:column;gap:5px;position:relative}
-.z-level{border:1px solid var(--dline);background:rgba(28,24,22,.92);border-radius:12px;padding:7px 10px;position:relative}
-.z-level.base{border:1.5px solid var(--or);background:linear-gradient(90deg,rgba(232,96,79,.16),rgba(201,138,58,.14));box-shadow:0 6px 24px rgba(201,138,58,.12)}
-.z-level-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;font:700 10.5px var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--or2)}
+.z-level{border:1px solid var(--dline);background:rgba(24,23,22,.94);border-radius:12px;padding:7px 10px;position:relative}
+.z-level.base{border:1.5px solid rgba(52,211,153,.55);background:linear-gradient(90deg,rgba(16,185,129,.14),rgba(20,24,22,.94));box-shadow:0 6px 22px rgba(16,185,129,.12)}
+.z-level-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;font:700 10.5px var(--body);letter-spacing:.09em;text-transform:uppercase;color:#9CA3AF}
 .z-row{display:flex;align-items:center;gap:6px}
 .z-row.rtl{flex-direction:row-reverse}
-.z-node{flex:1;background:#141211;border:1px solid var(--dline);border-radius:9px;padding:7px 8px;color:#F3EFE9;text-align:left;cursor:pointer;transition:all .22s var(--ease);position:relative;min-width:0}
-.z-node:hover,.z-node.lit{border-color:var(--or2);background:rgba(201,138,58,.18);transform:translateY(-1px);box-shadow:0 0 16px rgba(201,138,58,.28)}
-.z-node.start-node{border:1.5px solid #E8604F;animation:pulseStart 1.7s infinite}
+.z-node{flex:1;background:#141211;border:1px solid var(--dline);border-radius:9px;padding:7px 8px;color:#F3EFE9;text-align:left;cursor:pointer;transition:all .25s var(--ease);position:relative;min-width:0}
+.z-node:hover{border-color:#34D399}
+.z-node.lit{border:1.5px solid #34D399;background:rgba(16,185,129,.22);transform:translateY(-2px);box-shadow:0 0 22px rgba(52,211,153,.42)}
+.z-node.start-node{border:1.5px solid #10B981;animation:pulseStart 1.6s infinite}
 .z-node b{display:block;font:700 12.5px/1.15 var(--head);text-transform:uppercase;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .z-node span{display:block;font-size:11px;color:var(--dmuted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
-.z-badge{display:inline-block;font:700 9.5px var(--body);letter-spacing:.07em;text-transform:uppercase;padding:1px 6px;border-radius:4px;background:rgba(232,96,79,.22);color:#FFB4A9;margin-bottom:3px}
-.z-arr{color:var(--or2);font:700 15px var(--head);flex:0 0 auto;user-select:none;transition:color .2s}
-.z-arr.lit{color:#fff;text-shadow:0 0 10px var(--or)}
+.z-node.lit span{color:#D1FAE5}
+.z-badge{display:inline-block;font:800 9.5px var(--body);letter-spacing:.07em;text-transform:uppercase;padding:2px 7px;border-radius:4px;background:#10B981;color:#052E16;margin-bottom:3px}
+.z-arr{color:#4B5563;font:700 15px var(--head);flex:0 0 auto;user-select:none;transition:color .25s,text-shadow .25s}
+.z-arr.lit{color:#34D399;text-shadow:0 0 12px rgba(52,211,153,.8)}
 .z-turn{display:flex;justify-content:flex-end;padding:0 18px;height:14px;align-items:center}
 .z-turn.left{justify-content:flex-start}
-.z-turn span{display:inline-flex;align-items:center;gap:5px;font:700 12px var(--head);color:var(--or2);background:#1A1715;border:1px solid var(--or);border-radius:999px;padding:0 10px;line-height:1.3}
+.z-turn span{display:inline-flex;align-items:center;gap:5px;font:700 11.5px var(--head);color:#34D399;background:#0F1714;border:1px solid rgba(52,211,153,.55);border-radius:999px;padding:0 10px;line-height:1.3}
+.z-detail-green{padding:8px 13px;font-size:13px;border:1.5px solid #34D399 !important;background:rgba(16,185,129,.15) !important;color:#ECFDF5;margin-top:6px;transition:all .2s}
+.z-detail-green strong{color:#34D399}
 
 .shot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:10px}
 .shot{background:var(--dark2);border:1px solid var(--dline);border-radius:12px;overflow:hidden;margin:0;display:flex;flex-direction:column}
@@ -434,15 +437,13 @@ h3{font-size:18px;font-weight:600;line-height:1.15;margin-bottom:6px}
     </section>
 
     <!-- 15: ИНТЕРАКТИВНЫЙ СЛАЙД — Змейка по этажам от Фундамента -->
-    <section class="slide" data-title="Интерактив: Контент-завод по этажам (змейка)">
+    <section class="slide" id="slideZavod" data-title="Интерактив: Контент-завод по этажам (змейка)">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px">
         <div>
-          <div class="eb" style="margin-bottom:2px">Интерактивная схема · Снизу вверх змейкой от Старта</div>
+          <div class="eb" style="margin-bottom:2px;color:#34D399">Единая система · Из цеха в цех передаём готовое</div>
           <h2 style="margin:0;font-size:clamp(21px,2.4vw,30px)">Контент-завод <span class="grd">по этажам и цехам</span></h2>
         </div>
-        <div style="display:flex;align-items:center;gap:8px">
-          <button type="button" class="btn primary" id="zavodPlay" style="padding:6px 12px;font-size:12px">▶ Запустить движение</button>
-        </div>
+        <div style="font-size:12px;font-weight:700;color:#34D399;border:1px solid rgba(52,211,153,.45);background:rgba(16,185,129,.12);padding:5px 11px;border-radius:999px">● Работает автоматически по змейке</div>
       </div>
 
       <div class="zavod-wrap">
@@ -491,28 +492,28 @@ h3{font-size:18px;font-weight:600;line-height:1.15;margin-bottom:6px}
         <!-- Подъём справа с Фундамента на 1 этаж -->
         <div class="z-turn"><span>↑ Подъём с Фундамента на Этаж 1</span></div>
 
-        <!-- ФУНДАМЕНТ (слева -> направо, СТАРТ мигает) -->
+        <!-- ФУНДАМЕНТ (слева -> направо, СТАРТ мигает зелёным) -->
         <div class="z-level base">
-          <div class="z-level-hd"><span style="color:#fff">Фундамент завода · Единое поле для всех цехов</span><span style="color:#F2D6A2">Слева направо → Старт отсюда</span></div>
+          <div class="z-level-hd"><span style="color:#34D399">Фундамент завода · Единое поле для всех цехов</span><span style="color:#D1FAE5">Слева направо → Старт отсюда</span></div>
           <div class="z-row">
-            <button type="button" class="z-node ceh-btn start-node lit" data-step="1" data-info="Фундамент · Шаг 1 (СТАРТ) · Ресёрч рынка: система анализирует 250+ постов конкурентов за 30 секунд и находит рабочие связки">
+            <button type="button" class="z-node ceh-btn start-node lit" data-step="1" data-info="Фундамент · Шаг 1 (СТАРТ) · Ресёрч рынка: за 30 секунд разбирает 250+ постов конкурентов и передаёт рабочие связки дальше">
               <span class="z-badge">▶ Старт</span>
               <b>1. Ресёрч рынка</b><span>250+ постов / 30 сек</span>
             </button>
             <span class="z-arr">→</span>
-            <button type="button" class="z-node ceh-btn" data-step="2" data-info="Фундамент · Шаг 2 · Ниша и Анализ ЦА: реальные боли, сегменты и язык клиентов без выдумок"><b>2. Ниша и ЦА</b><span>Боли и сегменты</span></button>
+            <button type="button" class="z-node ceh-btn" data-step="2" data-info="Фундамент · Шаг 2 · Ниша и Анализ ЦА: боли, сегменты и язык клиентов упакованы и передаются в Экспертность"><b>2. Ниша и ЦА</b><span>Боли и сегменты</span></button>
             <span class="z-arr">→</span>
-            <button type="button" class="z-node ceh-btn" data-step="3" data-info="Фундамент · Шаг 3 · Экспертность и голос: распаковка метода и тон речи автора в едином стандарте"><b>3. Экспертность</b><span>Метод и голос</span></button>
+            <button type="button" class="z-node ceh-btn" data-step="3" data-info="Фундамент · Шаг 3 · Экспертность и голос: распаковка метода и тон речи автора готовы для всей команды"><b>3. Экспертность</b><span>Метод и голос</span></button>
             <span class="z-arr">→</span>
-            <button type="button" class="z-node ceh-btn" data-step="4" data-info="Фундамент · Шаг 4 · Флагман и Мини-продукты: продуктовая линейка, цены и офферы проекта"><b>4. Продукты</b><span>Флагман и линейка</span></button>
+            <button type="button" class="z-node ceh-btn" data-step="4" data-info="Фундамент · Шаг 4 · Флагман и Мини-продукты: продуктовая линейка, цены и офферы загружены в единое поле"><b>4. Продукты</b><span>Флагман и линейка</span></button>
             <span class="z-arr">→</span>
-            <button type="button" class="z-node ceh-btn" data-step="5" data-info="Фундамент · Шаг 5 · Соцсети: правила площадок (IG, TG, YouTube, SEO/GEO), куда пойдёт контент с 1 этажа"><b>5. Соцсети</b><span>IG · TG · YT · GEO</span></button>
+            <button type="button" class="z-node ceh-btn" data-step="5" data-info="Фундамент · Шаг 5 · Соцсети: форматы площадок (IG, TG, YT, GEO) настроены — поднимаемся в цеха производства"><b>5. Соцсети</b><span>IG · TG · YT · GEO</span></button>
           </div>
         </div>
       </div>
 
-      <div class="card" id="cehDetail" style="padding:7px 12px;font-size:12.5px;border-color:var(--or);margin-top:6px">
-        <strong class="or">Точка маршрута:</strong> Фундамент · Шаг 1 (СТАРТ) · Ресёрч рынка: система анализирует 250+ постов конкурентов за 30 секунд и находит рабочие связки
+      <div class="card z-detail-green" id="cehDetail">
+        <strong>Передаём по системе:</strong> Фундамент · Шаг 1 (СТАРТ) · Ресёрч рынка: за 30 секунд разбирает 250+ постов конкурентов и передаёт рабочие связки дальше
       </div>
 
       <template class="sp-tpl">
@@ -932,6 +933,7 @@ function go(n) {
   const tpl = slides[idx].querySelector('.sp-tpl');
   spTitle.textContent = (idx + 1) + '. ' + (slides[idx].dataset.title || '');
   spText.innerHTML = tpl ? tpl.innerHTML : '';
+  if (typeof syncZavodLoop === 'function') syncZavodLoop(slides[idx].id === 'slideZavod');
 }
 
 prevBtn.addEventListener('click', () => go(idx - 1));
@@ -951,39 +953,41 @@ modeBtn.addEventListener('click', () => {
 
 const cehBtns = Array.from(document.querySelectorAll('.ceh-btn')).sort((a, b) => Number(a.dataset.step) - Number(b.dataset.step));
 const cehDetail = document.getElementById('cehDetail');
-const zavodPlay = document.getElementById('zavodPlay');
 let zavodTimer = null;
+let zavodStepIdx = 0;
 
 function highlightStep(btn) {
   cehBtns.forEach(b => b.classList.remove('lit'));
   btn.classList.add('lit');
-  if (cehDetail) cehDetail.innerHTML = '<strong class="or">Точка маршрута:</strong> ' + btn.dataset.info;
+  if (cehDetail) cehDetail.innerHTML = '<strong>Передаём по системе:</strong> ' + btn.dataset.info;
 }
 
-cehBtns.forEach(btn => {
+function startZavodAuto() {
+  if (zavodTimer) clearInterval(zavodTimer);
+  if (!cehBtns.length) return;
+  highlightStep(cehBtns[zavodStepIdx]);
+  zavodTimer = setInterval(() => {
+    zavodStepIdx = (zavodStepIdx + 1) % cehBtns.length;
+    highlightStep(cehBtns[zavodStepIdx]);
+  }, 1500);
+}
+
+function syncZavodLoop(isActive) {
+  if (isActive) {
+    zavodStepIdx = 0;
+    startZavodAuto();
+  } else if (zavodTimer) {
+    clearInterval(zavodTimer);
+    zavodTimer = null;
+  }
+}
+
+cehBtns.forEach((btn, i) => {
   btn.addEventListener('click', () => {
-    if (zavodTimer) { clearInterval(zavodTimer); zavodTimer = null; if (zavodPlay) zavodPlay.textContent = '▶ Запустить движение'; }
-    highlightStep(btn);
+    zavodStepIdx = i;
+    startZavodAuto();
   });
 });
-
-if (zavodPlay && cehBtns.length) {
-  zavodPlay.addEventListener('click', () => {
-    if (zavodTimer) {
-      clearInterval(zavodTimer);
-      zavodTimer = null;
-      zavodPlay.textContent = '▶ Запустить движение';
-      return;
-    }
-    let idx = 0;
-    highlightStep(cehBtns[idx]);
-    zavodPlay.textContent = '⏸ Пауза (идёт по змейке...)';
-    zavodTimer = setInterval(() => {
-      idx = (idx + 1) % cehBtns.length;
-      highlightStep(cehBtns[idx]);
-    }, 1100);
-  });
-}
 
 go(0);
 </script>
