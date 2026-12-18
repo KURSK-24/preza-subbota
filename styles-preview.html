@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Выбор стиля презентации (3 варианта рядом)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;700;800&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#E8EAEF;color:#111318;font:400 14px/1.5 "Inter",sans-serif;padding:20px}
+.head{max-width:1440px;margin:0 auto 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.head h1{margin:0;font-size:20px;font-weight:800}
+.head span{color:#525866;font-size:13.5px}
+.cols{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+@media(max-width:1100px){.cols{grid-template-columns:1fr}}
+
+.col{display:flex;flex-direction:column;gap:12px}
+.label{font-weight:800;font-size:14px;padding:8px 14px;border-radius:10px;background:#fff;border:1px solid #D5D9E2;display:flex;justify-content:space-between;align-items:center}
+.label b{color:#1D4ED8}
+
+.mock{border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:16px;min-height:480px;box-shadow:0 14px 36px rgba(15,17,23,.1)}
+
+/* 1. Apple / Clean Consulting */
+.v1{background:#FFFFFF;color:#0F1117;border:1px solid #E4E7EC;font-family:"Plus Jakarta Sans","Inter",sans-serif}
+.v1 .pill{display:inline-block;background:#EFF4FF;color:#1D4ED8;font-weight:700;font-size:11px;padding:5px 11px;border-radius:999px;width:fit-content}
+.v1 .hero{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.08;margin:0}
+.v1 .sub{font-size:15px;font-weight:700;color:#475467;margin:0}
+.v1 .sub span{color:#1D4ED8}
+.v1 .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.v1 .c{background:#F5F7FA;border:1px solid #EAECF0;border-radius:12px;padding:12px}
+.v1 .c .n{font-size:20px;font-weight:800;color:#0F1117}
+.v1 .c .t{font-size:12px;color:#475467}
+.v1 .c.hi{background:#1D4ED8;color:#fff;border-color:#1D4ED8}
+.v1 .c.hi .n,.v1 .c.hi .t{color:#fff}
+
+/* 2. Tech Graphite + Electric Indigo / Cyan */
+.v2{background:radial-gradient(400px 260px at 85% 10%,rgba(99,102,241,.22),transparent 70%),#0B0E14;color:#F8FAFC;border:1px solid rgba(255,255,255,.1);font-family:"Space Grotesk","Inter",sans-serif}
+.v2 .pill{display:inline-block;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.35);color:#22D3EE;font-weight:700;font-size:11px;padding:5px 11px;border-radius:999px;width:fit-content}
+.v2 .hero{font-size:32px;font-weight:700;letter-spacing:-.03em;line-height:1.08;margin:0}
+.v2 .sub{font-size:15px;font-weight:600;color:#94A3B8;margin:0}
+.v2 .sub span{color:#818CF8}
+.v2 .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.v2 .c{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px}
+.v2 .c .n{font-size:20px;font-weight:700;color:#F8FAFC}
+.v2 .c .t{font-size:12px;color:#94A3B8}
+.v2 .c.hi{background:linear-gradient(135deg,rgba(99,102,241,.3),rgba(34,211,238,.18));border-color:rgba(129,140,248,.5)}
+
+/* 3. Bold Editorial Monochrome + Signal Accent */
+.v3{background:#F5F5F2;color:#111111;border:1px solid #D8D8D2;font-family:"Inter",sans-serif}
+.v3 .pill{display:inline-block;background:#111111;color:#FFFFFF;font-weight:700;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:4px;width:fit-content}
+.v3 .hero{font-size:34px;font-weight:900;letter-spacing:-.04em;line-height:1.02;margin:0;text-transform:uppercase}
+.v3 .sub{font-size:15px;font-weight:700;color:#3F3F46;margin:0;border-left:3px solid #FF4D2D;padding-left:10px}
+.v3 .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.v3 .c{background:#FFFFFF;border:1.5px solid #111111;border-radius:8px;padding:12px}
+.v3 .c .n{font-size:20px;font-weight:900;color:#111111}
+.v3 .c .t{font-size:12px;color:#52525B}
+.v3 .c.hi{background:#111111;color:#fff}
+.v3 .c.hi .n{color:#FF4D2D}
+.v3 .c.hi .t{color:#D4D4D8}
+</style>
+</head>
+<body>
+  <div class="head">
+    <h1>Выбери стиль презентации: 1, 2 или 3</h1>
+    <span>Напиши в чат номер варианта (или что подкрутить) - сразу перерисую всю презентацию</span>
+  </div>
+  <div class="cols">
+    <div class="col">
+      <div class="label"><span>Вариант 1 · Светлый консалтинг (Apple / Notion)</span><b>#1</b></div>
+      <div class="mock v1">
+        <div class="pill">Круглый стол · Продюсеры</div>
+        <h2 class="hero">ИИ УЖЕ ЗДЕСЬ</h2>
+        <p class="sub">Проиграют те:<br><span>1.</span> кто это игнорирует<br><span>2.</span> кто внедрит последним</p>
+        <div class="cards">
+          <div class="c"><div class="n">2019</div><div class="t">Автоворонки считали блажью</div></div>
+          <div class="c hi"><div class="n">1 января</div><div class="t">Запрет рекламы -> остаётся SEO и ОРГАНИКА</div></div>
+          <div class="c"><div class="n">80+ / нед</div><div class="t">Контент-система на $40-60/мес</div></div>
+          <div class="c"><div class="n">30 290</div><div class="t">Расчётов в воронке кейса</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="label"><span>Вариант 2 · Техно-графит + Индиго (Linear / AI)</span><b>#2</b></div>
+      <div class="mock v2">
+        <div class="pill">Круглый стол · Продюсеры</div>
+        <h2 class="hero">ИИ УЖЕ ЗДЕСЬ</h2>
+        <p class="sub">Проиграют те:<br><span>1.</span> кто это игнорирует<br><span>2.</span> кто внедрит последним</p>
+        <div class="cards">
+          <div class="c"><div class="n">2019</div><div class="t">Автоворонки считали блажью</div></div>
+          <div class="c hi"><div class="n">1 января</div><div class="t">Запрет рекламы -> остаётся SEO и ОРГАНИКА</div></div>
+          <div class="c"><div class="n">80+ / нед</div><div class="t">Контент-система на $40-60/мес</div></div>
+          <div class="c"><div class="n">30 290</div><div class="t">Расчётов в воронке кейса</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="label"><span>Вариант 3 · Журнальный монохром + Акцент</span><b>#3</b></div>
+      <div class="mock v3">
+        <div class="pill">Круглый стол · Продюсеры</div>
+        <h2 class="hero">ИИ УЖЕ ЗДЕСЬ</h2>
+        <p class="sub">Проиграют те:<br>1. кто это игнорирует<br>2. кто внедрит последним</p>
+        <div class="cards">
+          <div class="c"><div class="n">2019</div><div class="t">Автоворонки считали блажью</div></div>
+          <div class="c hi"><div class="n">1 января</div><div class="t">Запрет рекламы -> остаётся SEO и ОРГАНИКА</div></div>
+          <div class="c"><div class="n">80+ / нед</div><div class="t">Контент-система на $40-60/мес</div></div>
+          <div class="c"><div class="n">30 290</div><div class="t">Расчётов в воронке кейса</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
