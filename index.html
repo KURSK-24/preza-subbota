@@ -67,8 +67,8 @@ body.ethir-mode .speaker-pane{display:none}
   .speaker-pane{border-left:0!important;border-top:1px solid var(--dline);max-height:32vh}
 }
 
-.stage{overflow-y:auto;overflow-x:hidden;padding:16px clamp(16px,3.5vw,44px);display:flex;justify-content:center;align-items:center}
-.slide{display:none;width:100%;max-width:1020px;margin:0 auto;animation:slideIn .35s var(--ease) both}
+.stage{overflow:hidden;padding:12px clamp(16px,3.5vw,44px);display:flex;justify-content:center;align-items:center;position:relative}
+.slide{display:none;width:100%;max-width:1020px;margin:0 auto;transform-origin:center center}
 .slide.active{display:block}
 @keyframes slideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
@@ -985,6 +985,23 @@ slides.forEach((s, i) => {
 
 const dots = Array.from(dotsWrap.children);
 
+function fitActiveSlide() {
+  const stage = document.getElementById('stage');
+  const active = slides[idx];
+  if (!stage || !active) return;
+  active.style.transform = 'none';
+  const availH = stage.clientHeight - 20;
+  const availW = stage.clientWidth - 24;
+  const sh = active.scrollHeight;
+  const sw = active.scrollWidth;
+  const scaleH = sh > availH ? availH / sh : 1;
+  const scaleW = sw > availW ? availW / sw : 1;
+  const scale = Math.min(1, scaleH, scaleW);
+  if (scale < 0.995) {
+    active.style.transform = 'scale(' + scale.toFixed(3) + ')';
+  }
+}
+
 function go(n) {
   idx = Math.max(0, Math.min(slides.length - 1, n));
   slides.forEach((s, i) => s.classList.toggle('active', i === idx));
@@ -992,12 +1009,14 @@ function go(n) {
   counter.textContent = (idx + 1) + ' / ' + slides.length;
   prevBtn.disabled = idx === 0;
   nextBtn.disabled = idx === slides.length - 1;
-  document.getElementById('stage').scrollTop = 0;
   const tpl = slides[idx].querySelector('.sp-tpl');
   spTitle.textContent = (idx + 1) + '. ' + (slides[idx].dataset.title || '');
   spText.innerHTML = tpl ? tpl.innerHTML : '';
   if (typeof syncZavodLoop === 'function') syncZavodLoop(slides[idx].id === 'slideZavod');
+  requestAnimationFrame(fitActiveSlide);
 }
+
+window.addEventListener('resize', fitActiveSlide);
 
 prevBtn.addEventListener('click', () => go(idx - 1));
 nextBtn.addEventListener('click', () => go(idx + 1));
@@ -1012,6 +1031,7 @@ modeBtn.addEventListener('click', () => {
   const ethir = document.body.classList.contains('ethir-mode');
   modeBtn.classList.toggle('clean', ethir);
   modeBtn.textContent = ethir ? 'Показать текст спикера' : 'Скрыть текст (Режим эфира)';
+  requestAnimationFrame(fitActiveSlide);
 });
 
 const cehBtns = Array.from(document.querySelectorAll('.ceh-btn')).sort((a, b) => Number(a.dataset.step) - Number(b.dataset.step));
