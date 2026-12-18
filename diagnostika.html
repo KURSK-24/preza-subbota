@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Диагностика · Как встанет Контент-завод под ваш проект</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#141211;--card:#1C1917;--card2:#231F1C;--line:#2E2925;
+  --text:#F5F1EB;--muted:#A8A29E;--or:#C98A3A;--or2:#F2D6A2;--red:#E8604F;--ok:#34D399;
+  --head:'Oswald',sans-serif;--body:'Inter',sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 15% 0%,rgba(201,138,58,.14),transparent 45%),var(--bg);color:var(--text);font:400 15px/1.55 var(--body)}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 18px 64px}
+.eb{font:700 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--or2);margin-bottom:6px}
+h1,h2,h3{font-family:var(--head);text-transform:uppercase;letter-spacing:.01em;margin:0 0 10px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.02}
+.grd{background:linear-gradient(92deg,#F2D6A2,#D9AE6B 55%,#E8604F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);max-width:740px;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.q-blk{margin-bottom:16px}
+.q-lbl{font:700 13px var(--body);color:#fff;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.q-lbl span{font-weight:500;color:var(--or2);font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{background:#141211;border:1px solid var(--line);color:var(--text);padding:7px 12px;border-radius:10px;font-size:13px;cursor:pointer;transition:all .18s;user-select:none}
+.chip:hover{border-color:var(--or)}
+.chip.on{border-color:var(--ok);background:rgba(52,211,153,.15);color:#ECFDF5;font-weight:600}
+.chip.on-or{border-color:var(--or2);background:rgba(201,138,58,.18);color:#fff;font-weight:600}
+.btn-main{width:100%;padding:14px 18px;border:0;border-radius:12px;background:linear-gradient(90deg,#D9AE6B,#E8604F);color:#141211;font:700 15px var(--head);letter-spacing:.04em;text-transform:uppercase;cursor:pointer;transition:transform .15s}
+.btn-main:hover{transform:translateY(-1px)}
+.btn-sec{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 16px;border:1.5px solid var(--ok);border-radius:12px;background:rgba(52,211,153,.14);color:#ECFDF5;font:700 14px var(--head);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.btn-sec:hover{background:rgba(52,211,153,.24)}
+.circle-wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.kpi{background:#141211;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.kpi b{display:block;font:700 22px/1.1 var(--head);color:var(--ok)}
+.kpi span{font-size:11.5px;color:var(--muted)}
+.rec-list{margin:0;padding-left:18px;font-size:13.5px;color:#E7E5E4;line-height:1.55}
+.rec-list li{margin-bottom:5px}
+.inp{width:100%;background:#141211;border:1px solid var(--line);color:#fff;padding:9px 12px;border-radius:10px;font-size:13.5px;margin-bottom:8px}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font:700 10.5px var(--body);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;background:rgba(52,211,153,.16);color:var(--ok)}
+</style>
+<!-- Яндекс.Метрика: замените 00000000 на реальный ID счётчика -->
+<script>
+window.METRIKA_ID = 0; // <-- вписать номер счётчика Яндекс.Метрики
+function trackGoal(name){
+  try{ if(window.ym && window.METRIKA_ID) window.ym(window.METRIKA_ID,'reachGoal',name); }catch(_){}
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="eb">Экспресс-диагностика проекта · Агентство «Среда продаж»</div>
+  <h1>Как встанет <span class="grd">Контент-завод</span> в ваш проект</h1>
+  <p class="lead">Отметьте ваши площадки, текущие объёмы и главные затыки за 30 секунд. Система сразу построит круг зрелости, посчитает рост выпуска контента на 3 месяца и подберёт форматы с воронками</p>
+
+  <div class="grid">
+    <!-- ЛЕВАЯ КОЛОНКА: ИНТЕРАКТИВНЫЕ КАРТОЧКИ -->
+    <div class="box">
+      <div class="q-blk">
+        <div class="q-lbl">1. Какие соцсети и каналы уже ведёте? <span>можно несколько</span></div>
+        <div class="chips" id="qSocials">
+          <div class="chip on" data-val="Instagram / Reels">Instagram / Reels</div>
+          <div class="chip on" data-val="Telegram-канал">Telegram-канал</div>
+          <div class="chip" data-val="YouTube / Shorts">YouTube / Shorts</div>
+          <div class="chip" data-val="TikTok / VK Клипы">TikTok / VK Клипы</div>
+          <div class="chip" data-val="Дзен / SEO-блог">Дзен / SEO-блог</div>
+        </div>
+      </div>
+
+      <div class="q-blk">
+        <div class="q-lbl">2. Сколько роликов (Reels/Shorts) выходит в неделю?</div>
+        <div class="chips single" id="qReels">
+          <div class="chip" data-val="0">Почти 0 (от случая к случаю)</div>
+          <div class="chip on-or" data-val="2">1-3 в неделю</div>
+          <div class="chip" data-val="5">4-7 в неделю</div>
+          <div class="chip" data-val="15">15+ в неделю</div>
+        </div>
+      </div>
+
+      <div class="q-blk">
+        <div class="q-lbl">3. Сколько постов и каруселей выходит в неделю?</div>
+        <div class="chips single" id="qPosts">
+          <div class="chip on-or" data-val="2">1-2 в неделю</div>
+          <div class="chip" data-val="5">3-5 в неделю</div>
+          <div class="chip" data-val="10">7-12 в неделю</div>
+          <div class="chip" data-val="20">15+ в неделю</div>
+        </div>
+      </div>
+
+      <div class="q-blk">
+        <div class="q-lbl">4. Охваты и база подписчиков сейчас</div>
+        <div class="chips single" id="qSubs">
+          <div class="chip" data-val="1500">До 3 000</div>
+          <div class="chip on-or" data-val="8000">3 000 - 15 000</div>
+          <div class="chip" data-val="30000">15 000 - 50 000</div>
+          <div class="chip" data-val="70000">50 000+</div>
+        </div>
+      </div>
+
+      <div class="q-blk">
+        <div class="q-lbl">5. Средний чек флагманского продукта</div>
+        <div class="chips single" id="qCheck">
+          <div class="chip" data-val="20000">До 30 000 ₽</div>
+          <div class="chip on-or" data-val="55000">30 000 - 80 000 ₽</div>
+          <div class="chip" data-val="120000">80 000 - 200 000 ₽</div>
+          <div class="chip" data-val="250000">200 000 ₽+</div>
+        </div>
+      </div>
+
+      <div class="q-blk">
+        <div class="q-lbl">6. Что сейчас тормозит рост сильнее всего? <span>можно несколько</span></div>
+        <div class="chips" id="qPains">
+          <div class="chip on" data-val="Не хватает рук и времени">Не хватает рук и времени</div>
+          <div class="chip on" data-val="Мало заявок с контента">Мало заявок с контента</div>
+          <div class="chip" data-val="Падают охваты">Падают охваты</div>
+          <div class="chip" data-val="Команда работает вразнобой">Команда работает вразнобой</div>
+          <div class="chip" data-val="Нет сквозных цифр и аналитики">Нет сквозных цифр и аналитики</div>
+        </div>
+      </div>
+
+      <div class="q-blk">
+        <div class="q-lbl">7. Цель по росту за ближайшие 3 месяца</div>
+        <div class="chips single" id="qGoal">
+          <div class="chip" data-val="2">Увеличить охваты и заявки в ×2</div>
+          <div class="chip on-or" data-val="3.5">Вырасти в ×3-×5 по объёму и лидам</div>
+          <div class="chip" data-val="5">Построить завод на 4+ соцсети с автоворонками</div>
+        </div>
+      </div>
+
+      <button type="button" class="btn-main" id="calcBtn">Пересчитать стратегию под проект</button>
+    </div>
+
+    <!-- ПРАВАЯ КОЛОНКА: КРУГ + РАСЧЁТЫ + ПОЛНАЯ СТРАТЕГИЯ -->
+    <div class="box" id="resBox">
+      <span class="badge">Первичная стратегия вашего проекта</span>
+      <h3 style="font-size:24px;margin-bottom:10px">Индекс готовности и <span class="grd">точки роста</span></h3>
+
+      <div class="circle-wrap">
+        <svg id="radarCircle" width="136" height="136" viewBox="0 0 140 140" style="flex:0 0 auto">
+          <circle cx="70" cy="70" r="56" fill="none" stroke="#2E2925" stroke-width="12"/>
+          <circle id="cNow" cx="70" cy="70" r="56" fill="none" stroke="#C98A3A" stroke-width="12" stroke-dasharray="130 352" transform="rotate(-90 70 70)" stroke-linecap="round"/>
+          <circle id="cPlan" cx="70" cy="70" r="40" fill="none" stroke="#34D399" stroke-width="9" stroke-dasharray="210 251" transform="rotate(-90 70 70)" stroke-linecap="round"/>
+          <text x="70" y="67" text-anchor="middle" fill="#fff" font-family="Oswald,sans-serif" font-size="22" font-weight="700" id="cPct">38%</text>
+          <text x="70" y="84" text-anchor="middle" fill="#A8A29E" font-family="Inter,sans-serif" font-size="9">ПОТЕНЦИАЛ ×3.5</text>
+        </svg>
+        <div style="flex:1;min-width:170px;font-size:12.5px">
+          <div style="margin-bottom:5px"><span style="color:var(--or2);font-weight:700">● Сейчас:</span> <span id="lblNow">разрозненный контент</span></div>
+          <div><span style="color:var(--ok);font-weight:700">● С заводом (3 мес):</span> <span id="lblPlan">единая система + воронки</span></div>
+        </div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi"><b id="kOut">24+</b><span>единиц контента / нед</span></div>
+        <div class="kpi"><b id="kLeads">×3.5</b><span>цель по заявкам</span></div>
+        <div class="kpi"><b id="kSave">18 ч</b><span>экономии команды / нед</span></div>
+      </div>
+
+      <h3 style="font-size:16px;color:var(--or2);margin:6px 0">Что внедряем в первую очередь:</h3>
+      <ul class="rec-list" id="recList"></ul>
+
+      <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)">
+        <div style="font:700 13px var(--body);color:#fff;margin-bottom:6px">Хотите полную стратегию (рынок, юнит-экономика, финмодель и разбор соцсетей)?</div>
+        <input class="inp" type="text" id="uLink" placeholder="Ссылка на ваш Instagram / Telegram / сайт">
+        <input class="inp" type="text" id="uTg" placeholder="Ваш @ник в Telegram (куда прислать стратегию)">
+        <button type="button" class="btn-sec" id="sendFullBtn">Отправить расчёт и получить полную стратегию →</button>
+        <div id="sendMsg" style="display:none;margin-top:8px;font-size:12.5px;color:var(--ok)"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.chips').forEach(grp => {
+  const isSingle = grp.classList.contains('single');
+  grp.querySelectorAll('.chip').forEach(ch => {
+    ch.addEventListener('click', () => {
+      if (isSingle) {
+        grp.querySelectorAll('.chip').forEach(c => c.classList.remove('on-or'));
+        ch.classList.add('on-or');
+      } else {
+        ch.classList.toggle('on');
+      }
+      renderCalc();
+    });
+  });
+});
+
+function getVals(id, cls) {
+  return Array.from(document.querySelectorAll('#' + id + ' .' + cls)).map(el => el.dataset.val);
+}
+
+function renderCalc() {
+  trackGoal('calc_strategy');
+  const socials = getVals('qSocials', 'on');
+  const reels = Number(getVals('qReels', 'on-or')[0] || 2);
+  const posts = Number(getVals('qPosts', 'on-or')[0] || 2);
+  const check = Number(getVals('qCheck', 'on-or')[0] || 55000);
+  const pains = getVals('qPains', 'on');
+  const goal = Number(getVals('qGoal', 'on-or')[0] || 3.5);
+
+  const curVol = reels + posts;
+  const targetVol = Math.max(24, Math.round(curVol * goal + socials.length * 4));
+  const readiness = Math.min(82, Math.max(22, Math.round(18 + socials.length * 6 + curVol * 1.1)));
+  const savedHours = Math.max(10, Math.round(targetVol * 0.55));
+
+  document.getElementById('cPct').textContent = readiness + '%';
+  const dashNow = Math.round((readiness / 100) * 352);
+  document.getElementById('cNow').setAttribute('stroke-dasharray', dashNow + ' 352');
+  const dashPlan = Math.round((Math.min(96, readiness + 42) / 100) * 251);
+  document.getElementById('cPlan').setAttribute('stroke-dasharray', dashPlan + ' 251');
+
+  document.getElementById('kOut').textContent = targetVol + '+';
+  document.getElementById('kLeads').textContent = '×' + goal;
+  document.getElementById('kSave').textContent = savedHours + ' ч';
+
+  const recs = [];
+  recs.push('<strong>Единый Фундамент:</strong> ресёрч 250+ постов конкурентов + голос бренда для ' + (socials.join(', ') || 'ваших соцсетей'));
+  recs.push('<strong>Новые форматы:</strong> ленивые рилс + 10 каруселей в час с кодовыми словами под чек ' + check.toLocaleString('ru-RU') + ' ₽');
+  recs.push('<strong>Интерактивный лид-магнит:</strong> квиз / калькулятор под вашу нишу с автодогревом в Telegram-боте');
+  if (pains.includes('Нет сквозных цифр и аналитики') || pains.includes('Мало заявок с контента')) {
+    recs.push('<strong>Сквозная Метрика + дашборд:</strong> отслеживаем каждый переход, кодовое слово и заявку до оплаты');
+  } else {
+    recs.push('<strong>Стандарты команды:</strong> перенос рутины в цеха завода, чтобы текущая команда делала ×2 без выгорания');
+  }
+  document.getElementById('recList').innerHTML = recs.map(r => '<li>' + r + '</li>').join('');
+  return { socials, curVol, targetVol, goal, check, pains };
+}
+
+document.getElementById('calcBtn').addEventListener('click', () => {
+  renderCalc();
+  document.getElementById('resBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+
+document.getElementById('sendFullBtn').addEventListener('click', () => {
+  trackGoal('click_tg_elena');
+  const d = renderCalc();
+  const link = document.getElementById('uLink').value.trim() || 'не указана';
+  const tg = document.getElementById('uTg').value.trim() || 'не указан';
+  const msg = [
+    'Заявка на полную стратегию (после диагностики):',
+    'Площадки: ' + (d.socials.join(', ') || '-'),
+    'Сейчас единиц/нед: ' + d.curVol + ' -> План с заводом: ' + d.targetVol + '+ (цель ×' + d.goal + ')',
+    'Чек флагмана: ' + d.check.toLocaleString('ru-RU') + ' ₽',
+    'Боли: ' + (d.pains.join(', ') || '-'),
+    'Ссылка на проект: ' + link,
+    'Мой TG: ' + tg
+  ].join('\n');
+  try { navigator.clipboard.writeText(msg); } catch (_) {}
+  const box = document.getElementById('sendMsg');
+  box.style.display = 'block';
+  box.innerHTML = '✓ Расчёт скопирован! Нажмите <a href="https://t.me/" target="_blank" style="color:#fff;text-decoration:underline">открыть Telegram</a> и отправьте его Елене в личку — в ПН-ВТ вернёмся с полной стратегией, рынком и финмоделью';
+});
+
+trackGoal('start_diag');
+renderCalc();
+</script>
+</body>
+</html>
