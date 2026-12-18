@@ -852,7 +852,71 @@ h3{font-size:18px;font-weight:600;line-height:1.15;margin-bottom:6px}
       </template>
     </section>
 
-    <!-- 25: Финал -->
+    <!-- 25: Как готовимся к встрече: Стратегии по внешним ссылкам -->
+    <section class="slide" data-title="Стратегии по внешним ссылкам">
+      <div class="eb">Подготовка до созвона · Обезличенные кейсы</div>
+      <h2>Как мы готовим <span class="grd">стратегию по вашим ссылкам</span></h2>
+      <div class="grid-2" style="align-items:stretch">
+        <div class="card">
+          <span class="badge or">Что входит в стратегию</span>
+          <div class="steps" style="margin-top:6px;gap:6px">
+            <div><span><strong>1. Анализ рынка и конкурентов:</strong> рабочие темы, заголовки и связки</span></div>
+            <div><span><strong>2. Декомпозиция и юнит-экономика:</strong> расчёт пути от охватов до оплат</span></div>
+            <div><span><strong>3. Бизнес-план и финмодель:</strong> расходы, маржа и окупаемость</span></div>
+            <div><span><strong>4. Контент-план и воронки:</strong> рубрики, рилс, карусели, кодовые слова</span></div>
+            <div><span><strong>5. Отчёты и точки роста:</strong> где сейчас теряются лиды и деньги</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <span class="badge green">Реальные стратегии (имена и бренды заблюрены)</span>
+          <div class="shot-grid" style="grid-template-columns:1fr;gap:8px;margin-top:6px">
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+              <figure class="shot"><img src="img/strat-kochkin-blur.jpg" alt="Онлайн-школа (заблюрено)" style="height:145px"><figcaption style="font-size:11px;padding:5px 7px">Онлайн-школа · 200 → 1 000 рег</figcaption></figure>
+              <figure class="shot"><img src="img/strat-hutorok-blur.jpg" alt="Общепит (заблюрено)" style="height:145px"><figcaption style="font-size:11px;padding:5px 7px">Общепит · выход в онлайн</figcaption></figure>
+              <figure class="shot"><img src="img/strat-gribova-blur.jpg" alt="Бьюти-эксперт (заблюрено)" style="height:145px"><figcaption style="font-size:11px;padding:5px 7px">Бьюти · завод + бот</figcaption></figure>
+            </div>
+          </div>
+          <p class="muted" style="font-size:12.5px;margin:10px 0 0">Клиент ещё до первого созвона видит живую картину по своему проекту, а не абстрактное КП</p>
+        </div>
+      </div>
+      <template class="sp-tpl">
+        <p>Вот как мы готовимся к встрече по открытым внешним ссылкам. Мы не мучаем вас долгими брифами: собираем анализ рынка, декомпозицию и юнит-экономику, бизнес-план и финмодель, контент-план и отчёт с точками роста. На экране реальные примеры наших стратегий для разных ниш — все имена и бренды заблюрены, чтобы никто из клиентов не попал в открытый разбор.</p>
+      </template>
+    </section>
+
+    <!-- 26: Форма сбора ссылок на эфире (выдача стратегии в ПН-ВТ) -->
+    <section class="slide" data-title="Форма: получить стратегию в ПН-ВТ">
+      <div class="eb">Разбор вашего проекта · Без созвонов</div>
+      <h2>Пришлите ссылки сейчас — <span class="grd">заберёте стратегию в ПН-ВТ</span></h2>
+      <div class="grid-2" style="align-items:stretch">
+        <div class="card">
+          <span class="badge or">Почему не в прямом эфире за 1 минуту</span>
+          <p style="font-size:14px;margin:4px 0 10px">Глубокий парсинг конкурентов, декомпозицию, финмодель и контент-план нельзя честно посчитать на лету за минуту — для этого нужны наши парсеры и время команды</p>
+          <div class="steps" style="gap:7px">
+            <div><span><strong>Сегодня:</strong> оставляете ссылки на соцсети и сайт в форме справа</span></div>
+            <div><span><strong>Выходные:</strong> прогоняем ваш проект через систему анализа и финмодель</span></div>
+            <div><span><strong>Понедельник-вторник:</strong> получаете готовую мини-стратегию с точками роста</span></div>
+          </div>
+        </div>
+        <div class="card hl">
+          <span class="badge green">Анкета на 5 вопросов</span>
+          <form id="stratForm" style="display:flex;flex-direction:column;gap:7px;margin-top:6px">
+            <input type="text" id="sfName" placeholder="1. Ваше имя и название проекта" style="background:#141211;border:1px solid var(--dline);color:#fff;padding:7px 10px;border-radius:8px;font-size:13px">
+            <input type="text" id="sfNiche" placeholder="2. Ниша и главный продукт (чек)" style="background:#141211;border:1px solid var(--dline);color:#fff;padding:7px 10px;border-radius:8px;font-size:13px">
+            <input type="text" id="sfLinks" placeholder="3. Ссылки на соцсети и сайт (IG, TG, YouTube)" style="background:#141211;border:1px solid var(--dline);color:#fff;padding:7px 10px;border-radius:8px;font-size:13px">
+            <input type="text" id="sfTeam" placeholder="4. Команда и текущие объёмы контента" style="background:#141211;border:1px solid var(--dline);color:#fff;padding:7px 10px;border-radius:8px;font-size:13px">
+            <input type="text" id="sfTg" placeholder="5. Ваш @ник в Telegram (куда прислать стратегию)" style="background:#141211;border:1px solid var(--dline);color:#fff;padding:7px 10px;border-radius:8px;font-size:13px">
+            <button type="submit" class="btn primary" style="margin-top:4px;padding:9px 14px;font-size:13px">Отправить заявку на стратегию</button>
+          </form>
+          <div id="stratFormMsg" style="font-size:12px;color:#34D399;margin-top:6px;display:none"></div>
+        </div>
+      </div>
+      <template class="sp-tpl">
+        <p>Почему мы не разбираем ваши аккаунты в прямом эфире за 30 секунд? Потому что реальная стратегия с анализом рынка, юнит-экономикой, финмоделью и контент-планом требует работы парсеров и расчёта. Заполните эти 5 полей прямо сейчас — в понедельник-вторник каждый получит готовую стратегию по своему проекту.</p>
+      </template>
+    </section>
+
+    <!-- 27: Финал -->
     <section class="slide" data-title="Финал и одно окно">
       <div class="eb">Финал</div>
       <h2>А у вас тоже... <span class="grd">в маркетинге?</span></h2>
@@ -865,9 +929,9 @@ h3{font-size:18px;font-weight:600;line-height:1.15;margin-bottom:6px}
             <div><span>За 2 дня разбираем проект и отдаём инфографику и точки роста</span></div>
           </div>
           <div class="shot-grid" style="grid-template-columns:repeat(3,1fr);margin-top:6px">
-            <figure class="shot"><img src="img/strat-hutorok.jpg" alt="Хуторок" style="height:82px"><figcaption style="font-size:11px;padding:4px 6px">Общепит</figcaption></figure>
-            <figure class="shot"><img src="img/strat-kochkin.jpg" alt="Кочкин" style="height:82px"><figcaption style="font-size:11px;padding:4px 6px">Онлайн-школа</figcaption></figure>
-            <figure class="shot"><img src="img/strat-gribova.jpg" alt="Грибова" style="height:82px"><figcaption style="font-size:11px;padding:4px 6px">Бьюти</figcaption></figure>
+            <figure class="shot"><img src="img/strat-hutorok-blur.jpg" alt="Общепит" style="height:82px"><figcaption style="font-size:11px;padding:4px 6px">Общепит</figcaption></figure>
+            <figure class="shot"><img src="img/strat-kochkin-blur.jpg" alt="Онлайн-школа" style="height:82px"><figcaption style="font-size:11px;padding:4px 6px">Онлайн-школа</figcaption></figure>
+            <figure class="shot"><img src="img/strat-gribova-blur.jpg" alt="Бьюти" style="height:82px"><figcaption style="font-size:11px;padding:4px 6px">Бьюти</figcaption></figure>
           </div>
         </div>
         <div style="display:flex;flex-direction:column;gap:12px">
@@ -1012,6 +1076,26 @@ cehBtns.forEach((btn, i) => {
     }
   });
 });
+
+const stratForm = document.getElementById('stratForm');
+const stratFormMsg = document.getElementById('stratFormMsg');
+if (stratForm) {
+  stratForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const payload = [
+      'Проект: ' + (document.getElementById('sfName').value || '-'),
+      'Ниша/чек: ' + (document.getElementById('sfNiche').value || '-'),
+      'Ссылки: ' + (document.getElementById('sfLinks').value || '-'),
+      'Команда: ' + (document.getElementById('sfTeam').value || '-'),
+      'Контакт TG: ' + (document.getElementById('sfTg').value || '-')
+    ].join('\n');
+    try { navigator.clipboard.writeText(payload); } catch (_) {}
+    if (stratFormMsg) {
+      stratFormMsg.style.display = 'block';
+      stratFormMsg.textContent = '✓ Заявка сформирована и скопирована! Отправьте её в личку Елене в Telegram (или подключим Яндекс.Форму / бота к этой форме).';
+    }
+  });
+}
 
 go(0);
 </script>
