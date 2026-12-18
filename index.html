@@ -443,7 +443,7 @@ h3{font-size:18px;font-weight:600;line-height:1.15;margin-bottom:6px}
           <div class="eb" style="margin-bottom:2px;color:#34D399">Единая система · Из цеха в цех передаём готовое</div>
           <h2 style="margin:0;font-size:clamp(21px,2.4vw,30px)">Контент-завод <span class="grd">по этажам и цехам</span></h2>
         </div>
-        <div style="font-size:12px;font-weight:700;color:#34D399;border:1px solid rgba(52,211,153,.45);background:rgba(16,185,129,.12);padding:5px 11px;border-radius:999px">● Работает автоматически по змейке</div>
+        <div id="zavodStatus" style="font-size:12px;font-weight:700;color:#34D399;border:1px solid rgba(52,211,153,.45);background:rgba(16,185,129,.12);padding:5px 11px;border-radius:999px">● Идёт по змейке (клик по цеху = пауза)</div>
       </div>
 
       <div class="zavod-wrap">
@@ -953,8 +953,16 @@ modeBtn.addEventListener('click', () => {
 
 const cehBtns = Array.from(document.querySelectorAll('.ceh-btn')).sort((a, b) => Number(a.dataset.step) - Number(b.dataset.step));
 const cehDetail = document.getElementById('cehDetail');
+const zavodStatus = document.getElementById('zavodStatus');
 let zavodTimer = null;
 let zavodStepIdx = 0;
+
+function setZavodStatus(running) {
+  if (!zavodStatus) return;
+  zavodStatus.textContent = running
+    ? '● Идёт по змейке (клик по цеху = пауза)'
+    : '⏸ Пауза (кликни ещё раз по этому цеху = продолжить)';
+}
 
 function highlightStep(btn) {
   cehBtns.forEach(b => b.classList.remove('lit'));
@@ -962,10 +970,19 @@ function highlightStep(btn) {
   if (cehDetail) cehDetail.innerHTML = '<strong>Передаём по системе:</strong> ' + btn.dataset.info;
 }
 
+function stopZavodAuto() {
+  if (zavodTimer) {
+    clearInterval(zavodTimer);
+    zavodTimer = null;
+  }
+  setZavodStatus(false);
+}
+
 function startZavodAuto() {
   if (zavodTimer) clearInterval(zavodTimer);
   if (!cehBtns.length) return;
   highlightStep(cehBtns[zavodStepIdx]);
+  setZavodStatus(true);
   zavodTimer = setInterval(() => {
     zavodStepIdx = (zavodStepIdx + 1) % cehBtns.length;
     highlightStep(cehBtns[zavodStepIdx]);
@@ -976,16 +993,23 @@ function syncZavodLoop(isActive) {
   if (isActive) {
     zavodStepIdx = 0;
     startZavodAuto();
-  } else if (zavodTimer) {
-    clearInterval(zavodTimer);
-    zavodTimer = null;
+  } else {
+    stopZavodAuto();
   }
 }
 
 cehBtns.forEach((btn, i) => {
   btn.addEventListener('click', () => {
-    zavodStepIdx = i;
-    startZavodAuto();
+    if (zavodTimer) {
+      zavodStepIdx = i;
+      highlightStep(btn);
+      stopZavodAuto();
+    } else if (i === zavodStepIdx) {
+      startZavodAuto();
+    } else {
+      zavodStepIdx = i;
+      highlightStep(btn);
+    }
   });
 });
 
