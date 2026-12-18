@@ -3,66 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Дашборд диагностики · Как встанет Контент-завод под ваш проект</title>
+<title>Дашборд диагностики · Как Контент-завод усилит ваш проект</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#141211;--card:#1C1917;--card2:#231F1C;--line:#2E2925;
-  --text:#F5F1EB;--muted:#A8A29E;--or:#C98A3A;--or2:#F2D6A2;--red:#E8604F;--ok:#34D399;
+  --bg:#12100F;--card:#1A1715;--card2:#211D1A;--line:#2E2925;
+  --text:#F5F1EB;--muted:#A8A29E;--or:#C98A3A;--or2:#F2D6A2;--ok:#34D399;--warn:#E8604F;
   --head:'Oswald',sans-serif;--body:'Inter',sans-serif;
 }
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 15% 0%,rgba(201,138,58,.14),transparent 45%),var(--bg);color:var(--text);font:400 14.5px/1.5 var(--body)}
-.wrap{max-width:1120px;margin:0 auto;padding:24px 18px 64px}
-.topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 72px}
+.topbar{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px}
 .eb{font:700 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--or2);margin-bottom:4px}
 h1,h2,h3{font-family:var(--head);text-transform:uppercase;letter-spacing:.01em;margin:0}
-h1{font-size:clamp(26px,4vw,42px);line-height:1.05}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.05}
 .grd{background:linear-gradient(92deg,#F2D6A2,#D9AE6B 55%,#E8604F);-webkit-background-clip:text;background-clip:text;color:transparent}
-.pill-live{font:700 11px var(--body);color:var(--ok);border:1px solid rgba(52,211,153,.45);background:rgba(16,185,129,.12);padding:5px 12px;border-radius:999px}
+.pill-live{font:700 12px var(--body);color:var(--ok);border:1px solid rgba(52,211,153,.45);background:rgba(16,185,129,.1);padding:6px 14px;border-radius:999px}
 
-.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
-@media(max-width:780px){.kpi-strip{grid-template-columns:repeat(2,1fr)}}
-.kpi-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.kpi-card small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.kpi-card b{display:block;font:700 26px/1.15 var(--head);color:#fff;margin:3px 0}
-.kpi-card span{font-size:12px;color:var(--ok);font-weight:600}
+.layout{display:grid;grid-template-columns:1fr 1.05fr;gap:22px;align-items:start}
+@media(max-width:960px){.layout{grid-template-columns:1fr}}
 
-.grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start}
-@media(max-width:900px){.grid{grid-template-columns:1fr}}
-.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.q-blk{margin-bottom:14px}
-.q-lbl{font:700 12.5px var(--body);color:#fff;margin-bottom:7px;display:flex;justify-content:space-between}
-.q-lbl span{color:var(--or2);font-weight:500;font-size:11.5px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{background:#141211;border:1px solid var(--line);color:var(--text);padding:6px 11px;border-radius:9px;font-size:12.5px;cursor:pointer;transition:all .16s;user-select:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.sec-title{font:700 12px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--or2);margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+
+.q-group{margin-bottom:18px}
+.q-lbl{font:600 14px var(--body);color:#fff;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.q-lbl small{color:var(--muted);font-weight:400;font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;background:#12100F;border:1px solid var(--line);color:#E7E5E4;padding:8px 13px;border-radius:10px;font-size:13.5px;cursor:pointer;transition:all .16s;user-select:none}
 .chip:hover{border-color:var(--or)}
-.chip.on{border-color:var(--ok);background:rgba(52,211,153,.15);color:#ECFDF5;font-weight:600}
-.chip.on-or{border-color:var(--or2);background:rgba(201,138,58,.18);color:#fff;font-weight:600}
+.chip.on{border-color:var(--ok);background:rgba(52,211,153,.15);color:#fff;font-weight:600}
+.chip.on-or{border-color:var(--or2);background:rgba(201,138,58,.2);color:#fff;font-weight:600}
+.chip svg{width:16px;height:16px;flex:0 0 auto}
 
-.dash-charts{display:grid;grid-template-columns:1.25fr .75fr;gap:12px;margin-bottom:12px}
-@media(max-width:640px){.dash-charts{grid-template-columns:1fr}}
-.subbox{background:#141211;border:1px solid var(--line);border-radius:12px;padding:12px}
-.sub-hd{font:700 11px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--or2);margin-bottom:8px;display:flex;justify-content:space-between}
-.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
-.tbl th,.tbl td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
-.tbl th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase}
-.tbl td.ok{color:var(--ok);font-weight:700}
+.kpi-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+@media(max-width:600px){.kpi-3{grid-template-columns:1fr}}
+.kpi{background:#12100F;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi small{display:block;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.kpi b{display:block;font:700 28px/1.15 var(--head);color:var(--ok);margin:4px 0}
+.kpi span{font-size:12.5px;color:var(--or2)}
 
-.warm-cta{margin-top:16px;border:1.5px solid var(--or);background:linear-gradient(135deg,rgba(201,138,58,.14),rgba(16,185,129,.1));border-radius:16px;padding:18px}
-.inp{width:100%;background:#141211;border:1px solid var(--line);color:#fff;padding:9px 12px;border-radius:10px;font-size:13.5px;margin-bottom:8px}
-.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.btn-main{flex:1;min-width:220px;padding:13px 16px;border:0;border-radius:11px;background:linear-gradient(90deg,#D9AE6B,#E8604F);color:#141211;font:700 14.5px var(--head);letter-spacing:.04em;text-transform:uppercase;cursor:pointer;text-align:center;text-decoration:none}
-.btn-pdf{padding:13px 16px;border:1px solid var(--or2);border-radius:11px;background:transparent;color:var(--or2);font:700 13.5px var(--head);letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.ceh-list{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
+.ceh-card{background:#12100F;border:1px solid var(--line);border-left:3px solid var(--ok);border-radius:12px;padding:13px 15px}
+.ceh-card.alert{border-left-color:var(--warn)}
+.ceh-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.ceh-top b{font:700 15px var(--head);text-transform:uppercase;color:#fff;letter-spacing:.02em}
+.ceh-tag{font:700 11px var(--body);padding:2px 8px;border-radius:999px;background:rgba(52,211,153,.14);color:var(--ok)}
+.ceh-card.alert .ceh-tag{background:rgba(232,96,79,.16);color:#FCA5A5}
+.ceh-card p{margin:0;font-size:13.5px;color:#D6D3D1;line-height:1.5}
+
+.warm-cta{border:1.5px solid var(--or);background:linear-gradient(135deg,rgba(201,138,58,.12),rgba(16,185,129,.08));border-radius:16px;padding:20px}
+.warm-cta h3{font-size:21px;margin-bottom:6px}
+.inp{width:100%;background:#12100F;border:1px solid var(--line);color:#fff;padding:10px 13px;border-radius:10px;font-size:14px;margin-bottom:10px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn-main{flex:1;min-width:220px;padding:14px 18px;border:0;border-radius:11px;background:linear-gradient(90deg,#D9AE6B,#E8604F);color:#141211;font:700 15px var(--head);letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.btn-pdf{padding:14px 18px;border:1px solid var(--or2);border-radius:11px;background:transparent;color:var(--or2);font:700 14px var(--head);letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
 @media print{
   body{background:#fff;color:#111}
-  .chips,.btn-row,#uLinks,#uNote,.pill-live{display:none!important}
+  .btn-row,.inp,.pill-live{display:none!important}
 }
 </style>
-<!-- Яндекс.Метрика: замените 00000000 на реальный ID счётчика -->
+<!-- Яндекс.Метрика: замените 0 на ваш номер счётчика -->
 <script>
-window.METRIKA_ID = 0; // <-- вписать номер счётчика Яндекс.Метрики
+window.METRIKA_ID = 0;
 function trackGoal(name){
   try{ if(window.ym && window.METRIKA_ID) window.ym(window.METRIKA_ID,'reachGoal',name); }catch(_){}
 }
@@ -72,145 +77,166 @@ function trackGoal(name){
 <div class="wrap">
   <div class="topbar">
     <div>
-      <div class="eb">Интерактивный дашборд · «Среда продаж»</div>
-      <h1>Как встанет <span class="grd">Контент-завод</span> в ваш проект</h1>
+      <div class="eb">Операционная система «Среда продаж» · 235+ документов</div>
+      <h1>Диагностика по цехам: <span class="grd">как встанет Контент-завод</span></h1>
     </div>
-    <div class="pill-live">● Живой расчёт + декомпозиция</div>
+    <div class="pill-live">● Пересчёт в реальном времени</div>
   </div>
 
-  <!-- ВЕРХНЯЯ KPI-ПОЛОСА ДАШБОРДА -->
-  <div class="kpi-strip">
-    <div class="kpi-card"><small>Выпуск контента</small><b id="kpiVol">24+ / нед</b><span id="kpiVolSub">рост в ×4 от текущего</span></div>
-    <div class="kpi-card"><small>Прогноз охватов (3 мес)</small><b id="kpiReach">85 000+</b><span>за счёт мультиканала</span></div>
-    <div class="kpi-card"><small>Потенциал заявок</small><b id="kpiLeads">45-90 / мес</b><span>через лид-магниты и ботов</span></div>
-    <div class="kpi-card"><small>Экономия команды</small><b id="kpiSave">18 ч / нед</b><span>рутина уходит в цеха</span></div>
-  </div>
+  <div class="layout">
+    <!-- ЛЕВАЯ КОЛОНКА: ВОПРОСЫ ПО ЦЕХАМ -->
+    <div class="panel">
+      <div class="sec-title">Шаг 1 · Ваши текущие показатели</div>
 
-  <div class="grid">
-    <!-- ЛЕВАЯ КОЛОНКА: ВВОД ДАННЫХ ПО ПРОЕКТУ -->
-    <div class="box">
-      <div class="sub-hd"><span>Параметры вашего проекта</span><span>Кликните по вашим значениям</span></div>
-      <div class="q-blk">
-        <div class="q-lbl">1. Площадки <span>можно несколько</span></div>
+      <div class="q-group">
+        <div class="q-lbl">1. Какие соцсети ведёте сейчас? <small>можно несколько</small></div>
         <div class="chips" id="qSocials">
-          <div class="chip on" data-val="Instagram / Reels">Instagram / Reels</div>
-          <div class="chip on" data-val="Telegram-канал">Telegram-канал</div>
-          <div class="chip" data-val="YouTube / Shorts">YouTube / Shorts</div>
-          <div class="chip" data-val="TikTok / VK Клипы">TikTok / VK Клипы</div>
-          <div class="chip" data-val="Дзен / SEO-блог">Дзен / SEO-блог</div>
+          <div class="chip on" data-val="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#E8604F" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#E8604F"/></svg>
+            Instagram
+          </div>
+          <div class="chip on" data-val="Telegram">
+            <svg viewBox="0 0 24 24" fill="#38BDF8"><path d="M21.5 3.5L2.8 10.7c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.9c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.8z"/></svg>
+            Telegram
+          </div>
+          <div class="chip" data-val="YouTube">
+            <svg viewBox="0 0 24 24" fill="#EF4444"><path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.7 12 4.7 12 4.7s-6.8 0-8.5.5a2.8 2.8 0 0 0-2 2C1 9 1 12 1 12s0 3 .5 4.8a2.8 2.8 0 0 0 2 2c1.7.5 8.5.5 8.5.5s6.8 0 8.5-.5a2.8 2.8 0 0 0 2-2c.5-1.8.5-4.8.5-4.8s0-3-.5-4.8zM9.8 15.2V8.8l5.6 3.2-5.6 3.2z"/></svg>
+            YouTube
+          </div>
+          <div class="chip" data-val="TikTok">
+            <svg viewBox="0 0 24 24" fill="#34D399"><path d="M16.5 3c.4 2.2 1.8 3.7 4 4v3.2c-1.5 0-2.8-.5-4-1.3v6.2a5.5 5.5 0 1 1-5.5-5.5c.4 0 .8 0 1.2.1v3.3a2.3 2.3 0 1 0 1.3 2.1V3h3z"/></svg>
+            TikTok
+          </div>
+          <div class="chip" data-val="VK">
+            <svg viewBox="0 0 24 24" fill="#60A5FA"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6.5 8.5h2c.4 2.5 1.5 4 2.6 4.2V8.5h1.9v2.4c1-.1 2.1-1.2 2.5-2.4h1.9c-.3 1.5-1.4 2.7-2.2 3.2.8.4 2 1.4 2.4 3.3h-2.1c-.4-1.3-1.4-2.3-2.5-2.4V15h-.2c-3.7 0-5.8-2.6-6.3-6.5z" fill="#12100F"/></svg>
+            VK / Клипы
+          </div>
+          <div class="chip" data-val="Дзен / Сайт">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#F2D6A2" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            Дзен / Сайт
+          </div>
         </div>
       </div>
 
-      <div class="q-blk">
-        <div class="q-lbl">2. Роликов (Reels/Shorts) в неделю сейчас</div>
-        <div class="chips single" id="qReels">
-          <div class="chip" data-val="0">Почти 0</div>
+      <div class="q-group">
+        <div class="q-lbl">2. Постов в Telegram в неделю</div>
+        <div class="chips single" id="qTgPosts">
+          <div class="chip" data-val="0">0</div>
           <div class="chip on-or" data-val="2">1-3 в нед</div>
           <div class="chip" data-val="5">4-7 в нед</div>
-          <div class="chip" data-val="15">15+ в нед</div>
+          <div class="chip" data-val="10">Больше 7</div>
         </div>
       </div>
 
-      <div class="q-blk">
-        <div class="q-lbl">3. Постов и каруселей в неделю сейчас</div>
-        <div class="chips single" id="qPosts">
-          <div class="chip on-or" data-val="2">1-2 в нед</div>
-          <div class="chip" data-val="5">3-5 в нед</div>
-          <div class="chip" data-val="10">7-12 в нед</div>
-          <div class="chip" data-val="20">15+ в нед</div>
+      <div class="q-group">
+        <div class="q-lbl">3. Reels / роликов в день</div>
+        <div class="chips single" id="qReelsDay">
+          <div class="chip on-or" data-val="0.3">Меньше 1 в день</div>
+          <div class="chip" data-val="1">1 в день</div>
+          <div class="chip" data-val="2.5">2-3 в день</div>
+          <div class="chip" data-val="5">5+ в день</div>
         </div>
       </div>
 
-      <div class="q-blk">
-        <div class="q-lbl">4. База подписчиков сейчас</div>
-        <div class="chips single" id="qSubs">
-          <div class="chip" data-val="1500">До 3 000</div>
-          <div class="chip on-or" data-val="8000">3-15 тыс</div>
-          <div class="chip" data-val="30000">15-50 тыс</div>
-          <div class="chip" data-val="70000">50 000+</div>
+      <div class="q-group">
+        <div class="q-lbl">4. Каруселей в неделю</div>
+        <div class="chips single" id="qCarousels">
+          <div class="chip on-or" data-val="0">Почти не делаем</div>
+          <div class="chip" data-val="2">1-3 в нед</div>
+          <div class="chip" data-val="7">1 в день</div>
+          <div class="chip" data-val="14">2+ в день</div>
         </div>
       </div>
 
-      <div class="q-blk">
-        <div class="q-lbl">5. Средний чек флагмана</div>
+      <div class="q-group">
+        <div class="q-lbl">5. Ведёте ли пробные / тестовые ролики на зацеп?</div>
+        <div class="chips single" id="qTestReels">
+          <div class="chip on-or" data-val="no">Нет, каждый ролик «вчистую»</div>
+          <div class="chip" data-val="yes">Да, тестируем гипотезы</div>
+        </div>
+      </div>
+
+      <div class="q-group">
+        <div class="q-lbl">6. Общая база подписчиков <small>отдельно от охватов</small></div>
+        <div class="chips single" id="qBase">
+          <div class="chip" data-val="2000">До 5 000</div>
+          <div class="chip on-or" data-val="15000">5 000 - 30 000</div>
+          <div class="chip" data-val="70000">30 000 - 150 000</div>
+          <div class="chip" data-val="300000">150 000 - 1 млн+</div>
+        </div>
+      </div>
+
+      <div class="q-group">
+        <div class="q-lbl">7. Средний охват 1 поста / ролика <small>реальный живой охват</small></div>
+        <div class="chips single" id="qReach">
+          <div class="chip" data-val="700">До 1 000</div>
+          <div class="chip on-or" data-val="2500">1 000 - 3 000</div>
+          <div class="chip" data-val="8000">3 000 - 15 000</div>
+          <div class="chip" data-val="25000">15 000+</div>
+        </div>
+      </div>
+
+      <div class="q-group">
+        <div class="q-lbl">8. Чек флагманской программы</div>
         <div class="chips single" id="qCheck">
-          <div class="chip" data-val="20000">До 30 000 ₽</div>
-          <div class="chip on-or" data-val="55000">30-80 тыс ₽</div>
-          <div class="chip" data-val="120000">80-200 тыс ₽</div>
+          <div class="chip" data-val="25000">До 30 000 ₽</div>
+          <div class="chip on-or" data-val="60000">30 000 - 80 000 ₽</div>
+          <div class="chip" data-val="130000">80 000 - 200 000 ₽</div>
           <div class="chip" data-val="250000">200 000 ₽+</div>
         </div>
       </div>
 
-      <div class="q-blk">
-        <div class="q-lbl">6. Что болит сейчас <span>можно несколько</span></div>
-        <div class="chips" id="qPains">
-          <div class="chip on" data-val="Не хватает рук и времени">Не хватает рук</div>
-          <div class="chip on" data-val="Мало заявок с контента">Мало заявок</div>
-          <div class="chip" data-val="Падают охваты">Падают охваты</div>
-          <div class="chip" data-val="Команда вразнобой">Команда вразнобой</div>
-          <div class="chip" data-val="Нет сквозных цифр">Нет цифр и аналитики</div>
+      <div class="q-group">
+        <div class="q-lbl">9. Интерактивные лид-магниты (квизы, калькуляторы, боты)</div>
+        <div class="chips single" id="qMagnets">
+          <div class="chip" data-val="none">Нет вообще</div>
+          <div class="chip on-or" data-val="pdf">Нет, только статичный PDF</div>
+          <div class="chip" data-val="interactive">Да, есть динамичные / интерактив</div>
         </div>
       </div>
 
-      <div class="q-blk" style="margin-bottom:0">
-        <div class="q-lbl">7. Цель на 3 месяца</div>
-        <div class="chips single" id="qGoal">
-          <div class="chip" data-val="2">Рост ×2</div>
-          <div class="chip on-or" data-val="3.5">Рост ×3-×5</div>
-          <div class="chip" data-val="5">Завод 4+ соцсети</div>
+      <div class="q-group">
+        <div class="q-lbl">10. Мини-продукты до 5 000 ₽ (трипваеры)</div>
+        <div class="chips single" id="qMini">
+          <div class="chip on-or" data-val="no">Нет мини-продукта</div>
+          <div class="chip" data-val="one">Есть 1 продукт</div>
+          <div class="chip" data-val="line">Есть линейка под разные боли</div>
+        </div>
+      </div>
+
+      <div class="q-group" style="margin-bottom:0">
+        <div class="q-lbl">11. Окупаемость воронки до флагмана</div>
+        <div class="chips single" id="qPayback">
+          <div class="chip on-or" data-val="minus">Трафик в минус / не считаем</div>
+          <div class="chip" data-val="part">Окупается частично</div>
+          <div class="chip" data-val="full">Окупается полностью на входе</div>
         </div>
       </div>
     </div>
 
-    <!-- ПРАВАЯ КОЛОНКА: ДАШБОРД ГРАФИКИ + ТАБЛИЦА + ПРОГРЕВ -->
-    <div class="box">
-      <div class="dash-charts">
-        <div class="subbox">
-          <div class="sub-hd"><span>Кривая роста за 3 месяца</span><span style="color:var(--ok)">Сейчас vs Завод</span></div>
-          <svg viewBox="0 0 280 110" width="100%" height="110">
-            <line x1="15" y1="90" x2="265" y2="90" stroke="#2E2925" stroke-width="1"/>
-            <line x1="15" y1="55" x2="265" y2="55" stroke="#2E2925" stroke-dasharray="3 3" stroke-width="1"/>
-            <line x1="15" y1="20" x2="265" y2="20" stroke="#2E2925" stroke-dasharray="3 3" stroke-width="1"/>
-            <path d="M15,82 L95,79 L180,76 L265,72" fill="none" stroke="#C98A3A" stroke-width="2.5" stroke-dasharray="4 3"/>
-            <path id="svgPlanCurve" d="M15,82 C85,72 155,44 265,16" fill="none" stroke="#34D399" stroke-width="3.5" stroke-linecap="round"/>
-            <text x="15" y="104" fill="#A8A29E" font-size="9">Старт</text>
-            <text x="95" y="104" fill="#A8A29E" font-size="9">1 мес</text>
-            <text x="175" y="104" fill="#A8A29E" font-size="9">2 мес</text>
-            <text x="242" y="104" fill="#34D399" font-size="9" font-weight="700">3 мес</text>
-          </svg>
-        </div>
-        <div class="subbox" style="display:flex;flex-direction:column;align-items:center;justify-content:center">
-          <div class="sub-hd" style="width:100%"><span>Круг зрелости</span></div>
-          <svg width="104" height="104" viewBox="0 0 110 110">
-            <circle cx="55" cy="55" r="44" fill="none" stroke="#2E2925" stroke-width="10"/>
-            <circle id="cNow" cx="55" cy="55" r="44" fill="none" stroke="#C98A3A" stroke-width="10" stroke-dasharray="105 276" transform="rotate(-90 55 55)" stroke-linecap="round"/>
-            <circle id="cPlan" cx="55" cy="55" r="31" fill="none" stroke="#34D399" stroke-width="8" stroke-dasharray="165 195" transform="rotate(-90 55 55)" stroke-linecap="round"/>
-            <text x="55" y="53" text-anchor="middle" fill="#fff" font-family="Oswald,sans-serif" font-size="19" font-weight="700" id="cPct">38%</text>
-            <text x="55" y="68" text-anchor="middle" fill="#34D399" font-size="8" font-weight="700">ГОТОВНОСТЬ</text>
-          </svg>
-        </div>
+    <!-- ПРАВАЯ КОЛОНКА: СХЕМА УСИЛЕНИЯ ПО КАЖДОМУ ЦЕХУ -->
+    <div class="panel">
+      <div class="sec-title">Шаг 2 · Как усилится каждый цех с Контент-заводом</div>
+
+      <div class="kpi-3">
+        <div class="kpi"><small>Выпуск контента</small><b id="kVol">35+ / нед</b><span id="kVolSub">сейчас ~4 / нед</span></div>
+        <div class="kpi"><small>Потенциал охватов</small><b id="kReach">×3.5 - ×6</b><span id="kReachNote">за 3 месяца</span></div>
+        <div class="kpi"><small>Экономия команды</small><b id="kSave">20 ч / нед</b><span>рутина в системе</span></div>
       </div>
 
-      <div class="subbox" style="margin-bottom:12px">
-        <div class="sub-hd"><span>Какие форматы, мини-продукты и воронки встают под вас</span></div>
-        <table class="tbl">
-          <thead><tr><th>Участок завода</th><th>Решение под ваш проект</th><th>Эффект</th></tr></thead>
-          <tbody id="planBody"></tbody>
-        </table>
-      </div>
+      <div class="ceh-list" id="cehList"></div>
 
-      <!-- ПРОГРЕВ НА СТРАТЕГИЧЕСКУЮ СЕССИЮ К РОМАНУ -->
       <div class="warm-cta">
         <div class="eb" style="color:var(--ok)">Следующий шаг · Стратегическая сессия</div>
-        <h3 style="font-size:20px;margin-bottom:6px">Это первичная модель. Хотите <span class="grd">полную стратегию</span> до запуска?</h3>
-        <p style="font-size:13px;color:#E7E5E4;margin:0 0 10px">До старта работы мы просчитываем рынок, декомпозицию, юнит-экономику, финмодель и реальную окупаемость под ваш бизнес. Вставьте ссылки на соцсети и лендинги ниже и отправьте этот расчёт Роману (<strong style="color:#fff">@ramsmirnov</strong>) для разбора на стратсессии:</p>
-        <input class="inp" type="text" id="uLinks" placeholder="Ссылки на ваши соцсети и лендинги (IG, TG, YouTube, сайт)">
-        <input class="inp" type="text" id="uNote" placeholder="Что считаете важным добавить (ниша, команда, задача)">
+        <h3>Заберите <span class="grd">полную стратегию</span> под ваш бизнес</h3>
+        <p style="font-size:13.5px;color:#E7E5E4;margin:4px 0 12px">Это первичная диагностика по цехам. Чтобы посчитать рынок, декомпозицию, юнит-экономику, финмодель и реальную окупаемость — отправьте этот расчёт и ссылки на соцсети Роману (<strong style="color:#fff">@ramsmirnov</strong>):</p>
+        <input class="inp" type="text" id="uLinks" placeholder="Ссылки на все соцсети и лендинги (IG, TG, YouTube, сайт)">
+        <input class="inp" type="text" id="uNote" placeholder="Комментарий: ниша, команда, что важно учесть">
         <div class="btn-row">
-          <button type="button" class="btn-main" id="sendRomaBtn">Отправить расчёт и ссылки Роману (@ramsmirnov) →</button>
+          <button type="button" class="btn-main" id="sendRomaBtn">Отправить расчёт и ссылки @ramsmirnov →</button>
           <button type="button" class="btn-pdf" onclick="window.print()">Сохранить PDF</button>
         </div>
-        <div id="sendMsg" style="display:none;margin-top:8px;font-size:12.5px;color:var(--ok)"></div>
+        <div id="sendMsg" style="display:none;margin-top:8px;font-size:13px;color:var(--ok)"></div>
       </div>
     </div>
   </div>
@@ -239,46 +265,85 @@ function getVals(id, cls) {
 function renderCalc() {
   trackGoal('calc_strategy');
   const socials = getVals('qSocials', 'on');
-  const reels = Number(getVals('qReels', 'on-or')[0] || 2);
-  const posts = Number(getVals('qPosts', 'on-or')[0] || 2);
-  const subs = Number(getVals('qSubs', 'on-or')[0] || 8000);
-  const check = Number(getVals('qCheck', 'on-or')[0] || 55000);
-  const pains = getVals('qPains', 'on');
-  const goal = Number(getVals('qGoal', 'on-or')[0] || 3.5);
+  const tgPosts = Number(getVals('qTgPosts', 'on-or')[0] || 2);
+  const reelsDay = Number(getVals('qReelsDay', 'on-or')[0] || 0.3);
+  const carousels = Number(getVals('qCarousels', 'on-or')[0] || 0);
+  const testReels = getVals('qTestReels', 'on-or')[0] || 'no';
+  const base = Number(getVals('qBase', 'on-or')[0] || 15000);
+  const reach = Number(getVals('qReach', 'on-or')[0] || 2500);
+  const check = Number(getVals('qCheck', 'on-or')[0] || 60000);
+  const magnets = getVals('qMagnets', 'on-or')[0] || 'pdf';
+  const mini = getVals('qMini', 'on-or')[0] || 'no';
+  const payback = getVals('qPayback', 'on-or')[0] || 'minus';
 
-  const curVol = reels + posts;
-  const targetVol = Math.max(24, Math.round(curVol * goal + socials.length * 4));
-  const readiness = Math.min(82, Math.max(22, Math.round(18 + socials.length * 6 + curVol * 1.1)));
-  const savedHours = Math.max(10, Math.round(targetVol * 0.55));
-  const estReach = Math.round((subs * 1.6 + targetVol * 1800) * (goal / 2.2));
-  const leadsLow = Math.max(25, Math.round(estReach * 0.0006));
-  const leadsHigh = Math.round(leadsLow * 1.9);
+  const curWeekly = Math.round(tgPosts + reelsDay * 7 + carousels);
+  const targetWeekly = Math.max(28, curWeekly * 3 + socials.length * 5);
+  const saveHours = Math.max(14, Math.round(targetWeekly * 0.45));
+  const deadBase = base >= 30000 && reach <= 3000;
 
-  document.getElementById('kpiVol').textContent = targetVol + '+ / нед';
-  document.getElementById('kpiVolSub').textContent = 'сейчас ' + curVol + ' → рост ×' + goal;
-  document.getElementById('kpiReach').textContent = estReach.toLocaleString('ru-RU') + '+';
-  document.getElementById('kpiLeads').textContent = leadsLow + '-' + leadsHigh + ' / мес';
-  document.getElementById('kpiSave').textContent = savedHours + ' ч / нед';
+  document.getElementById('kVol').textContent = targetWeekly + '+ / нед';
+  document.getElementById('kVolSub').textContent = 'сейчас ~' + curWeekly + ' / нед';
+  document.getElementById('kReach').textContent = deadBase ? '×5 - ×10' : '×3 - ×5';
+  document.getElementById('kReachNote').textContent = deadBase ? 'реанимация базы' : 'за 3 месяца';
+  document.getElementById('kSave').textContent = saveHours + ' ч / нед';
 
-  document.getElementById('cPct').textContent = readiness + '%';
-  document.getElementById('cNow').setAttribute('stroke-dasharray', Math.round((readiness / 100) * 276) + ' 276');
-  document.getElementById('cPlan').setAttribute('stroke-dasharray', Math.round((Math.min(96, readiness + 42) / 100) * 195) + ' 195');
+  const cards = [];
 
-  const topY = Math.max(10, Math.round(45 - goal * 6));
-  document.getElementById('svgPlanCurve').setAttribute('d', 'M15,82 C85,72 155,46 265,' + topY);
+  // 1. Фундамент
+  cards.push({
+    title: '1. Фундамент · Смыслы и Ресёрч',
+    tag: deadBase ? 'Критично: база спит' : 'Единый стандарт',
+    alert: deadBase,
+    text: deadBase
+      ? 'При базе ~' + base.toLocaleString('ru-RU') + ' и охватах ~' + reach.toLocaleString('ru-RU') + ' контент не попадает в нерв аудитории. Ресёрч 250+ постов конкурентов + пересборка смыслов под ваши ' + (socials.join(', ') || 'площадки') + ' разбудят охваты.'
+      : 'Собираем единый паспорт проекта, голос бренда и ресёрч рынка, чтобы все ' + (socials.join(', ') || 'соцсети') + ' работали в одном тоне.'
+  });
 
-  const rows = [
-    ['Фундамент', 'Ресёрч 250+ постов и голос для ' + (socials.slice(0,3).join(', ') || 'ваших площадок'), 'Единый стандарт'],
-    ['Контент-цех', 'Ленивые рилс + 10 каруселей за час с кодовыми словами', targetVol + '+ ед / нед'],
-    ['Лидоруб', 'Интерактивный квиз / калькулятор под чек ' + check.toLocaleString('ru-RU') + ' ₽', 'Захват трафика'],
-    ['Мини-продукт', 'Трипваер (490-3 990 ₽) + догрев в боте за 15 мин', 'Окупаемость сразу'],
-    ['Аналитика', 'Сквозная Яндекс.Метрика по каждому клику и воронке', 'Контроль ROI']
-  ];
-  document.getElementById('planBody').innerHTML = rows.map(r =>
-    '<tr><td><strong>' + r[0] + '</strong></td><td>' + r[1] + '</td><td class="ok">' + r[2] + '</td></tr>'
+  // 2. Цех Контента + Монтажная + Мультики
+  cards.push({
+    title: '2. Цех Контента · Монтажная и Мультики',
+    tag: testReels === 'no' ? 'Запуск пробников' : 'Масштаб до ' + targetWeekly + '+/нед',
+    alert: testReels === 'no',
+    text: (testReels === 'no' ? 'Внедряем пробные ролики-связки (до 100 шт за 30 мин), ' : 'Масштабируем ваши тесты через ') +
+      'Монтажную, мультики/анимацию, ' + (carousels < 3 ? 'поток 10 каруселей за час' : 'ускорение каруселей') + ' и автосборку постов в Telegram.'
+  });
+
+  // 3. Цех Лидорубов
+  cards.push({
+    title: '3. Цех Лидорубов · Лид-магниты',
+    tag: magnets === 'interactive' ? 'Усиление конверсии' : 'Замена статики на интерактив',
+    alert: magnets !== 'interactive',
+    text: magnets === 'interactive'
+      ? 'К вашим интерактивным магнитам подключаем кодовые слова из рилс и каруселей + сквозную Метрику.'
+      : (magnets === 'pdf' ? 'Статичный PDF сейчас читают 10-15%. ' : 'Лид-магнитов нет — трафик утекает мимо. ') + 'Ставим динамичный квиз / калькулятор под чек ' + check.toLocaleString('ru-RU') + ' ₽: конверсия в заявку выше в 2-3 раза.'
+  });
+
+  // 4. Цех Окупаемости (мини-продукты)
+  cards.push({
+    title: '4. Цех Окупаемости · Мини-продукты до 5 000 ₽',
+    tag: mini === 'no' ? 'Точка потери денег' : 'Окупаемость на входе',
+    alert: mini === 'no' || payback === 'minus',
+    text: mini === 'no'
+      ? 'Без трипваера до 5 000 ₽ холодный трафик не окупается до флагмана (' + check.toLocaleString('ru-RU') + ' ₽). Собираем мини-продукт за 2 дня + автодогрев в боте.'
+      : 'Встраиваем догрев через 15 минут при неоплате и доводим покупателей мини-продукта до флагмана.'
+  });
+
+  // 5. Цех Аналитики
+  cards.push({
+    title: '5. Цех Аналитики · Дашборд и Метрика',
+    tag: payback === 'minus' ? 'Нужен контроль ROI' : 'Масштабирование',
+    alert: payback === 'minus',
+    text: 'Подключаем единый дашборд: видно, какой рилс, карусель, пост или лид-магнит реально окупил трафик и принёс оплаты.'
+  });
+
+  document.getElementById('cehList').innerHTML = cards.map(c =>
+    '<div class="ceh-card ' + (c.alert ? 'alert' : '') + '">' +
+      '<div class="ceh-top"><b>' + c.title + '</b><span class="ceh-tag">' + c.tag + '</span></div>' +
+      '<p>' + c.text + '</p>' +
+    '</div>'
   ).join('');
 
-  return { socials, curVol, targetVol, goal, check, subs, estReach, leadsLow, leadsHigh, pains };
+  return { socials, tgPosts, reelsDay, carousels, testReels, base, reach, check, magnets, mini, payback, curWeekly, targetWeekly };
 }
 
 document.getElementById('sendRomaBtn').addEventListener('click', () => {
@@ -287,19 +352,20 @@ document.getElementById('sendRomaBtn').addEventListener('click', () => {
   const links = document.getElementById('uLinks').value.trim() || 'приложу в чате';
   const note = document.getElementById('uNote').value.trim() || '-';
   const msg = [
-    'Привет! Хочу на стратегическую сессию по Контент-заводу (расчёт с эфира):',
-    'Площадки: ' + (d.socials.join(', ') || '-'),
-    'Сейчас: ' + d.curVol + ' ед/нед → План: ' + d.targetVol + '+ ед/нед (цель ×' + d.goal + ')',
-    'База: ~' + d.subs.toLocaleString('ru-RU') + ' | Чек флагмана: ' + d.check.toLocaleString('ru-RU') + ' ₽',
-    'Боли: ' + (d.pains.join(', ') || '-'),
+    'Привет! Расчёт с эфира на стратегическую сессию:',
+    'Соцсети: ' + (d.socials.join(', ') || '-'),
+    'Сейчас: TG ' + d.tgPosts + '/нед, Reels ' + d.reelsDay + '/день, Карусели ' + d.carousels + '/нед (пробные: ' + d.testReels + ')',
+    'База: ~' + d.base.toLocaleString('ru-RU') + ' | Живой охват: ~' + d.reach.toLocaleString('ru-RU'),
+    'Чек флагмана: ' + d.check.toLocaleString('ru-RU') + ' ₽ | Магниты: ' + d.magnets + ' | Мини-продукт: ' + d.mini + ' | Окупаемость: ' + d.payback,
+    'План с заводом: ' + d.targetWeekly + '+ ед/нед',
     'Ссылки на соцсети и лендинги: ' + links,
     'Комментарий: ' + note
   ].join('\n');
   try { navigator.clipboard.writeText(msg); } catch (_) {}
+  const tgUrl = 'https://t.me/ramsmirnov?text=' + encodeURIComponent(msg);
   const box = document.getElementById('sendMsg');
   box.style.display = 'block';
-  const tgUrl = 'https://t.me/ramsmirnov?text=' + encodeURIComponent(msg);
-  box.innerHTML = '✓ Данные скопированы в буфер! <a href="' + tgUrl + '" target="_blank" style="color:#fff;text-decoration:underline;font-weight:700">Открыть чат с @ramsmirnov в Telegram →</a>';
+  box.innerHTML = '✓ Расчёт скопирован! <a href="' + tgUrl + '" target="_blank" style="color:#fff;text-decoration:underline;font-weight:700">Открыть чат с @ramsmirnov в Telegram →</a>';
   window.open(tgUrl, '_blank');
 });
 
