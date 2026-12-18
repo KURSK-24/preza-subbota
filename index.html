@@ -482,17 +482,82 @@ h3{font-size:18px;font-weight:600;line-height:1.15;margin-bottom:6px}
       </template>
     </section>
 
-    <!-- 18: Внутрянка 4 — Дашборды -->
-    <section class="slide" data-title="Внутрянка 4: Дашборды">
-      <div class="eb">Внутрянка №4 · Аналитика</div>
-      <h2>Дашборд продюсера: <span class="grd">все цифры на одном экране</span></h2>
-      <div class="grid-2" style="margin-bottom:12px">
-        <div class="slot" style="min-height:190px"><span>[ Скрин 1: Актуальный дашборд / таблица отчётности ]</span><small>Вставим твой реальный скрин вместо старого</small></div>
-        <div class="slot" style="min-height:190px"><span>[ Скрин 2: Сквозная воронка / Метрика / BotHelp ]</span><small>Переходы, доходимость до тарифов, оплаты</small></div>
+    <!-- 18: Внутрянка 4 — Живой Дашборд -->
+    <section class="slide" data-title="Внутрянка 4: Дашборд">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+        <div>
+          <div class="eb" style="margin-bottom:6px">Внутрянка №4 · Real-time сервер</div>
+          <h2 style="margin:0">Дашборд маркетолога: <span class="grd">все цифры на одном экране</span></h2>
+        </div>
+        <span class="badge green" style="margin:0">● Live-мониторинг (прототип кабинета)</span>
       </div>
-      <div class="card hl" style="padding:11px 16px"><span class="muted">Как Ferrari после отчётов Маричевой: заходите каждый день в свой кабинет и видите охваты, кодовые слова, переходы и выручку на одном экране</span></div>
+
+      <!-- KPI Strip -->
+      <div class="strip" style="margin:8px 0 12px">
+        <div><b style="font-size:26px">486,6K</b><span>Охваты Reels (30 дн.)</span></div>
+        <div><b style="font-size:26px">+38%</b><span>Охваты Telegram</span></div>
+        <div class="hl"><b style="font-size:26px">1 840</b><span>Кодовых слов в директ</span></div>
+        <div class="hl"><b style="font-size:26px">82,8%</b><span>Доходимость до разбора</span></div>
+        <div><b style="font-size:26px">37,4%</b><span>Переход к тарифам</span></div>
+      </div>
+
+      <!-- Charts + Table -->
+      <div style="display:grid;grid-template-columns:1.35fr .85fr;gap:12px;align-items:stretch">
+        <!-- Left: Area/Bar SVG Chart + Table -->
+        <div class="card" style="padding:12px 14px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong style="font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--or2)">Динамика охватов Reels → Кодовые слова (14 дней)</strong>
+            <span class="muted" style="font-size:11.5px">Обновляется на сервере</span>
+          </div>
+          <svg viewBox="0 0 520 115" style="width:100%;height:105px;display:block">
+            <defs>
+              <linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#C98A3A" stop-opacity=".45"/>
+                <stop offset="100%" stop-color="#C98A3A" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <line x1="0" y1="25" x2="520" y2="25" stroke="#2F2B28" stroke-dasharray="3 3"/>
+            <line x1="0" y1="60" x2="520" y2="60" stroke="#2F2B28" stroke-dasharray="3 3"/>
+            <line x1="0" y1="95" x2="520" y2="95" stroke="#2F2B28"/>
+            <path d="M10,88 L50,76 L90,80 L130,62 L170,66 L210,45 L250,52 L290,34 L330,38 L370,22 L410,28 L450,15 L490,12 L510,12 L510,95 L10,95 Z" fill="url(#gArea)"/>
+            <polyline fill="none" stroke="#F2D6A2" stroke-width="2.5" points="10,88 50,76 90,80 130,62 170,66 210,45 250,52 290,34 330,38 370,22 410,28 450,15 490,12 510,12"/>
+            <polyline fill="none" stroke="#34D399" stroke-width="2" stroke-dasharray="4 3" points="10,92 50,88 90,87 130,80 170,82 210,70 250,72 290,60 330,62 370,50 410,53 450,42 490,38 510,38"/>
+            <circle cx="370" cy="22" r="3.5" fill="#E8604F"/><circle cx="490" cy="12" r="4" fill="#F2D6A2"/>
+          </svg>
+          <table style="width:100%;border-collapse:collapse;font-size:12px">
+            <thead><tr style="color:var(--dmuted);border-bottom:1px solid var(--dline);text-align:left"><th style="padding:4px 0">Канал / Воронка</th><th>Охват</th><th>Слова / Клики</th><th>В боте</th><th>CR</th></tr></thead>
+            <tbody>
+              <tr style="border-bottom:1px solid #26221F"><td style="padding:5px 0">Reels (кодовое слово)</td><td>323 000</td><td>860</td><td>690</td><td style="color:var(--ok);font-weight:700">12,4%</td></tr>
+              <tr style="border-bottom:1px solid #26221F"><td style="padding:5px 0">Telegram-канал (прогрев)</td><td>14 200</td><td>1 140</td><td>890</td><td style="color:var(--ok);font-weight:700">8,1%</td></tr>
+              <tr><td style="padding:5px 0">SEO + GEO статьи</td><td>9 800</td><td>490</td><td>340</td><td style="color:var(--or2);font-weight:700">5,0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Right: Donut Chart -->
+        <div class="card" style="padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between">
+          <strong style="font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--or2)">Источники новых лидов</strong>
+          <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin:8px 0">
+            <svg viewBox="0 0 120 120" style="width:112px;height:112px;flex:0 0 auto;transform:rotate(-90deg)">
+              <circle cx="60" cy="60" r="44" fill="none" stroke="#2F2B28" stroke-width="16"/>
+              <circle cx="60" cy="60" r="44" fill="none" stroke="#C98A3A" stroke-width="16" stroke-dasharray="149 276" stroke-dashoffset="0"/>
+              <circle cx="60" cy="60" r="44" fill="none" stroke="#34D399" stroke-width="16" stroke-dasharray="66 276" stroke-dashoffset="-149"/>
+              <circle cx="60" cy="60" r="44" fill="none" stroke="#E8604F" stroke-width="16" stroke-dasharray="39 276" stroke-dashoffset="-215"/>
+              <circle cx="60" cy="60" r="44" fill="none" stroke="#F2D6A2" stroke-width="16" stroke-dasharray="22 276" stroke-dashoffset="-254"/>
+            </svg>
+            <div style="font-size:12.5px;line-height:1.7">
+              <div><span style="color:#C98A3A">●</span> Reels / Shorts — <b>54%</b></div>
+              <div><span style="color:#34D399">●</span> Telegram — <b>24%</b></div>
+              <div><span style="color:#E8604F">●</span> SEO + GEO — <b>14%</b></div>
+              <div><span style="color:#F2D6A2">●</span> РСЯ / База — <b>8%</b></div>
+            </div>
+          </div>
+          <div class="muted" style="font-size:12px;border-top:1px solid var(--dline);padding-top:8px">Продюсер видит весь маркетинговый отчёт в реальном времени (как после отчётов Маричевой)</div>
+        </div>
+      </div>
+
       <template class="sp-tpl">
-        <p>И отдельная тема, на которую продюсеры смотрят как на Ferrari после отчётов Маричевой - единый дашборд. Чтобы каждый день на одном экране были видны охваты, переходы в бота, доходимость и продажи, а не пять разрозненных таблиц.</p>
+        <p>И отдельная тема, на которую продюсеры смотрят как на Ferrari после отчётов Маричевой - единый дашборд в реальном времени на вашем сервере. Не абстрактные «охваты», а полный маркетинговый отчёт на одном экране: охваты рилс, охваты в Телеграме, кодовые слова, переходы в новые воронки, доходимость и источники лидов в графиках и диаграммах.</p>
       </template>
     </section>
 
