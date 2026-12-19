@@ -212,6 +212,8 @@ h3{font-size:17.5px;font-weight:600;line-height:1.15;margin-bottom:5px}
   position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:contain;
   border-radius:8px;cursor:zoom-in;box-shadow:0 8px 28px rgba(0,0,0,.55);transition:opacity .18s ease;
 }
+.viewer-video{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:contain;background:#0D0B0A;border-radius:8px}
+.viewer-card:has(.viewer-video) .v-arrow{top:42%}
 .v-arrow{
   position:absolute;top:50%;transform:translateY(-50%);z-index:4;
   width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.22);
@@ -356,6 +358,8 @@ details[open] > .cekh-sum .cekh-plus{transform:rotate(45deg);background:var(--or
 }
 .lb-close:hover{background:var(--warn);border-color:var(--warn)}
 .lightbox img{max-width:94vw;max-height:84vh;object-fit:contain;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.8)}
+.lightbox video{max-width:94vw;max-height:84vh;object-fit:contain;border-radius:12px}
+[hidden]{display:none!important}
 .lb-cap{margin-top:12px;font-size:14.5px;color:#E9E3DC;font-weight:600;text-align:center;max-width:80ch}
 
 .cat-modal{
@@ -625,14 +629,14 @@ details[open] > .cekh-sum .cekh-plus{transform:rotate(45deg);background:var(--or
         <div class="skill-right">
           <div class="viewer-card">
             <div class="viewer-top">
-              <div class="v-tabs"><button type="button" class="v-tab active" data-src="img/avatar-01.jpg" data-cap="Кадр 0:02 - Цифровой двойник со студийным звуком + перекрытие нижней половины динамичным видео">1. Двойник + B-roll</button><button type="button" class="v-tab" data-src="img/avatar-02.jpg" data-cap="Кадр 0:15 - Смена плана удерживает досматриваемость ролика до конца">2. Визуальный перебив</button><button type="button" class="v-tab" data-src="img/avatar-03.jpg" data-cap="Кадр 0:45 - Голос двойника продолжается поверх реальных архивных кадров эксперта + субтитры">3. Переход в архив</button></div>
+              <div class="v-tabs"><button type="button" class="v-tab active" data-src="media/avatar-example-01.mp4" data-poster="img/avatar-video-01.jpg" data-cap="Пример 1 · 10 секунд · Нажмите ▶ для просмотра со звуком">1. Аватар · 10 сек</button><button type="button" class="v-tab" data-src="media/avatar-example-02.mp4" data-poster="img/avatar-video-02.jpg" data-cap="Пример 2 · 35 секунд · Нажмите ▶ для просмотра со звуком">2. Аватар · 35 сек</button></div>
               <button type="button" class="zoom-btn" title="Открыть во весь экран">⛶ Крупно</button>
             </div>
             <div class="viewer-stage">
               <button type="button" class="v-arrow prev" title="Предыдущий пример">‹</button><button type="button" class="v-arrow next" title="Следующий пример">›</button>
-              <img class="viewer-img" src="img/avatar-01.jpg" alt="Кадр 0:02 - Цифровой двойник со студийным звуком + перекрытие нижней половины динамичным видео">
+              <video class="viewer-video" src="media/avatar-example-01.mp4" poster="img/avatar-video-01.jpg" controls playsinline preload="metadata" aria-label="Пример видео с нейроаватаром"></video>
             </div>
-            <div class="viewer-cap">Кадр 0:02 - Цифровой двойник со студийным звуком + перекрытие нижней половины динамичным видео</div>
+            <div class="viewer-cap">Пример 1 · 10 секунд · Нажмите ▶ для просмотра со звуком</div>
           </div>
         </div>
       </div>
@@ -2168,7 +2172,7 @@ details[open] > .cekh-sum .cekh-plus{transform:rotate(45deg);background:var(--or
           <span class="cekh-plus">+</span>
         </div>
       </summary>
-      <div class="cekh-body"><div class="cat-vis-row"><figure class="cat-vis-item" onclick="openLightbox('img/lazy-rak-323k.jpg','Ленивые Reels (323К)')"><img src="img/lazy-rak-323k.jpg" alt="Ленивые Reels (323К)" loading="lazy"><figcaption>Ленивые Reels (323К) <span>⛶</span></figcaption></figure><figure class="cat-vis-item" onclick="openLightbox('img/car-skorpion.jpg','Карусели бренда')"><img src="img/car-skorpion.jpg" alt="Карусели бренда" loading="lazy"><figcaption>Карусели бренда <span>⛶</span></figcaption></figure><figure class="cat-vis-item" onclick="openLightbox('img/mult-01.jpg','2D-мультики')"><img src="img/mult-01.jpg" alt="2D-мультики" loading="lazy"><figcaption>2D-мультики <span>⛶</span></figcaption></figure><figure class="cat-vis-item" onclick="openLightbox('img/avatar-01.jpg','Нейроаватар + B-roll')"><img src="img/avatar-01.jpg" alt="Нейроаватар + B-roll" loading="lazy"><figcaption>Нейроаватар + B-roll <span>⛶</span></figcaption></figure></div>
+      <div class="cekh-body"><div class="cat-vis-row"><figure class="cat-vis-item" onclick="openLightbox('img/lazy-rak-323k.jpg','Ленивые Reels (323К)')"><img src="img/lazy-rak-323k.jpg" alt="Ленивые Reels (323К)" loading="lazy"><figcaption>Ленивые Reels (323К) <span>⛶</span></figcaption></figure><figure class="cat-vis-item" onclick="openLightbox('img/car-skorpion.jpg','Карусели бренда')"><img src="img/car-skorpion.jpg" alt="Карусели бренда" loading="lazy"><figcaption>Карусели бренда <span>⛶</span></figcaption></figure><figure class="cat-vis-item" onclick="openLightbox('img/mult-01.jpg','2D-мультики')"><img src="img/mult-01.jpg" alt="2D-мультики" loading="lazy"><figcaption>2D-мультики <span>⛶</span></figcaption></figure><figure class="cat-vis-item" onclick="openLightbox('media/avatar-example-01.mp4','Нейроаватар + B-roll')"><img src="img/avatar-video-01.jpg" alt="Нейроаватар + B-roll" loading="lazy"><figcaption>Нейроаватар + B-roll <span>⛶</span></figcaption></figure></div>
         <div class="sec-group">
           <div class="sec-head">
             <h4>Тексты и посты</h4>
@@ -6149,6 +6153,7 @@ details[open] > .cekh-sum .cekh-plus{transform:rotate(45deg);background:var(--or
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
   <button type="button" class="lb-close" onclick="closeLightbox()">✕ Закрыть (Esc)</button>
   <img id="lbImg" src="" alt="" onclick="event.stopPropagation()">
+  <video id="lbVideo" controls playsinline preload="metadata" hidden onclick="event.stopPropagation()" aria-label="Видео с нейроаватаром крупно"></video>
   <div class="lb-cap" id="lbCap"></div>
 </div>
 
@@ -6232,6 +6237,7 @@ document.addEventListener('load', () => requestAnimationFrame(fitActiveSlide), t
 document.addEventListener('toggle', () => requestAnimationFrame(fitActiveSlide), true);
 
 function go(n) {
+  document.querySelectorAll('video').forEach(video => video.pause());
   idx = Math.max(0, Math.min(slides.length - 1, n));
   slides.forEach((s, i) => s.classList.toggle('active', i === idx));
   dots.forEach((d, i) => d.classList.toggle('active', i === idx));
@@ -6264,18 +6270,30 @@ modeBtn.addEventListener('click', () => {
 const lb = document.getElementById('lightbox');
 const lbImg = document.getElementById('lbImg');
 const lbCap = document.getElementById('lbCap');
+const lbVideo = document.getElementById('lbVideo');
 
 function openLightbox(src, cap) {
-  lbImg.src = src;
+  document.querySelectorAll('video').forEach(video => video.pause());
+  const isVideo = /\.mp4(?:\?|$)/i.test(src);
+  lbImg.hidden = isVideo;
+  lbVideo.hidden = !isVideo;
+  if (isVideo) {
+    const source = document.querySelector('.slide.active .viewer-video');
+    lbVideo.src = src;
+    lbVideo.poster = source ? source.poster : 'img/avatar-video-01.jpg';
+    lbVideo.currentTime = source && source.getAttribute('src') === src ? source.currentTime : 0;
+  } else lbImg.src = src;
   lbCap.textContent = cap || '';
   lb.classList.add('open');
 }
 function closeLightbox() {
+  lbVideo.pause();
   lb.classList.remove('open');
 }
 
 document.querySelectorAll('.viewer-card').forEach(card => {
-  const img = card.querySelector('.viewer-img');
+  const img = card.querySelector('.viewer-img, .viewer-video');
+  const isVideo = img && img.tagName === 'VIDEO';
   const capEl = card.querySelector('.viewer-cap');
   const tabs = Array.from(card.querySelectorAll('.v-tab'));
   const zoomBtn = card.querySelector('.zoom-btn');
@@ -6287,6 +6305,10 @@ document.querySelectorAll('.viewer-card').forEach(card => {
     if (!tabs.length) return;
     cur = (i + tabs.length) % tabs.length;
     tabs.forEach((t, k) => t.classList.toggle('active', k === cur));
+    if (isVideo) {
+      img.pause();
+      img.poster = tabs[cur].dataset.poster || '';
+    }
     img.src = tabs[cur].dataset.src;
     if (capEl) capEl.textContent = tabs[cur].dataset.cap || '';
     fitActiveSlide();
@@ -6295,7 +6317,7 @@ document.querySelectorAll('.viewer-card').forEach(card => {
   tabs.forEach((t, i) => t.addEventListener('click', () => setMedia(i)));
   if (prevA) prevA.addEventListener('click', e => { e.stopPropagation(); setMedia(cur - 1); });
   if (nextA) nextA.addEventListener('click', e => { e.stopPropagation(); setMedia(cur + 1); });
-  if (img) img.addEventListener('click', () => openLightbox(img.getAttribute('src'), capEl ? capEl.textContent : ''));
+  if (img && !isVideo) img.addEventListener('click', () => openLightbox(img.getAttribute('src'), capEl ? capEl.textContent : ''));
   if (zoomBtn && img) zoomBtn.addEventListener('click', () => openLightbox(img.getAttribute('src'), capEl ? capEl.textContent : ''));
 });
 
@@ -6311,6 +6333,7 @@ function toggleModalCatalog(openState) {
 }
 
 document.addEventListener('keydown', e => {
+  if (e.target.closest('video, input, textarea, select, [contenteditable="true"]')) return;
   if (lb.classList.contains('open')) {
     if (e.key === 'Escape') closeLightbox();
     return;
