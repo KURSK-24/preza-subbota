@@ -72,16 +72,16 @@ body::before{
   position:fixed;top:50px;bottom:48px;left:0;right:0;z-index:10;
   display:grid;grid-template-columns:1fr 310px;
 }
-body.ethir-mode .workspace{grid-template-columns:1fr}
+body.ethir-mode .workspace{grid-template-columns:1fr;grid-template-rows:1fr}
 body.ethir-mode .speaker-pane{display:none}
 @media(max-width:1080px){
   .sec-jumps{display:none}
-  .workspace{grid-template-columns:1fr;grid-template-rows:1fr auto}
+  .workspace{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 26vh}
   .speaker-pane{border-left:0!important;border-top:1px solid var(--dline);max-height:26vh}
 }
 
-.stage{overflow-y:auto;overflow-x:hidden;padding:12px clamp(16px,2.5vw,36px);display:flex;justify-content:center;align-items:center;position:relative}
-.slide{display:none;width:100%;max-width:1240px;margin:auto}
+.stage{min-height:0;overflow-y:auto;overflow-x:hidden;padding:12px clamp(16px,2.5vw,36px);display:flex;justify-content:center;align-items:center;position:relative}
+.slide{display:none;width:100%;max-width:1240px;margin:auto;flex-shrink:0}
 body.ethir-mode .slide{max-width:1340px}
 .slide.active{display:block;animation:slideFade .16s ease-out}
 @keyframes slideFade{from{opacity:.4}to{opacity:1}}
@@ -143,7 +143,7 @@ h3{font-size:17.5px;font-weight:600;line-height:1.15;margin-bottom:5px}
 
 /* ========= SKILL SLIDE LAYOUT (BIG UNCROPPED VISUALS!) ========= */
 .skill-grid{
-  display:grid;grid-template-columns:42% 58%;gap:18px;align-items:stretch;
+  display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);gap:18px;align-items:stretch;
 }
 @media(max-width:900px){.skill-grid{grid-template-columns:1fr}}
 .skill-left{display:flex;flex-direction:column;justify-content:center;gap:8px;padding-right:4px}
@@ -205,11 +205,11 @@ h3{font-size:17.5px;font-weight:600;line-height:1.15;margin-bottom:5px}
 .zoom-btn:hover{border-color:var(--or2);background:var(--or);color:#141211}
 
 .viewer-stage{
-  position:relative;flex:1;height:clamp(310px,calc(100vh - 210px),530px);background:#0D0B0A;
+  position:relative;flex:1;min-height:0;height:clamp(220px,calc(100dvh - 245px),490px);background:#0D0B0A;
   display:flex;align-items:center;justify-content:center;padding:10px;overflow:hidden;
 }
 .viewer-img{
-  max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;
+  position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:contain;
   border-radius:8px;cursor:zoom-in;box-shadow:0 8px 28px rgba(0,0,0,.55);transition:opacity .18s ease;
 }
 .v-arrow{
@@ -238,7 +238,7 @@ h3{font-size:17.5px;font-weight:600;line-height:1.15;margin-bottom:5px}
 .c-kpi.hl b{color:var(--or2)}
 .c-kpi.ok b{color:var(--ok)}
 .c-kpi span{display:block;font-size:12.5px;color:var(--dmuted);margin-top:4px;line-height:1.35}
-.case-stage{height:clamp(330px,calc(100vh - 205px),550px)}
+.case-stage{height:clamp(220px,calc(100dvh - 245px),490px)}
 .case-stage .viewer-img{max-height:100%}
 
 /* ========= RISKS GRID ========= */
@@ -6203,6 +6203,34 @@ jumpBtns.forEach(jb => {
   });
 });
 
+// Keep the complete slide inside the desktop stage, including speaker mode.
+function fitActiveSlide() {
+  const slide = document.querySelector('.slide.active');
+  const stage = document.getElementById('stage');
+  if (!slide || !stage) return;
+  slide.style.zoom = '';
+  slide.style.width = '';
+  if (window.innerWidth <= 900) return;
+  const padding = getComputedStyle(stage);
+  const width = stage.clientWidth - parseFloat(padding.paddingLeft) - parseFloat(padding.paddingRight);
+  const height = stage.clientHeight - parseFloat(padding.paddingTop) - parseFloat(padding.paddingBottom);
+  slide.style.width = Math.min(width, document.body.classList.contains('ethir-mode') ? 1340 : 1240) + 'px';
+  const scale = Math.min(1, width / Math.max(slide.offsetWidth, slide.scrollWidth), height / Math.max(slide.offsetHeight, slide.scrollHeight));
+  slide.style.zoom = String(scale);
+  // Font rounding at fractional zoom can change line wrapping slightly.
+  for (let i = 0; i < 3; i++) {
+    const bounds = slide.getBoundingClientRect();
+    const correction = Math.min(1, width / bounds.width, height / bounds.height);
+    if (correction >= 1) break;
+    slide.style.zoom = String(parseFloat(slide.style.zoom) * correction * .998);
+  }
+  stage.scrollTop = 0;
+}
+new ResizeObserver(() => requestAnimationFrame(fitActiveSlide)).observe(document.getElementById('stage'));
+document.fonts.ready.then(fitActiveSlide);
+document.addEventListener('load', () => requestAnimationFrame(fitActiveSlide), true);
+document.addEventListener('toggle', () => requestAnimationFrame(fitActiveSlide), true);
+
 function go(n) {
   idx = Math.max(0, Math.min(slides.length - 1, n));
   slides.forEach((s, i) => s.classList.toggle('active', i === idx));
@@ -6218,6 +6246,7 @@ function go(n) {
   const stg = document.getElementById('stage');
   if (stg) stg.scrollTop = 0;
   if (typeof syncZavodLoop === 'function') syncZavodLoop(slides[idx].id === 'slideZavod');
+  fitActiveSlide();
 }
 
 prevBtn.addEventListener('click', () => go(idx - 1));
@@ -6228,6 +6257,7 @@ modeBtn.addEventListener('click', () => {
   const ethir = document.body.classList.contains('ethir-mode');
   modeBtn.classList.toggle('clean', ethir);
   modeBtn.textContent = ethir ? 'Текст спикера' : 'Скрыть текст (Эфир)';
+  fitActiveSlide();
 });
 
 // Viewer Carousels & Fullscreen Lightbox
@@ -6259,6 +6289,7 @@ document.querySelectorAll('.viewer-card').forEach(card => {
     tabs.forEach((t, k) => t.classList.toggle('active', k === cur));
     img.src = tabs[cur].dataset.src;
     if (capEl) capEl.textContent = tabs[cur].dataset.cap || '';
+    fitActiveSlide();
   }
 
   tabs.forEach((t, i) => t.addEventListener('click', () => setMedia(i)));
