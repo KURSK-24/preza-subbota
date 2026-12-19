@@ -352,6 +352,9 @@ details[open] > .cekh-sum .cekh-plus{transform:rotate(45deg);background:var(--or
   display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;
 }
 .lightbox.open{display:flex}
+.lightbox.read-detail{justify-content:flex-start;overflow:auto;padding-top:70px}
+.lightbox.read-detail img{max-height:none;max-width:none;width:min(1280px,calc(100vw - 40px));height:auto;flex-shrink:0}
+.lightbox.read-detail .lb-close{position:fixed;z-index:2}
 .lb-close{
   position:absolute;top:16px;right:20px;border:1px solid var(--dline);background:var(--dark2);
   color:#fff;font:700 14px var(--body);padding:8px 15px;border-radius:999px;cursor:pointer;
@@ -1029,8 +1032,8 @@ details[open] > .cekh-sum .cekh-plus{transform:rotate(45deg);background:var(--or
             <code class="cmd-pill">analitika + real-time dashboard</code>
           </div>
           <h2>Автоотчётность <span class="grd">и дашборд продюсера</span></h2>
-          <p class="sk-sub">Сводка всех цифр маркетинга без ручного сведения пяти Excel-таблиц: охваты площадок, кодовые слова, конверсии калькуляторов, заявки, выручка и стоимость клиента по каналам</p>
-          <ul class="sk-points"><li>Продюсер за 30 секунд видит, какой конкретно ролик или пост принёс регистрации и деньги, а какой сработал впустую</li><li>Настройка связки на старте занимает 2-3 часа, дальше дашборд крутится на сервере постоянно</li><li>Честная диагностика узких горлышек: где отваливаются люди - на клике, подписке или тарифах</li></ul>
+          <p class="sk-sub">Связываем выпуск контента с показателями воронки: план и факт, переходы, заявки, расходы и результаты по доступным источникам</p>
+          <ul class="sk-points"><li>У каждого показателя есть период, источник и следующее управленческое действие</li><li>Сценарная модель помогает планировать; фактический отчёт показывает, где план разошёлся с результатом</li><li>Честная диагностика узких горлышек: где отваливаются люди - на клике, подписке или тарифах</li></ul>
           <div class="meta-boxes">
             <div class="m-box">
               <span class="m-lbl">📥 Исходные данные (ресурсы)</span>
@@ -1039,11 +1042,11 @@ details[open] > .cekh-sum .cekh-plus{transform:rotate(45deg);background:var(--or
             <div class="m-row-2">
               <div class="m-box hl">
                 <span class="m-lbl">⏱ Время на выпуск</span>
-                <b class="m-big">0 мин в день (автомат)</b>
+                <b class="m-big">По доступным интеграциям</b>
               </div>
               <div class="m-box ok">
                 <span class="m-lbl">🚀 Мощность в неделю</span>
-                <b class="m-big">Отчёт 24/7 + сводка недели</b>
+                <b class="m-big">Недельный / месячный цикл</b>
               </div>
             </div>
           </div>
@@ -1052,20 +1055,18 @@ details[open] > .cekh-sum .cekh-plus{transform:rotate(45deg);background:var(--or
         <div class="skill-right">
           <div class="viewer-card">
             <div class="viewer-top">
-              <div class="v-tabs"><button type="button" class="v-tab active" data-src="img/rep-marketolog.jpg" data-cap="Единый управленческий отчёт месяца: заявки, клиенты, ROMI, выручка 577 400 ₽ и цена клиента по каналам">1. Отчёт в деньгах</button><button type="button" class="v-tab" data-src="img/rep-smm.jpg" data-cap="Детализация прироста (+548 подписчиков), медианных охватов по форматам и окупаемости">2. Отчёт SMM по форматам</button><button type="button" class="v-tab" data-src="img/rep-otchet30d.jpg" data-cap="486 604 просмотра за месяц и связка контента с переходами в лид-магнит">3. Сводка за 30 дней</button></div>
+              <div class="v-tabs"><button type="button" class="v-tab active" data-src="img/case-beauty-model.png" data-cap="Декомпозиция из рабочей стратегии: сценарии и допущения. Расчётные значения, не факт продаж">1. Рабочая декомпозиция</button><button type="button" class="v-tab" data-src="img/rep-smm.jpg" data-cap="Детализация прироста (+548 подписчиков), медианных охватов по форматам и окупаемости">2. Форма отчёта SMM</button><button type="button" class="v-tab" data-src="img/rep-otchet30d.jpg" data-cap="486 604 просмотра за месяц и связка контента с переходами в лид-магнит">3. Сводка за 30 дней</button></div>
               <button type="button" class="zoom-btn" title="Открыть во весь экран">⛶ Крупно</button>
             </div>
             <div class="viewer-stage">
               <button type="button" class="v-arrow prev" title="Предыдущий пример">‹</button><button type="button" class="v-arrow next" title="Следующий пример">›</button>
-              <img class="viewer-img" src="img/rep-marketolog.jpg" alt="Единый управленческий отчёт месяца: заявки, клиенты, ROMI, выручка 577 400 ₽ и цена клиента по каналам">
+              <img class="viewer-img" src="img/case-beauty-model.png" alt="Декомпозиция из рабочей стратегии: сценарии и допущения. Расчётные значения, не факт продаж">
             </div>
-            <div class="viewer-cap">Единый управленческий отчёт месяца: заявки, клиенты, ROMI, выручка 577 400 ₽ и цена клиента по каналам</div>
+            <div class="viewer-cap">Декомпозиция из рабочей стратегии: сценарии и допущения. Расчётные значения, не факт продаж</div>
           </div>
         </div>
       </div>
-      <template class="sp-tpl">
-        <p>Пятый модуль, от которого у продюсеров обычно загораются глаза - автоотчётность. Вместо того чтобы в конце месяца ждать, пока маркетолог сведёт пять табличек, все цифры по охватам, кодовым словам, доходимости в ботах и цене клиента собираются в наглядный дашборд.</p>
-      </template>
+      <template class="sp-tpl"><p>Продюсеру нужны два инструмента: сценарная модель до запуска и отчёт по факту. Сначала показываем декомпозицию из нашей стратегии, затем форму отчёта SMM и клиентскую сводку. Цифры демонстрационных форм не выдаём за выручку этого проекта. Автоматизация зависит от подключённых источников и корректной разметки.</p></template>
     </section>
 
     <section class="slide" data-title="Авто-ответы в Директ и первичная квалификация" data-group="s2">
@@ -1162,6 +1163,57 @@ details[open] > .cekh-sum .cekh-plus{transform:rotate(45deg);background:var(--or
       </template>
     </section>
 
+<section class="slide" id="strategyEvening" data-title="Подготовка стратегии: от месяцев к вечеру" data-group="s2">
+  <span class="eb">Практика Елены · Подготовка стратегии</span>
+  <h2>Исследование, стратегия и расчёты <span class="grd">за один вечер</span></h2>
+  <p class="lead">По опыту Елены: работа, которая раньше растягивалась на месяцы, теперь собирается в первую связанную версию за вечер</p>
+  <div class="grid-2" style="margin:18px 0">
+    <div class="card"><span class="badge">Раньше</span><div class="m-big" style="font-size:48px">Месяцы</div><p class="muted">Ручной сбор рынка, разрозненные таблицы, согласование и оформление документов по очереди</p></div>
+    <div class="card hl"><span class="badge or">С подготовленной ОС</span><div class="m-big or" style="font-size:48px">Вечер</div><p class="muted">Исходники проекта + готовые методы + инструменты исследования и расчёта + решения маркетолога</p></div>
+  </div>
+  <div class="grid-2">
+    <div class="m-box"><span class="m-lbl">01 · Рынок и аудитория</span><strong>Проверенные источники, сегменты, конкуренты и точки роста</strong></div>
+    <div class="m-box"><span class="m-lbl">02 · Стратегия и воронка</span><strong>Продукты, маршрут клиента и роль каждого формата контента</strong></div>
+    <div class="m-box"><span class="m-lbl">03 · Рабочая модель</span><strong>Декомпозиция, сценарии, расходы и допущения расчёта</strong></div>
+    <div class="m-box"><span class="m-lbl">04 · Передача команде</span><strong>Приоритеты, план запуска и формы контроля результата</strong></div>
+  </div>
+  <p class="muted" style="margin:14px 0 0">Вечер - подготовка первой версии при доступных исходниках. Проверка, согласование, внедрение и замер результата - следующие этапы</p>
+  <template class="sp-tpl"><p>Здесь мой личный опыт: раньше подобная работа занимала месяцы. Теперь за вечер собираем связанную первую версию исследования, стратегии и расчётов. Следом покажем два реальных примера. Это не обещание внедрить весь маркетинг за вечер: решения проверяем и согласуем с командой.</p></template>
+</section>
+<section class="slide" id="caseBeautyStrategy" data-title="Стратегия бьюти-проекта" data-group="s2">
+    <div class="skill-grid">
+      <div class="skill-left">
+        <span class="eb">Анонимный кейс · Стратегия и экономика</span>
+        <h2>Стратегия бьюти-проекта</h2><p class="sk-sub">Из запроса на продвижение собрали маршрут клиента, продуктовую логику и расчётную модель запуска</p>
+        <ul class="sk-points"><li><strong>Аудитория:</strong> разделили профессиональное обучение и продукты для конечного покупателя</li><li><strong>Воронка:</strong> связали контент, тест, бот, первую покупку и повторные предложения</li><li><strong>Экономика:</strong> просчитали несколько сценариев и показали допущения на каждом шаге</li><li><strong>Передача:</strong> подготовили декомпозицию, план внедрения и формы контроля</li></ul>
+        <div class="m-box hl"><span class="m-lbl">Результат работы</span><strong>У продюсера на руках связанная система решений: что выпускаем, куда ведём человека, что считаем и что проверяем</strong></div>
+        <p class="muted" style="margin:4px 0 0">Анонимные фрагменты рабочей стратегии. Имена, лица, ссылки и названия продуктов скрыты</p>
+      </div>
+      <div class="skill-right"><div class="viewer-card">
+        <div class="viewer-top"><div class="v-tabs"><button type="button" class="v-tab active" data-src="img/case-beauty-system.png" data-cap="Фрагмент рабочей стратегии: производство, вход в базу и повторные покупки">1. Стратегия и воронка</button><button type="button" class="v-tab" data-src="img/case-beauty-model.png" data-cap="Рабочая сценарная модель из стратегии. Прогнозные значения, не фактические продажи">2. Декомпозиция</button></div><button type="button" class="zoom-btn" title="Открыть фрагмент крупно">⛶ Крупно</button></div>
+        <div class="viewer-stage"><button type="button" class="v-arrow prev" title="Предыдущий фрагмент">‹</button><button type="button" class="v-arrow next" title="Следующий фрагмент">›</button><img class="viewer-img" src="img/case-beauty-system.png" alt="Фрагмент рабочей стратегии: производство, вход в базу и повторные покупки"></div>
+        <div class="viewer-cap">Фрагмент рабочей стратегии: производство, вход в базу и повторные покупки</div>
+      </div></div>
+    </div>
+    <template class="sp-tpl"><p>У продюсера на руках связанная система решений: что выпускаем, куда ведём человека, что считаем и что проверяем</p><p>Открываем фрагмент крупно. Показываем выполненную стратегическую работу. Расчётные сценарии не называем результатами внедрения или фактической выручкой.</p></template>
+  </section>
+<section class="slide" id="caseYogaStrategy" data-title="Стратегия онлайн-школы йоги" data-group="s2">
+    <div class="skill-grid">
+      <div class="skill-left">
+        <span class="eb">Анонимный кейс · Работа с действующей командой</span>
+        <h2>Стратегия онлайн-школы йоги</h2><p class="sk-sub">У школы уже есть контент, нейроаватары и воронки. Стратегия показывает, какие процессы усилить и как встроить систему в работу команды</p>
+        <ul class="sk-points"><li><strong>Исследование:</strong> сопоставили площадки, контент, продукты и путь клиента</li><li><strong>Маршрут:</strong> предложили персональный вход через диагностику рядом с действующими интенсивами</li><li><strong>Производство:</strong> разложили задачи по сценариям, сборке, дистрибуции и аналитике</li><li><strong>Управление:</strong> определили ежедневный, недельный и месячный цикл работы</li></ul>
+        <div class="m-box hl"><span class="m-lbl">Результат работы</span><strong>Продюсер получает карту интеграции: какие участки закрывает ОС, что остаётся у команды и где требуется решение эксперта</strong></div>
+        <p class="muted" style="margin:4px 0 0">Анонимные фрагменты рабочей стратегии. Имена, лица, ссылки и названия продуктов скрыты</p>
+      </div>
+      <div class="skill-right"><div class="viewer-card">
+        <div class="viewer-top"><div class="v-tabs"><button type="button" class="v-tab active" data-src="img/case-yoga-route.png" data-cap="Фрагмент стратегии: действующая воронка и предложенный дополнительный маршрут">1. Маршрут клиента</button><button type="button" class="v-tab" data-src="img/case-yoga-team.png" data-cap="Фрагмент стратегии: задачи команды, автоматизация и ритм контроля">2. Процессы команды</button></div><button type="button" class="zoom-btn" title="Открыть фрагмент крупно">⛶ Крупно</button></div>
+        <div class="viewer-stage"><button type="button" class="v-arrow prev" title="Предыдущий фрагмент">‹</button><button type="button" class="v-arrow next" title="Следующий фрагмент">›</button><img class="viewer-img" src="img/case-yoga-route.png" alt="Фрагмент стратегии: действующая воронка и предложенный дополнительный маршрут"></div>
+        <div class="viewer-cap">Фрагмент стратегии: действующая воронка и предложенный дополнительный маршрут</div>
+      </div></div>
+    </div>
+    <template class="sp-tpl"><p>Продюсер получает карту интеграции: какие участки закрывает ОС, что остаётся у команды и где требуется решение эксперта</p><p>Открываем фрагмент крупно. Показываем выполненную стратегическую работу. Расчётные сценарии не называем результатами внедрения или фактической выручкой.</p></template>
+  </section>
     <section class="slide" data-title="Самописные боты в Telegram без конструкторов" data-group="s2">
       <div class="skill-grid">
         <div class="skill-left">
@@ -1367,7 +1419,7 @@ details[open] > .cekh-sum .cekh-plus{transform:rotate(45deg);background:var(--or
           </div>
           <h2>Воронка на высокий чек: <span class="grd">Дашборд-диагностика до созвона</span></h2>
           <p class="sk-sub">Интерактивный калькулятор точки А / точки Б и персональная стратегия по открытым ссылкам клиента: прогревает ЛПР или VIP-ученика на высокий чек ещё до личной встречи</p>
-          <ul class="sk-points"><li>Клиент сам двигает ползунки своих текущих объёмов и видит на графике прирост охватов, заявок и выручки</li><li>Скачивает PDF-расчёт и приходит на стратсессию уже прогретым и понимающим ценность системы</li><li>Подходит для продажи наставничества, консалтинга, франшиз, агентских услуг и VIP-тарифов школ</li></ul>
+          <ul class="sk-points"><li>Клиент вводит исходные показатели и рассматривает сценарий по заложенным коэффициентам</li><li>Расчёт помогает обсудить гипотезу. Фактическую аналитику и точную финмодель собираем отдельно</li><li>Подходит для продажи наставничества, консалтинга, франшиз, агентских услуг и VIP-тарифов школ</li></ul>
           <div class="meta-boxes">
             <div class="m-box">
               <span class="m-lbl">📥 Исходные данные (ресурсы)</span>
@@ -1393,7 +1445,7 @@ details[open] > .cekh-sum .cekh-plus{transform:rotate(45deg);background:var(--or
         <div class="skill-right">
           <div class="viewer-card">
             <div class="viewer-top">
-              <div class="v-tabs"><button type="button" class="v-tab active" data-src="img/b2b-diagnostika.jpg" data-cap="Живой интерактивный дашборд расчёта мощности по 4 цехам с прогнозом заявок и выручки">1. Дашборд ДО / ПОСЛЕ</button><button type="button" class="v-tab" data-src="img/strat-kochkin-blur.jpg" data-cap="Персональная стратегия роста по внешним ссылкам проекта, подготовленная до созвона">2. Готовая стратегия</button></div>
+              <div class="v-tabs"><button type="button" class="v-tab active" data-src="img/b2b-diagnostika.jpg" data-cap="Интерактивная сценарная диагностика. Ориентиры модели, не замер результата и не обещание выручки">1. Дашборд ДО / ПОСЛЕ</button><button type="button" class="v-tab" data-src="img/strat-kochkin-blur.jpg" data-cap="Персональная стратегия роста по внешним ссылкам проекта, подготовленная до созвона">2. Готовая стратегия</button></div>
               <button type="button" class="zoom-btn" title="Открыть во весь экран">⛶ Крупно</button>
             </div>
             <div class="viewer-stage">
@@ -5889,7 +5941,7 @@ details[open] > .cekh-sum .cekh-plus{transform:rotate(45deg);background:var(--or
             <span class="z-arr">←</span>
             <button type="button" class="z-node ceh-btn" data-step="13" data-info="Этаж 3 · Шаг 13 · Куратор 24/7: нейрокуратор сопровождает учеников по базе уроков и растит LTV"><b>13. Куратор 24/7</b><span>Поддержка · LTV</span></button>
             <span class="z-arr">←</span>
-            <button type="button" class="z-node ceh-btn" data-step="14" data-info="Этаж 3 · Шаг 14 · Автоотчёт и Метрика: дашборд показывает, какой ролик и пост дали деньги, и возвращает сигнал в Ресёрч"><b>14. Дашборд 24/7</b><span>Метрика ↻ обратно в Старт</span></button>
+            <button type="button" class="z-node ceh-btn" data-step="14" data-info="Этаж 3 · Шаг 14 · Автоотчёт и Метрика: дашборд показывает, какой ролик и пост дали деньги, и возвращает сигнал в Ресёрч"><b>14. Аналитика</b><span>Факт → решение → новый цикл</span></button>
           </div>
         </div>
         <div class="z-turn"><span>↑ Подъём на Этаж 3</span></div>
@@ -6151,6 +6203,7 @@ details[open] > .cekh-sum .cekh-plus{transform:rotate(45deg);background:var(--or
 
 <!-- Fullscreen Image Lightbox -->
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button type="button" class="lb-close" id="lbRead" style="left:20px;right:auto" onclick="event.stopPropagation();toggleImageDetail()">Читать фрагмент +</button>
   <button type="button" class="lb-close" onclick="closeLightbox()">✕ Закрыть (Esc)</button>
   <img id="lbImg" src="" alt="" onclick="event.stopPropagation()">
   <video id="lbVideo" controls playsinline preload="metadata" hidden onclick="event.stopPropagation()" aria-label="Видео с нейроаватаром крупно"></video>
@@ -6271,10 +6324,20 @@ const lb = document.getElementById('lightbox');
 const lbImg = document.getElementById('lbImg');
 const lbCap = document.getElementById('lbCap');
 const lbVideo = document.getElementById('lbVideo');
+const lbRead = document.getElementById('lbRead');
+
+function toggleImageDetail() {
+  const reading = lb.classList.toggle('read-detail');
+  lbRead.textContent = reading ? 'Вписать в экран' : 'Читать фрагмент +';
+  lb.scrollTop = 0;
+}
 
 function openLightbox(src, cap) {
   document.querySelectorAll('video').forEach(video => video.pause());
   const isVideo = /\.mp4(?:\?|$)/i.test(src);
+  lb.classList.remove('read-detail');
+  lbRead.textContent = 'Читать фрагмент +';
+  lbRead.hidden = isVideo;
   lbImg.hidden = isVideo;
   lbVideo.hidden = !isVideo;
   if (isVideo) {
@@ -6288,6 +6351,7 @@ function openLightbox(src, cap) {
 }
 function closeLightbox() {
   lbVideo.pause();
+  lb.classList.remove('read-detail');
   lb.classList.remove('open');
 }
 
